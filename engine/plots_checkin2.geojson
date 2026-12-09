@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "fixture": false,
+  "note": "Two plots in a small farm cluster about 3 km west of Mezaira'a, Liwa. Drawn by eye inside the plot edges on Landsat true-colour views of 2000 and 2025 (engine/pick_view.py). No owner is recorded or guessed.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "P-901",
+        "role": "went_bare",
+        "picked_by_role": "AI session working for the team leader, covering Lane 2",
+        "picked_on": "2026-12-09",
+        "why": "Dark, palm-covered block in the Landsat 5 view of 27 January 2000; bare sand in the Landsat 8 view of 20 March 2025; the change view shows NDVI falling here."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[53.7330, 23.0929], [53.7355, 23.0929], [53.7355, 23.0937], [53.7330, 23.0937], [53.7330, 23.0929]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "P-902",
+        "role": "neighbour",
+        "picked_by_role": "AI session working for the team leader, covering Lane 2",
+        "picked_on": "2026-12-09",
+        "why": "About 250 m south-west of P-901 in the same cluster; dark, palm-covered block in both the 2000 and the 2025 views."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[53.7311, 23.0906], [53.7325, 23.0906], [53.7325, 23.0916], [53.7311, 23.0916], [53.7311, 23.0906]]]
+      }
+    }
+  ]
+}
