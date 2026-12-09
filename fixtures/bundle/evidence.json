@@ -1,0 +1,38 @@
+{
+  "backtest": {
+    "status": "not run",
+    "why": "STAND-IN: the backtest is WP-07"
+  },
+  "bucket_tests": [
+    {
+      "date": "2026-12-10",
+      "emitter_flow_l_per_h": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured (as if by a bucket test on 2026-12-10)",
+        "unit": "litres per hour per emitter",
+        "value": 7.5
+      },
+      "farm_code": "F-00",
+      "line_id": "L1"
+    }
+  ],
+  "cautions": [
+    "STAND-IN DATA, NOT A RESULT: every number in this bundle is invented."
+  ],
+  "confirmations": [],
+  "fixture": true,
+  "follow_runs": [],
+  "tested_on": "Nobody: this is stand-in data.",
+  "well_readings": [
+    {
+      "date": "2026-12-10",
+      "ec_ds_per_m": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured (as if by a calibrated pen)",
+        "unit": "dS/m",
+        "value": 6.1
+      },
+      "farm_code": "F-00"
+    }
+  ]
+}

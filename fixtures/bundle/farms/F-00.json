@@ -1,0 +1,89 @@
+{
+  "consent_tier": 1,
+  "farm_code": "F-00",
+  "fixture": true,
+  "follow_days": [],
+  "irrigation_method": "drip",
+  "lines": [
+    {
+      "current_run_minutes": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "minutes",
+        "value": 90
+      },
+      "emitter_flow_l_per_h": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured (as if by a bucket test on 2026-12-10)",
+        "unit": "litres per hour per emitter",
+        "value": 7.5
+      },
+      "emitters_per_palm": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "emitters per palm",
+        "value": 4
+      },
+      "line_id": "L1",
+      "palms": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "palms",
+        "value": 60
+      }
+    },
+    {
+      "current_run_minutes": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "minutes",
+        "value": 90
+      },
+      "emitter_flow_l_per_h": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured (as if by a bucket test on 2026-12-10)",
+        "unit": "litres per hour per emitter",
+        "value": 6.9
+      },
+      "emitters_per_palm": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "emitters per palm",
+        "value": 4
+      },
+      "line_id": "L2",
+      "palms": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "palms",
+        "value": 60
+      }
+    }
+  ],
+  "palm_count": {
+    "kind": "measured",
+    "source": "STAND-IN: invented, not measured",
+    "unit": "palms",
+    "value": 120
+  },
+  "plots": [],
+  "well_readings": [
+    {
+      "above_pen_range": false,
+      "date": "2026-12-10",
+      "ec_ds_per_m": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured (as if by a calibrated pen)",
+        "unit": "dS/m",
+        "value": 6.1
+      },
+      "pen_calibrated": true,
+      "water_temp_c": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "degrees Celsius",
+        "value": 27.0
+      }
+    }
+  ]
+}

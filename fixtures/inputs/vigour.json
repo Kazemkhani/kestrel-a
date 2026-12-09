@@ -1,0 +1,56 @@
+{
+  "fixture": true,
+  "note": "STAND-IN DATA, NOT A RESULT. Invented recipes for forty-year series, expanded by engine/standin.py with no random numbers. Labels are invented too: no label rule exists before WP-06 and WP-07.",
+  "first_year": 1985,
+  "last_year": 2025,
+  "plots": [
+    {
+      "plot_id": "X-01",
+      "why": "stays inside its usual range",
+      "recipe": { "level": 0.31, "wiggle": 0.02, "breaks": [] },
+      "missing_years": {
+        "2003": "STAND-IN: invented gap, as if too few clear images"
+      },
+      "label": { "state": "steady", "since_year": null }
+    },
+    {
+      "plot_id": "X-02",
+      "why": "had palms, then went bare",
+      "recipe": {
+        "level": 0.33,
+        "wiggle": 0.015,
+        "breaks": [
+          [2009, 0.33],
+          [2017, 0.07]
+        ]
+      },
+      "missing_years": {},
+      "label": { "state": "bare", "since_year": 2017 }
+    },
+    {
+      "plot_id": "X-03",
+      "why": "too few clear images in most years",
+      "recipe": { "level": 0.25, "wiggle": 0.01, "breaks": [] },
+      "keep_only_years": [1987, 1999, 2011, 2020, 2024],
+      "missing_text": "STAND-IN: invented, as if fewer clear images than the minimum",
+      "missing_years": {},
+      "label": { "state": "not_enough_data", "since_year": null }
+    },
+    {
+      "plot_id": "X-04",
+      "why": "label says failing, but the later years recover: the label and the history disagree on purpose",
+      "recipe": {
+        "level": 0.3,
+        "wiggle": 0.02,
+        "breaks": [
+          [2010, 0.3],
+          [2015, 0.12],
+          [2019, 0.12],
+          [2024, 0.27]
+        ]
+      },
+      "missing_years": {},
+      "label": { "state": "failing", "since_year": 2014 }
+    }
+  ]
+}

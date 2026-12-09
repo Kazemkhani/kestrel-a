@@ -1,0 +1,37 @@
+{
+  "fixture": true,
+  "note": "STAND-IN DATA, NOT A RESULT. Invented squares, not real farm boundaries. The centre point is only roughly near Mezaira'a.",
+  "cluster": {
+    "name_en": "STAND-IN cluster (invented), near Mezaira'a",
+    "name_ar": "مجموعة تجريبية (بيانات تجريبية)",
+    "centre": [53.75, 23.08]
+  },
+  "plot_side_m": 120,
+  "plots": [
+    {
+      "plot_id": "X-01",
+      "offset_m": [0, 0],
+      "farm_code": "F-00",
+      "location_public": false
+    },
+    {
+      "plot_id": "X-02",
+      "offset_m": [200, 0],
+      "farm_code": null,
+      "location_public": false
+    },
+    {
+      "plot_id": "X-03",
+      "offset_m": [0, 200],
+      "farm_code": null,
+      "location_public": false
+    },
+    {
+      "plot_id": "X-04",
+      "offset_m": [200, 200],
+      "farm_code": null,
+      "location_public": false
+    }
+  ],
+  "credit_line": "STAND-IN: invented shapes, no imagery used"
+}

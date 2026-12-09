@@ -1,0 +1,21 @@
+{
+  "built_at": "2026-12-09T08:00:00+04:00",
+  "commit": "not applicable: stand-in made from fixtures/inputs",
+  "contract_version": "1",
+  "fixture": true,
+  "period": {
+    "from": "1985",
+    "to": "2025"
+  },
+  "product": "saqi",
+  "sources": [
+    {
+      "credit_line": "STAND-IN DATA, NOT A RESULT",
+      "fetched": "not fetched: invented",
+      "id": "stand-in",
+      "product": "invented inputs in fixtures/inputs",
+      "publisher": "Team Visionary",
+      "terms": "invented for the stand-in; no outside data"
+    }
+  ]
+}

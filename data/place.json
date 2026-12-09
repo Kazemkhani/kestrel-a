@@ -1,0 +1,172 @@
+{
+  "cluster": {
+    "bbox": [
+      53.75,
+      23.08,
+      53.753128,
+      23.082878
+    ],
+    "name_ar": "مجموعة تجريبية (بيانات تجريبية)",
+    "name_en": "STAND-IN cluster (invented), near Mezaira'a"
+  },
+  "credit_line": "STAND-IN: invented shapes, no imagery used",
+  "fixture": true,
+  "plots": [
+    {
+      "area_m2": {
+        "assumption": "STAND-IN: an invented square with a side chosen by hand",
+        "kind": "simulated",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "square metres",
+        "value": 14400
+      },
+      "farm_code": "F-00",
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              53.75,
+              23.08
+            ],
+            [
+              53.751173,
+              23.08
+            ],
+            [
+              53.751173,
+              23.081079
+            ],
+            [
+              53.75,
+              23.081079
+            ],
+            [
+              53.75,
+              23.08
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "location_public": false,
+      "plot_id": "X-01"
+    },
+    {
+      "area_m2": {
+        "assumption": "STAND-IN: an invented square with a side chosen by hand",
+        "kind": "simulated",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "square metres",
+        "value": 14400
+      },
+      "farm_code": null,
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              53.751955,
+              23.08
+            ],
+            [
+              53.753128,
+              23.08
+            ],
+            [
+              53.753128,
+              23.081079
+            ],
+            [
+              53.751955,
+              23.081079
+            ],
+            [
+              53.751955,
+              23.08
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "location_public": false,
+      "plot_id": "X-02"
+    },
+    {
+      "area_m2": {
+        "assumption": "STAND-IN: an invented square with a side chosen by hand",
+        "kind": "simulated",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "square metres",
+        "value": 14400
+      },
+      "farm_code": null,
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              53.75,
+              23.081799
+            ],
+            [
+              53.751173,
+              23.081799
+            ],
+            [
+              53.751173,
+              23.082878
+            ],
+            [
+              53.75,
+              23.082878
+            ],
+            [
+              53.75,
+              23.081799
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "location_public": false,
+      "plot_id": "X-03"
+    },
+    {
+      "area_m2": {
+        "assumption": "STAND-IN: an invented square with a side chosen by hand",
+        "kind": "simulated",
+        "source": "STAND-IN: invented, not measured",
+        "unit": "square metres",
+        "value": 14400
+      },
+      "farm_code": null,
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              53.751955,
+              23.081799
+            ],
+            [
+              53.753128,
+              23.081799
+            ],
+            [
+              53.753128,
+              23.082878
+            ],
+            [
+              53.751955,
+              23.082878
+            ],
+            [
+              53.751955,
+              23.081799
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "location_public": false,
+      "plot_id": "X-04"
+    }
+  ]
+}

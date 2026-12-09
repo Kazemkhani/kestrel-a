@@ -1,0 +1,16 @@
+{
+  "fixture": true,
+  "headlines": [
+    {
+      "evidence_ref": "well_readings[0]",
+      "id": "well_reading_f00",
+      "label_en": "Well reading, farm F-00",
+      "number": {
+        "kind": "measured",
+        "source": "STAND-IN: invented, not measured (as if by a calibrated pen)",
+        "unit": "dS/m",
+        "value": 6.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "fixture": true,
+  "inputs": {
+    "application_efficiency": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "fraction",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "area_per_palm_m2": {
+      "assumption": "STAND-IN: invented palm spacing multiplied by invented row spacing",
+      "kind": "simulated",
+      "source": "STAND-IN: invented, not measured",
+      "unit": "square metres per palm",
+      "value": 64
+    },
+    "crop_factor": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "no unit",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "crop_need_mm": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "millimetres per day",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "et0_mm": {
+      "assumption": "STAND-IN: an invented number in place of the Open-Meteo forecast",
+      "kind": "simulated",
+      "source": "STAND-IN: invented, not measured",
+      "unit": "millimetres per day",
+      "value": 4.2
+    },
+    "flow_per_palm_l_per_h": {
+      "assumption": "STAND-IN: invented emitters per palm times invented emitter flow on line L1",
+      "kind": "simulated",
+      "source": "STAND-IN: invented, not measured",
+      "unit": "litres per palm per hour",
+      "value": 30.0
+    },
+    "leaching_fraction": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "fraction",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "soil_ec_threshold_ds_per_m": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "dS/m",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "water_ec_ds_per_m": {
+      "kind": "measured",
+      "source": "STAND-IN: invented, not measured (as if by a calibrated pen)",
+      "unit": "dS/m",
+      "value": 6.1
+    }
+  },
+  "line_slots": {
+    "date": "2026-12-11",
+    "day_name_en": "Friday"
+  },
+  "outputs": {
+    "current_run_minutes": {
+      "kind": "measured",
+      "source": "STAND-IN: invented, not measured",
+      "unit": "minutes",
+      "value": 90
+    },
+    "flush_day": null,
+    "flush_minutes": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "minutes",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "gross_l_per_palm": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "litres per palm per day",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "net_l_per_palm": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "litres per palm per day",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "run_minutes": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "minutes",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "week_floor_l_per_palm": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "litres per palm per week",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    },
+    "week_total_l_per_palm": {
+      "assumption": "needs constants checked at source",
+      "kind": "simulated",
+      "source": "Saqi calculator, not run",
+      "unit": "litres per palm per week",
+      "value": null,
+      "why_missing": "not yet read at its FAO source; the calculator's constants are checked in WP-08"
+    }
+  },
+  "safety": {
+    "passed": false,
+    "reason": "constants not yet checked at source; keep your usual schedule",
+    "rule": "every constant checked at its source before any advice"
+  },
+  "status": "keep_usual"
+}

@@ -1,0 +1,38 @@
+{
+  "bbox": [
+    53.75,
+    23.08,
+    53.753128,
+    23.082878
+  ],
+  "corners": [
+    [
+      53.75,
+      23.082878
+    ],
+    [
+      53.753128,
+      23.082878
+    ],
+    [
+      53.753128,
+      23.08
+    ],
+    [
+      53.75,
+      23.08
+    ]
+  ],
+  "credit_line": "STAND-IN: an invented 8 by 8 image, no imagery used",
+  "crs": "EPSG:3857",
+  "encoding": {
+    "note": "NDVI = offset + scale * pixel value; STAND-IN encoding for an invented image",
+    "offset": -0.1,
+    "scale": 0.004
+  },
+  "fixture": true,
+  "pixel_size_m": 30,
+  "years": [
+    2025
+  ]
+}

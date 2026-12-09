@@ -1,0 +1,37 @@
+{
+  "fixture": true,
+  "note": "STAND-IN DATA, NOT A RESULT. Farm F-00 is invented. No coefficient appears here: those come only from engine/constants.json once read at source (WP-08).",
+  "farm_code": "F-00",
+  "consent_tier": 1,
+  "irrigation_method": "drip",
+  "palm_count": 120,
+  "palm_spacing_m": [8, 8],
+  "lines": [
+    {
+      "line_id": "L1",
+      "palms": 60,
+      "emitters_per_palm": 4,
+      "emitter_flow_l_per_h": 7.5,
+      "current_run_minutes": 90
+    },
+    {
+      "line_id": "L2",
+      "palms": 60,
+      "emitters_per_palm": 4,
+      "emitter_flow_l_per_h": 6.9,
+      "current_run_minutes": 90
+    }
+  ],
+  "bucket_test_date": "2026-12-10",
+  "well_reading": {
+    "date": "2026-12-10",
+    "ec_ds_per_m": 6.1,
+    "water_temp_c": 27.0,
+    "pen_calibrated": true,
+    "above_pen_range": false
+  },
+  "morning_date": "2026-12-11",
+  "morning_day_name_en": "Friday",
+  "et0_mm_invented": 4.2,
+  "built_at": "2026-12-09T08:00:00+04:00"
+}
