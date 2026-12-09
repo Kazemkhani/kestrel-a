@@ -13,6 +13,8 @@ dependencies = [
     "google-cloud-storage",
     "google-cloud-texttospeech",
     "pillow",
+    "rasterio>=1.5.2",
+    "numpy>=2.5.5",
 ]
 
 [dependency-groups]
