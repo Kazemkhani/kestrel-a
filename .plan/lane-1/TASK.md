@@ -1,26 +1,26 @@
 # Lane 1 task
 
-## WP-01 part A: Saqi scaffold, contract v1 frozen, checker, minimal server
+## WP-03 Gates script and guard (saqi side), units 1 and 2
 
-Goal: create the `saqi` repository with every folder, the frozen data contract version 1, the contract checker and a minimal server, so every lane can build on Thursday 10 December against files with the real shape.
+Goal: one command, `bash scripts/gates.sh`, that runs every check and ends with exactly one line, `ALL GATES PASS` or `GATES FAILED: <names>`, plus a guard that stops a key, a phone number or a private file from being committed.
+
+Amir asked for `bash scripts/gates.sh` ending `ALL GATES PASS` today. The brief's unit 1 ends `FAST GATES PASS` and a missing gate counts as FAIL, so unit 2 (build, smoke, network-off, claims, numbers) is done in `saqi` today as well. Silah is out of scope for this session.
 
 Acceptance checks (from the brief):
 
-- `cd <repo> && pwd`: the saqi clone
-- `uv run pytest -q`: N passed
-- `uv run python contract/check.py fixtures/bundle/`: CONTRACT OK, fixture=true (after part B)
-- `uv run python contract/check.py data/`: CONTRACT OK, fixture=true (after part B)
-- stand-in twice, `diff -r`: IDENTICAL (after part B)
-- `test ! -e .env && grep -c "=" .env.example`: 0
-- `git log --format='%an %s' | head -3`: real author, plain messages
-- `git status --short`: empty
+- `uv run python scripts/guard.py`: GUARD OK
+- `bash scripts/install-hooks.sh`: HOOK INSTALLED
+- `uv run pytest -q tests/contract`: N passed
+- `uv run python scripts/build.py`: BUILD OK <bytes>
+- `uv run python scripts/claims.py`: CLAIMS OK
+- `bash scripts/gates.sh --fast; echo "exit $?"`: FAST GATES PASS, exit 0
+- `bash scripts/gates.sh; echo "exit $?"`: ALL GATES PASS, exit 0
+- a planted "salinity map" in a scratch clone makes `claims.py` print CLAIMS FAIL
 
 Steps:
 
-- [ ] Root files: README.md, LICENSE-PENDING.md (D-05 unanswered), .gitignore, .env.example, pyproject.toml, uv.lock
-- [ ] docs: STRATEGY, CONTRACT, RULES, LANES, SOURCES, MODELS
-- [ ] Folder READMEs, coordination/, .plan/
-- [ ] tests/contract/test_check.py first, watch it fail
-- [ ] contract/check.py until the tests pass
-- [ ] server/app.py, Dockerfile, README, health test
-- [ ] Commit "Saqi scaffold, contract v1 frozen, checker"
+- [ ] Unit 1: `tests/contract/test_guard.py` first, watch it fail
+- [ ] `scripts/guard.py`, `scripts/install-hooks.sh`
+- [ ] `scripts/gates.sh` with G1 to G4 and `--fast`; commit "Guard, pre-commit hook and fast gates"
+- [ ] Unit 2: `tests/contract/test_claims.py` first; `claims.py`, `numbers.py`, `build.py`, `smoke.py`, `routes.txt`, `offline_check.py`, `offline_selectors.txt`, `scripts/README.md`
+- [ ] Extend `gates.sh` to G9; commit "Build, browser gates, claims and numbers stub"

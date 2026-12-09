@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Saqi gates. Run bare and read the last line:
+#   bash scripts/gates.sh          G1 to G9, ends "ALL GATES PASS" or "GATES FAILED: <names>"
+#   bash scripts/gates.sh --fast   G1 to G4, ends "FAST GATES PASS" or "GATES FAILED: <names>"
+# A missing script or suite is a FAIL, never a skip. Exit code 0 only on pass.
+set -uo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+
+cd "$(dirname "$0")/.." || exit 1
+mode="${1:-}"
+logs="var/gates"
+mkdir -p "$logs"
+failed=()
+
+# run_gate <number> <NAME> <command...>: the command's output goes to var/gates/<NAME>.log
+run_gate() {
+  local n="$1" name="$2"
+  shift 2
+  local log="$logs/$name.log"
+  if "$@" >"$log" 2>&1; then
+    echo "G$n $name: PASS"
+  else
+    echo "G$n $name: FAIL (log: $log)"
+    sed -e 's/^/    /' "$log" | tail -n 8
+    failed+=("$name")
+  fi
+}
+
+need() {
+  # need <file>: fail with a message when a gate's script or suite is missing
+  if [ ! -e "$1" ]; then
+    echo "missing: $1"
+    return 1
+  fi
+}
+
+g1_guard() { need scripts/guard.py && uv run --quiet python scripts/guard.py; }
+
+g2_contract() {
+  need contract/check.py &&
+    uv run --quiet python contract/check.py data/ &&
+    uv run --quiet python contract/check.py fixtures/bundle/
+}
+
+g3_units() {
+  # pytest exits 5 when no tests are collected: that is a failure here too.
+  uv run --quiet pytest -q
+}
+
+g4_standin() {
+  need engine/standin.py || return 1
+  local tmp
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/saqi-g4.XXXXXX")"
+  uv run --quiet python -m engine.standin --out "$tmp/bundle" &&
+    diff -r "$tmp/bundle" fixtures/bundle && echo "stand-in byte-identical to fixtures/bundle"
+  local rc=$?
+  rm -rf "$tmp"
+  return $rc
+}
+
+g5_build() { need scripts/build.py && uv run --quiet python scripts/build.py; }
+g6_smoke() { need scripts/smoke.py && uv run --quiet python scripts/smoke.py; }
+g7_offline() { need scripts/offline_check.py && uv run --quiet python scripts/offline_check.py; }
+g8_claims() { need scripts/claims.py && uv run --quiet python scripts/claims.py; }
+g9_numbers() {
+  need scripts/numbers.py || return 1
+  uv run --quiet python scripts/numbers.py
+  local rc=$?
+  grep -h "^G9 NUMBERS: NOT YET ON" "$logs/NUMBERS.log" 2>/dev/null >&3 || true
+  return $rc
+}
+
+exec 3>&1
+run_gate 1 GUARD g1_guard
+run_gate 2 CONTRACT g2_contract
+run_gate 3 UNITS g3_units
+run_gate 4 STANDIN g4_standin
+
+if [ "$mode" = "--fast" ]; then
+  if [ ${#failed[@]} -eq 0 ]; then
+    echo "FAST GATES PASS"
+    exit 0
+  fi
+  echo "GATES FAILED: ${failed[*]}"
+  exit 1
+fi
+
+run_gate 5 BUILD g5_build
+run_gate 6 SMOKE g6_smoke
+run_gate 7 OFFLINE g7_offline
+run_gate 8 CLAIMS g8_claims
+run_gate 9 NUMBERS g9_numbers
+
+if [ ${#failed[@]} -eq 0 ]; then
+  echo "ALL GATES PASS"
+  exit 0
+fi
+echo "GATES FAILED: ${failed[*]}"
+exit 1
