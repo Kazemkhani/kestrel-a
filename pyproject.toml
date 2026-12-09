@@ -1,0 +1,29 @@
+[project]
+name = "saqi"
+version = "0.1.0"
+description = "Saqi: the morning line for the farm worker and the farm card for the owner. Student prototype for the Tatweer Hackathon, Edition 2."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "pydantic",
+    "earthengine-api",
+    "google-genai",
+    "google-cloud-storage",
+    "google-cloud-texttospeech",
+    "pillow",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "playwright",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
