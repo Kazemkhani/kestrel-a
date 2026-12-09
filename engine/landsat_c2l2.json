@@ -1,0 +1,37 @@
+{
+  "fixture": false,
+  "product": "Landsat Collection 2 Level-2 surface reflectance (USGS)",
+  "checked_on": "2026-12-09",
+  "checked_by_role": "Lane 1 session covering Lane 2",
+  "reflectance": {
+    "scale": 2.75e-5,
+    "offset": -0.2,
+    "nodata": 0,
+    "source": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products, table 'Collection 2 Surface Reflectance Enhancements', scaling factor '0.0000275 + -0.2'; matches raster:bands in https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2"
+  },
+  "bands": {
+    "landsat-4": { "red": "SR_B3", "nir": "SR_B4" },
+    "landsat-5": { "red": "SR_B3", "nir": "SR_B4" },
+    "landsat-7": { "red": "SR_B3", "nir": "SR_B4" },
+    "landsat-8": { "red": "SR_B4", "nir": "SR_B5" },
+    "landsat-9": { "red": "SR_B4", "nir": "SR_B5" },
+    "source": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites; catalogue assets 'red' and 'nir08' point to these files"
+  },
+  "qa_pixel_bits": {
+    "fill": 0,
+    "dilated_cloud": 1,
+    "cirrus": 2,
+    "cloud": 3,
+    "cloud_shadow": 4,
+    "clear": 6,
+    "source": "classification:bitfields of the qa_pixel asset, items LT05_L2SP_161044_19901030_02_T1, LE07_L2SP_161044_20050929_02_T1, LC08_L2SP_161044_20241230_02_T1, Planetary Computer STAC"
+  },
+  "composite": {
+    "min_clear_fraction": 0.8,
+    "min_observations_per_year": 4,
+    "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "first_year": 1984,
+    "last_year": 2025,
+    "note": "chosen and written in docs/METHOD.md#vigour before the first run"
+  }
+}
