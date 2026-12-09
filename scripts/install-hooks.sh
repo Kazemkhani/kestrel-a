@@ -11,7 +11,8 @@ cat > "$hook" <<'HOOK'
 # Installed by scripts/install-hooks.sh: run the guard on tracked and staged files.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 cd "$(git rev-parse --show-toplevel)" || exit 1
-uv run --quiet python scripts/guard.py
+if [ -x .venv/bin/python ]; then exec .venv/bin/python scripts/guard.py; fi
+exec uv run --quiet python scripts/guard.py
 HOOK
 chmod +x "$hook"
 hooks_path="$(git config --get core.hooksPath || true)"

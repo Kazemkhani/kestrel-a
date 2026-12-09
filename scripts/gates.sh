@@ -9,6 +9,8 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 cd "$(dirname "$0")/.." || exit 1
 mode="${1:-}"
 logs="var/gates"
+# Use the environment uv sync made, so the gates do not wait on uv's shared cache.
+if [ -x .venv/bin/python ]; then PY=(.venv/bin/python); else PY=(uv run --quiet python); fi
 mkdir -p "$logs"
 failed=()
 
@@ -34,37 +36,37 @@ need() {
   fi
 }
 
-g1_guard() { need scripts/guard.py && uv run --quiet python scripts/guard.py; }
+g1_guard() { need scripts/guard.py && "${PY[@]}" scripts/guard.py; }
 
 g2_contract() {
   need contract/check.py &&
-    uv run --quiet python contract/check.py data/ &&
-    uv run --quiet python contract/check.py fixtures/bundle/
+    "${PY[@]}" contract/check.py data/ &&
+    "${PY[@]}" contract/check.py fixtures/bundle/
 }
 
 g3_units() {
   # pytest exits 5 when no tests are collected: that is a failure here too.
-  uv run --quiet pytest -q
+  "${PY[@]}" -m pytest -q
 }
 
 g4_standin() {
   need engine/standin.py || return 1
   local tmp
   tmp="$(mktemp -d "${TMPDIR:-/tmp}/saqi-g4.XXXXXX")"
-  uv run --quiet python -m engine.standin --out "$tmp/bundle" &&
+  "${PY[@]}" -m engine.standin --out "$tmp/bundle" &&
     diff -r "$tmp/bundle" fixtures/bundle && echo "stand-in byte-identical to fixtures/bundle"
   local rc=$?
   rm -rf "$tmp"
   return $rc
 }
 
-g5_build() { need scripts/build.py && uv run --quiet python scripts/build.py; }
-g6_smoke() { need scripts/smoke.py && uv run --quiet python scripts/smoke.py; }
-g7_offline() { need scripts/offline_check.py && uv run --quiet python scripts/offline_check.py; }
-g8_claims() { need scripts/claims.py && uv run --quiet python scripts/claims.py; }
+g5_build() { need scripts/build.py && "${PY[@]}" scripts/build.py; }
+g6_smoke() { need scripts/smoke.py && "${PY[@]}" scripts/smoke.py; }
+g7_offline() { need scripts/offline_check.py && "${PY[@]}" scripts/offline_check.py; }
+g8_claims() { need scripts/claims.py && "${PY[@]}" scripts/claims.py; }
 g9_numbers() {
   need scripts/numbers.py || return 1
-  uv run --quiet python scripts/numbers.py
+  "${PY[@]}" scripts/numbers.py
   local rc=$?
   grep -h "^G9 NUMBERS: NOT YET ON" "$logs/NUMBERS.log" 2>/dev/null >&3 || true
   return $rc
