@@ -59,6 +59,7 @@ def main() -> int:
                              "--port", str(port)], cwd=ROOT, env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     fails: list[str] = []
+    notes: list[str] = []
     try:
         if not wait_up(base, proc):
             print("SMOKE FAIL: the local server did not start")
@@ -87,7 +88,17 @@ def main() -> int:
                         if not fixture and band.count() > 0:
                             problems.append("stand-in band shown on a real bundle")
                     name = (route.strip("/").replace("/", "_") or "root") + f"-{w}x{h}.png"
-                    page.screenshot(path=str(shots / name), full_page=True)
+                    # Screenshots are for a person to look at, not a pass condition. Chromium on this Mac
+                    # sometimes refuses one, so try three times and say so if none is saved.
+                    for attempt in range(3):
+                        try:
+                            page.wait_for_timeout(200 * attempt)
+                            page.screenshot(path=str(shots / name), full_page=True)
+                            break
+                        except Exception as exc:  # noqa: BLE001
+                            last = exc
+                    else:
+                        notes.append(f"SMOKE NOTE: no screenshot saved for {route} at {w}x{h} ({type(last).__name__})")
                     fails.extend(f"{route} at {w}x{h}: {p}" for p in problems)
                     page.close()
                 ctx.close()
@@ -95,6 +106,8 @@ def main() -> int:
     finally:
         proc.terminate()
         proc.wait(timeout=10)
+    for n in notes:
+        print(n)
     for f in fails:
         print(f"SMOKE FAIL: {f}")
     if fails:
