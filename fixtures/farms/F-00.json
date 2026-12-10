@@ -3,7 +3,7 @@
   "farm_id": "F-00",
   "stand_in": true,
   "fixture": true,
-  "label": "STAND-IN farm: every number is invented and the place is a plausible Liwa point. It is not a real farm, and no family owns it.",
+  "label": "STAND-IN farm: every number is invented and the place is a plausible Liwa point. It is not a real farm, and no family owns it. Published in full (tier 3), since nothing in it is real.",
   "location": {
     "lon": 53.7285,
     "lat": 23.0932,
@@ -11,7 +11,7 @@
     "place_ar": "مزرعة تجريبية في مجموعة مزيرعة، ليوا",
     "location_public": true
   },
-  "consent_tier": 1,
+  "consent_tier": 3,
   "irrigation_method": "bubbler",
   "palm_spacing_m": {
     "in_row": 8,
@@ -64,7 +64,7 @@
       "pen_calibrated": true,
       "above_pen_range": false,
       "water_temp_c": 27.0,
-      "by_role": "STAND-IN: invented, as if by a teammate with a calibrated pen"
+      "by_role": "STAND-IN: invented, as if by a teammate"
     }
   ]
 }

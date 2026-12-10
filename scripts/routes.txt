@@ -1,3 +1,6 @@
 /healthz
 /
 /map/
+/card/F-00
+/card/F-00?lang=ar
+/api/morning-line?farm=F-00&lang=ur

@@ -9,7 +9,12 @@ flush day, inputs, outputs, working, safety, sources) plus:
   route never calls a text-to-speech service itself;
 - label and credit_lines for any screen that shows it.
 
-Errors: 404 for an unknown farm, 422 for a bad lang or date. A farm whose inputs are missing or stale
+Access (server/access.py): stand-in farms are public; a real farm needs its farm token in the header
+X-Saqi-Farm-Key, or the owner's session cookie. A secret in the query string is never accepted.
+Unknown farm, missing, wrong or expired secret all answer the same 404.
+Without the token, consent tier and location_public decide whether location and measured fields appear.
+
+Errors: 404 as above, 422 for a bad lang or date. A farm whose inputs are missing or stale
 is not an error: it answers 200 with status "keep_usual" and the reason.
 """
 
@@ -17,11 +22,11 @@ from __future__ import annotations
 
 from datetime import date
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 
-from engine.farms import FarmNotFound, FarmProfileError
 from engine.morning import run_for
+from server.access import TOKEN_HEADER, authorise, cookie_name, redact
 from voice.lines import LANGS, render
 
 router = APIRouter()
@@ -32,8 +37,13 @@ CREDITS = [
 ]
 
 
-def morning_line(farm: str, lang: str, day: date | None = None) -> dict:
-    m, profile, _ = run_for(farm, day)
+def morning_line(farm: str, lang: str, day: date | None = None, token: str | None = None,
+                 session: str | None = None) -> dict:
+    """Raises the one 404 (server/access.py) for an unknown farm or a real farm without its credential."""
+    profile, access = authorise(farm, token=token, session=session)
+    m, _, _ = run_for(farm, day)
+    m = redact(m, profile, access)
+    m["access"] = access
     m["spoken"] = render(m["line_slots"], lang)
     m["label"] = BAND if m["fixture"] else None
     m["credit_lines"] = CREDITS
@@ -50,9 +60,10 @@ def morning_line(farm: str, lang: str, day: date | None = None) -> dict:
 
 
 @router.get("/api/morning-line")
-def get_morning_line(farm: str = Query(..., description="farm id, for example F-00"),
+def get_morning_line(request: Request, farm: str = Query(..., description="farm id, for example F-00"),
                      lang: str = Query("en", description="ur, bn, ml, ar or en"),
-                     date_: str | None = Query(None, alias="date", description="YYYY-MM-DD, default today in the UAE")):
+                     date_: str | None = Query(None, alias="date", description="YYYY-MM-DD, default today in the UAE"),
+                     header_key: str | None = Header(None, alias=TOKEN_HEADER)):
     if lang not in LANGS:
         raise HTTPException(422, f"lang must be one of {', '.join(LANGS)}")
     day = None
@@ -61,12 +72,8 @@ def get_morning_line(farm: str = Query(..., description="farm id, for example F-
             day = date.fromisoformat(date_)
         except ValueError:
             raise HTTPException(422, "date must be YYYY-MM-DD") from None
-    try:
-        return morning_line(farm, lang, day)
-    except FarmNotFound:
-        raise HTTPException(404, f"no farm {farm}") from None
-    except FarmProfileError as exc:
-        raise HTTPException(422, f"farm profile {farm} is not valid: {exc}") from None
+    session = request.cookies.get(cookie_name(farm)) if isinstance(farm, str) else None
+    return morning_line(farm, lang, day, token=header_key, session=session)
 
 
 @router.get("/api/morning-line/audio/{name}")

@@ -12,6 +12,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from server.access import install_log_filter
+from server.card import router as card_router
 from server.morning_api import router as morning_router
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +24,8 @@ def site_dir() -> Path:
     return built if built.is_dir() else ROOT / "web"
 
 
+install_log_filter()  # access logs never keep a key=, code= or token= value
+
 app = FastAPI(title="Saqi", docs_url=None, redoc_url=None, openapi_url=None)
 
 
@@ -31,5 +35,6 @@ def healthz() -> dict:
 
 
 app.include_router(morning_router)
+app.include_router(card_router)
 
 app.mount("/", StaticFiles(directory=site_dir(), html=True), name="site")

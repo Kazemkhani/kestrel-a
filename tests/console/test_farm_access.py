@@ -1,0 +1,245 @@
+"""Who may read a farm: stand-ins publicly; a real farm only with its own header token or owner session.
+
+No secret is accepted in a URL except the owner's short-lived, single-use link code, which /card/<farm>
+swaps for a cookie before redirecting to the clean address. Real profiles live in a temporary private
+registry (SAQI_FARMS_DIR), never in the repository.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import logging
+import shutil
+from datetime import datetime, timedelta
+
+import pytest
+from fastapi.testclient import TestClient
+
+from engine import farms
+from engine.weather import FIXTURE_DIR, LIVE_DIR, record_name
+from server import access
+from server.access import (TOKEN_HEADER, UAE, ScrubSecrets, cookie_name, hash_token, issue_link_code,
+                           issue_token, scrub)
+from server.app import app
+
+STANDIN = json.loads((farms.STANDIN_DIR / "F-00.json").read_text(encoding="utf-8"))
+DAY = "2026-12-10"
+COORD_KEYS = ("lon", "lat", "point_sent", "grid_point_used", "coordinates", "cells")
+Q = {"lang": "en", "date": DAY}
+
+
+def real_profile(farm_id="F-01", tier=1, location_public=False):
+    p = copy.deepcopy(STANDIN)
+    p.update(farm_id=farm_id, stand_in=False, fixture=False, label="test farm, not committed", consent_tier=tier)
+    p["location"] = dict(p["location"], lon=53.7311, lat=23.0911, location_public=location_public,
+                         place_en="a farm in the Mezaira'a cluster")
+    return p
+
+
+@pytest.fixture
+def registry(tmp_path, monkeypatch):
+    monkeypatch.setenv("SAQI_FARMS_DIR", str(tmp_path))
+    monkeypatch.setenv("OFFLINE", "1")
+    copies = []
+    for fid in ("F-01", "F-02", "F-03"):
+        (tmp_path / f"{fid}.json").write_text(json.dumps(real_profile(fid)), encoding="utf-8")
+        LIVE_DIR.mkdir(parents=True, exist_ok=True)
+        dst = LIVE_DIR / record_name(fid, DAY)
+        shutil.copy(FIXTURE_DIR / record_name("F-00", DAY), dst)
+        copies.append(dst)
+    token = issue_token("F-01")
+    yield tmp_path, token
+    for d in copies:
+        d.unlink(missing_ok=True)
+
+
+def client():
+    return TestClient(app, follow_redirects=False)
+
+
+def api(farm, headers=None, cookies=None, **extra):
+    c = client()
+    for k, v in (cookies or {}).items():
+        c.cookies.set(k, v)
+    return c.get("/api/morning-line", params={"farm": farm, **Q, **extra}, headers=headers or {})
+
+
+def walk_keys(obj):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield k, v
+            yield from walk_keys(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from walk_keys(v)
+
+
+# ------------------------------------------------------------------ the API
+
+
+def test_stand_in_is_public():
+    r = api("F-00")
+    assert r.status_code == 200 and r.json()["stand_in"] is True and r.json()["access"] == "public stand-in"
+
+
+def test_real_farm_without_a_secret_is_404_like_an_unknown_farm(registry):
+    a, b = api("F-01"), api("F-55")
+    assert a.status_code == b.status_code == 404
+    assert a.json()["detail"].replace("F-01", "F-xx") == b.json()["detail"].replace("F-55", "F-xx")
+
+
+def test_real_farm_with_its_header_token(registry):
+    _, token = registry
+    r = api("F-01", headers={TOKEN_HEADER: token})
+    assert r.status_code == 200
+    j = r.json()
+    assert j["stand_in"] is False and j["status"] == "advice" and j["access"] == "farm token"
+    assert j["inputs"]["water_ec_ds_per_m"]["value"] == 3.4
+    assert "access_tokens" not in r.text and "sha256" not in r.text and token not in r.text
+
+
+def test_a_token_in_the_query_string_is_never_accepted(registry):
+    _, token = registry
+    assert api("F-01", key=token).status_code == 404
+    assert api("F-01", token=token).status_code == 404
+
+
+def test_wrong_token_and_another_farms_token_are_404(registry):
+    _, token = registry
+    issue_token("F-02")
+    assert api("F-01", headers={TOKEN_HEADER: "wrong"}).status_code == 404
+    assert api("F-02", headers={TOKEN_HEADER: token}).status_code == 404
+
+
+def test_a_real_farm_with_no_token_issued_is_never_served(registry):
+    _, token = registry
+    assert api("F-03", headers={TOKEN_HEADER: token}).status_code == 404
+
+
+def test_expired_token_is_404(registry):
+    past = datetime.now(UAE) - timedelta(days=200)
+    old = issue_token("F-02", days=180, now=past)
+    assert api("F-02", headers={TOKEN_HEADER: old}).status_code == 404
+
+
+def test_rotation_revokes_the_old_token_and_keep_old_does_not(registry):
+    _, first = registry
+    second = issue_token("F-01")
+    assert api("F-01", headers={TOKEN_HEADER: first}).status_code == 404
+    assert api("F-01", headers={TOKEN_HEADER: second}).status_code == 200
+    third = issue_token("F-01", rotate=False)
+    assert api("F-01", headers={TOKEN_HEADER: second}).status_code == 200
+    assert api("F-01", headers={TOKEN_HEADER: third}).status_code == 200
+
+
+def test_only_hashes_are_stored(registry):
+    tmp, token = registry
+    code = issue_link_code("F-01")
+    stored = (tmp / "F-01.json").read_text(encoding="utf-8")
+    assert token not in stored and code not in stored
+    assert hash_token(token) in stored and hash_token(code) in stored
+
+
+def test_issuing_refuses_the_committed_stand_in():
+    with pytest.raises(ValueError):
+        issue_token("F-00")
+    with pytest.raises(ValueError):
+        issue_link_code("F-00")
+
+
+def test_public_stand_in_below_tier_3_hides_location_and_measured_fields(tmp_path, monkeypatch):
+    monkeypatch.setattr(farms, "STANDIN_DIR", tmp_path)
+    monkeypatch.setenv("OFFLINE", "1")
+    p = copy.deepcopy(STANDIN)
+    p["consent_tier"] = 1
+    p["location"]["location_public"] = False
+    (tmp_path / "F-00.json").write_text(json.dumps(p), encoding="utf-8")
+    j = api("F-00").json()
+    assert j["status"] == "advice"
+    for k, _ in walk_keys(j):
+        assert k not in COORD_KEYS, k
+    measured = [v for k, v in walk_keys(j) if isinstance(v, dict) and v.get("kind") == "measured"]
+    assert measured and all(v["value"] is None and "withheld" in v["why_missing"] for v in measured)
+    assert "53.7" not in json.dumps(j) and "23.09" not in json.dumps(j)
+    assert [x["run_minutes"]["value"] for x in j["lines"]] == [185, 180]
+    # the reported run time is not in the slots the spoken line is made from
+    assert all(x["current_run_minutes"] is None for x in j["line_slots"]["lines"])
+
+
+def test_committed_stand_in_is_tier_3_and_public():
+    assert STANDIN["consent_tier"] == 3 and STANDIN["location"]["location_public"] is True
+
+
+# ------------------------------------------------------------------ the card and the owner's link
+
+
+def test_card_is_404_for_unknown_or_unauthorised_and_has_no_referrer(registry):
+    _, token = registry
+    r = client().get("/card/F-00")
+    assert r.status_code == 200 and r.headers["referrer-policy"] == "no-referrer"
+    assert client().get("/card/F-01").status_code == 404
+    assert client().get("/card/F-55").status_code == 404
+    assert client().get("/card/F-01", params={"key": token}).status_code == 404
+    r = client().get("/card/F-01", headers={TOKEN_HEADER: token})
+    assert r.status_code == 200 and r.headers["referrer-policy"] == "no-referrer"
+    assert r.headers["cache-control"] == "no-store"
+
+
+def test_link_code_becomes_a_strict_cookie_and_a_clean_redirect(registry):
+    code = issue_link_code("F-01")
+    r = client().get("/card/F-01", params={"code": code, "lang": "ar"})
+    assert r.status_code == 303
+    assert r.headers["location"] == "/card/F-01?lang=ar" and "code" not in r.headers["location"]
+    assert r.headers["referrer-policy"] == "no-referrer"
+    sc = r.headers["set-cookie"]
+    assert sc.startswith(cookie_name("F-01") + "=")
+    low = sc.lower()
+    assert "httponly" in low and "secure" in low and "samesite=strict" in low and "path=/" in low
+    session = sc.split(";")[0].split("=", 1)[1]
+    c = client()
+    c.cookies.set(cookie_name("F-01"), session)
+    page = c.get("/card/F-01", params={"lang": "ar", "date": DAY})
+    assert page.status_code == 200 and "?key=" not in page.text and "code=" not in page.text
+    assert session not in page.text
+    # the same session opens the API, but only for its own farm
+    assert api("F-01", cookies={cookie_name("F-01"): session}).json()["access"] == "owner session"
+    assert api("F-02", cookies={cookie_name("F-02"): session}).status_code == 404
+
+
+def test_link_code_works_once(registry):
+    code = issue_link_code("F-01")
+    assert client().get("/card/F-01", params={"code": code}).status_code == 303
+    assert client().get("/card/F-01", params={"code": code}).status_code == 404
+
+
+def test_expired_or_wrong_link_code_is_404(registry):
+    old = issue_link_code("F-01", hours=24, now=datetime.now(UAE) - timedelta(hours=25))
+    assert client().get("/card/F-01", params={"code": old}).status_code == 404
+    assert client().get("/card/F-01", params={"code": "guess"}).status_code == 404
+    assert client().get("/card/F-55", params={"code": "guess"}).status_code == 404
+    assert client().get("/card/F-00", params={"code": "guess"}).status_code == 404
+
+
+def test_language_links_never_carry_a_secret(registry):
+    _, token = registry
+    page = client().get("/card/F-01", params={"lang": "en"}, headers={TOKEN_HEADER: token}).text
+    assert 'href="?lang=ar"' in page and token not in page
+
+
+# ------------------------------------------------------------------ access logs
+
+
+def test_log_filter_scrubs_secrets():
+    assert scrub("GET /card/F-01?code=abc123&lang=ar") == "GET /card/F-01?code=[removed]&lang=ar"
+    assert scrub("/api/morning-line?farm=F-01&key=s3cr3t") == "/api/morning-line?farm=F-01&key=[removed]"
+    rec = logging.LogRecord("uvicorn.access", logging.INFO, __file__, 1, '%s - "%s %s HTTP/%s" %d',
+                            ("1.2.3.4:5", "GET", "/card/F-01?code=zzz&lang=en", "1.1", 303), None)
+    assert ScrubSecrets().filter(rec) is True
+    assert "zzz" not in rec.getMessage() and "code=[removed]" in rec.getMessage()
+
+
+def test_log_filter_is_installed_on_the_access_logger():
+    assert any(isinstance(f, ScrubSecrets) for f in logging.getLogger("uvicorn.access").filters)
+    assert access.install_log_filter() is None  # idempotent
+    assert sum(isinstance(f, ScrubSecrets) for f in logging.getLogger("uvicorn.access").filters) == 1
