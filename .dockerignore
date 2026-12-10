@@ -8,6 +8,13 @@
 !/uv.lock
 !/server/
 !/dist/
+!/engine/
+!/voice/
+!/fixtures/
+!/cluster/
+!/web/
+!/vendor/
+!/data/
 **/__pycache__/
 **/*.pyc
 **/.env

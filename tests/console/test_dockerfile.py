@@ -13,3 +13,12 @@ def test_dockerfile_copies_what_the_server_reads():
     missing = [d for d in NEEDED if d not in copied]
     assert not missing, f"server/Dockerfile does not copy {missing}"
     assert "private/" not in copied, "the private registry never goes into the image"
+
+
+def test_dockerignore_lets_those_folders_into_the_build():
+    allow = {line[2:].strip() for line in (ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()
+             if line.startswith("!/")}
+    for d in NEEDED:
+        top = d.split("/")[0] + "/"
+        assert top in allow, f".dockerignore keeps {top} out of the build"
+    assert "**/private/" in (ROOT / ".dockerignore").read_text(encoding="utf-8")
