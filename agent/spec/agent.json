@@ -1,0 +1,157 @@
+{
+  "_about": "Talk to Saqi: the ElevenLabs agent as code. agent/sync.py sends this to the API. No secret belongs in this file. Keys starting with _ are notes and are not sent. '@prompt.md' is replaced by agent/spec/prompt.md, '@tool:<name>' by that tool's id.",
+  "_voices": {
+    "en": {
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "voice": "George - Warm, Captivating Storyteller (ElevenLabs premade, British English, mature male)"
+    },
+    "ur": {
+      "voice_id": "UT6USLtoAlXHj5k4sOLY",
+      "voice": "Reva - Warm Urdu Narration (winner in brand/saqi-sound/VOICES.md)"
+    },
+    "bn": {
+      "voice_id": "eM84FpDatw6DWP4RF1iB",
+      "voice": "Aslam Hasib - Warm, Trust & Professional (winner in VOICES.md)"
+    },
+    "ml": {
+      "voice_id": "ZDJM0nlhLoAeknyir3H0",
+      "voice": "Manikandan - Calm Customer Care (winner in VOICES.md)"
+    },
+    "ar": {
+      "voice_id": "w0uhBAmNIG5kUDeaFEsA",
+      "voice": "Maryam Essa - Kuwaiti Calm & Warm (runner-up in VOICES.md). The winner, Mohammed - Emirati (cWKuRwIA5GW57OPMLC3A), has live moderation, which ElevenLabs refuses for agents (checked 10 Dec 2026)."
+    }
+  },
+  "_translations": "The first messages in ur, bn, ml and ar are machine translated by Claude on 10 Dec 2026 and not yet checked by a native speaker. Check them before any farm worker hears them.",
+  "_models": "LLM claude-haiku-5-5 (fast, multilingual, not Gemini) with low reasoning effort (with none, its planning leaked into speech in a test), backups claude-sonnet-5-5 then gpt-6-luna; TTS eleven_v4_turbo, the v4 model the ElevenLabs docs give for real-time voice agents (10 Dec 2026).",
+  "name": "Talk to Saqi",
+  "tags": [
+    "saqi",
+    "tatweer-2026",
+    "team-visionary",
+    "stand-in-farm"
+  ],
+  "conversation_config": {
+    "agent": {
+      "first_message": "Hello, I am Saqi, a machine voice. Ask me how long to water today, when the next flush is, or how the palms on your farm have done.",
+      "language": "en",
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {
+          "farm_id": "F-00"
+        }
+      },
+      "prompt": {
+        "prompt": "@prompt.md",
+        "llm": "claude-haiku-5-5",
+        "temperature": 0,
+        "max_tokens": 1024,
+        "timezone": "Asia/Dubai",
+        "tool_ids": [
+          "@tool:get_morning_line",
+          "@tool:get_farm_history"
+        ],
+        "built_in_tools": {
+          "language_detection": {
+            "type": "system",
+            "name": "language_detection",
+            "description": "Call this silently, with no words of your own around it, when the person speaks Urdu, Bengali, Malayalam, Arabic or English and it is not the current language, or asks for one of them.",
+            "params": {
+              "system_tool_type": "language_detection"
+            },
+            "pre_tool_speech": "off"
+          }
+        },
+        "backup_llm_config": {
+          "preference": "override",
+          "order": [
+            "claude-sonnet-5-5",
+            "gpt-6-luna"
+          ]
+        },
+        "reasoning_effort": "low"
+      }
+    },
+    "tts": {
+      "model_id": "eleven_v4_turbo",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "stability": 0.6,
+      "similarity_boost": 0.75,
+      "speed": 0.95,
+      "text_normalisation_type": "elevenlabs"
+    },
+    "conversation": {
+      "max_duration_seconds": 300,
+      "client_events": [
+        "conversation_initiation_metadata",
+        "audio",
+        "interruption",
+        "user_transcript",
+        "agent_response",
+        "agent_response_correction",
+        "client_tool_call",
+        "agent_tool_response",
+        "ping"
+      ]
+    },
+    "language_presets": {
+      "ur": {
+        "overrides": {
+          "agent": {
+            "first_message": "السلام علیکم، میں ساقی ہوں، ایک مشینی آواز۔ مجھ سے پوچھیں کہ آج کتنی دیر پانی دینا ہے، اگلا فلش کب ہے، یا آپ کے فارم پر کھجور کے درخت کیسے رہے ہیں۔"
+          },
+          "tts": {
+            "voice_id": "UT6USLtoAlXHj5k4sOLY"
+          }
+        }
+      },
+      "bn": {
+        "overrides": {
+          "agent": {
+            "first_message": "আসসালামু আলাইকুম, আমি সাকি, একটি যন্ত্রের কণ্ঠ। আমাকে জিজ্ঞেস করুন আজ কতক্ষণ পানি দিতে হবে, পরের ফ্লাশ কবে, বা আপনার খামারের খেজুর গাছগুলো কেমন আছে।"
+          },
+          "tts": {
+            "voice_id": "eM84FpDatw6DWP4RF1iB"
+          }
+        }
+      },
+      "ml": {
+        "overrides": {
+          "agent": {
+            "first_message": "നമസ്കാരം, ഞാൻ സാഖി, ഒരു യന്ത്ര ശബ്ദമാണ്. ഇന്ന് എത്ര നേരം വെള്ളം കൊടുക്കണം, അടുത്ത ഫ്ലഷ് എപ്പോഴാണ്, അല്ലെങ്കിൽ നിങ്ങളുടെ ഫാമിലെ ഈന്തപ്പനകൾ എങ്ങനെയുണ്ട് എന്ന് എന്നോട് ചോദിക്കൂ."
+          },
+          "tts": {
+            "voice_id": "ZDJM0nlhLoAeknyir3H0"
+          }
+        }
+      },
+      "ar": {
+        "overrides": {
+          "agent": {
+            "first_message": "السلام عليكم، أنا ساقي، صوت آلي. اسألني كم دقيقة تسقي اليوم، ومتى الغسلة الجاية، أو كيف حال النخيل في مزرعتك."
+          },
+          "tts": {
+            "voice_id": "w0uhBAmNIG5kUDeaFEsA"
+          }
+        }
+      }
+    }
+  },
+  "platform_settings": {
+    "auth": {
+      "enable_auth": true
+    },
+    "overrides": {
+      "conversation_config_override": {
+        "agent": {
+          "language": true
+        },
+        "conversation": {
+          "text_only": true
+        }
+      }
+    },
+    "call_limits": {
+      "daily_limit": 300
+    }
+  }
+}

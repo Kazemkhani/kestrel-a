@@ -1,0 +1,12 @@
+{
+  "_note": "Ids are not secrets. Written by agent/sync.py.",
+  "agent_id": "agent_4301m9f1crxqf0xsn6ww398bwwnj",
+  "agent_name": "Talk to Saqi",
+  "tools": {
+    "client": {
+      "get_farm_history": "tool_5101m9f1c0qbfnaa22cass003g0c",
+      "get_morning_line": "tool_0601m9f1bzphfnb8hc1fjj3974wh"
+    }
+  },
+  "tools_in_use": "client"
+}
