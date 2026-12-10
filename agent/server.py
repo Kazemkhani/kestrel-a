@@ -8,17 +8,17 @@ server/app.py includes this router before it mounts the site, so these paths win
   GET /api/agent/token                    a short-lived conversation token; the API key stays here
   GET /api/agent/tools/get_morning_line   ?farm=&lang=  the morning line, as the agent may say it
   GET /api/agent/tools/get_farm_history   ?farm=        plots and the forty-year cluster summary
-  GET /api/agent/stub/morning-line        ?farm=&lang=  the CONTRACT STUB, shown openly
 
 The page's client tools call the two tool routes. Deployed, the same two routes are the targets
 of the webhook (server) tools in agent/spec/tools/*.webhook.json.
 
-Farm access. Stand-in farms (data/farms/<code>.json with "fixture": true) are open. A real farm is
-answered only when the request carries that farm's access token in the X-Saqi-Farm-Token header,
-which the page reads from the farm's private link and sends to these routes only: never to
-ElevenLabs, never into the agent's prompt or variables. The token is passed on to the calculator
-(GET /api/morning-line) and checked there; this router never stores or logs it. An unknown farm,
-a real farm without its token and a refused token all get the same 404 "not available" answer.
+Farm access follows server/access.py. Stand-in farms (fixtures/farms/, "stand_in": true) are open.
+A real farm is answered only with that farm's credential: its farm key in the X-Saqi-Farm-Key
+header (the page reads it from the farm's private link and sends it to these routes only, never to
+ElevenLabs, never into the agent's prompt or variables), or the owner's session cookie, which the
+browser sends by itself after the owner opened the card's private link. Both are passed on to
+GET /api/morning-line, which checks them; this router never stores or logs them. An unknown farm,
+a real farm without its credential and a refused one all get the same 404 "not available".
 No route here returns coordinates or outlines.
 """
 
@@ -35,7 +35,8 @@ import httpx
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 
-from agent import elevenlabs_api, stub_morning_line, tools
+from agent import elevenlabs_api, tools
+from server.access import TOKEN_HEADER, cookie_name
 
 HERE = Path(__file__).resolve().parent
 WEB = HERE / "web"
@@ -45,10 +46,7 @@ STAND_IN_FARM = "F-00"
 LANGS = ["ur", "bn", "ml", "ar", "en"]
 FARM_RE = re.compile(r"^[A-Z]-\d{2}$")
 TOKENS_PER_WINDOW, WINDOW_SECONDS = 12, 600
-FARM_TOKEN_HEADER = "X-Saqi-Farm-Token"
-# How the calculator expects the token. ASSUMPTION until wp/morning-line lands: a query parameter
-# "token" and the same header; change only here if its route names it differently.
-CALCULATOR_TOKEN_PARAM = "token"
+FARM_TOKEN_HEADER = TOKEN_HEADER  # "X-Saqi-Farm-Key", as server/access.py reads it
 
 router = APIRouter()
 _token_log: dict[str, deque] = {}
@@ -61,10 +59,6 @@ def agent_id() -> str | None:
     if AGENT_ID_FILE.is_file():
         return json.loads(AGENT_ID_FILE.read_text(encoding="utf-8")).get("agent_id")
     return None
-
-
-def has_route(app, path: str) -> bool:
-    return any(getattr(r, "path", None) == path for r in app.routes)
 
 
 def _bad(message: str, status: int = 400) -> JSONResponse:
@@ -94,8 +88,7 @@ def talk_file(rel: str):
 # ---- config and token ---------------------------------------------------------------------------
 
 @router.get("/api/agent/config")
-def config(request: Request) -> dict:
-    real = has_route(request.app, MORNING_LINE_PATH)
+def config() -> dict:
     return {
         "agent_id": agent_id(),
         "voice_ready": bool(agent_id() and elevenlabs_api.api_key()),
@@ -103,7 +96,7 @@ def config(request: Request) -> dict:
         "farm_is_stand_in": True,
         "stand_in_farms": tools.stand_in_farms(),
         "languages": LANGS,
-        "morning_line_source": "calculator" if real else "contract stub",
+        "morning_line_source": "calculator",
         "libsamplerate_path": "/talk/vendor/libsamplerate-js-2.1.2/libsamplerate.worklet.js",
     }
 
@@ -142,37 +135,38 @@ def _farm_token(request: Request) -> str | None:
     return tok if 8 <= len(tok) <= 256 and tok.isprintable() else None
 
 
-async def fetch_morning_line(app, farm: str, lang: str, farm_token: str | None = None) -> tuple[dict | None, str]:
-    """The calculator's answer when its route is on this app, else the contract stub.
-    None means not available (unknown farm, or a real farm whose token is missing or refused)."""
-    stand_in = tools.is_stand_in_farm(farm)
-    if not stand_in and not farm_token:
-        return None, "access rule"
-    if has_route(app, MORNING_LINE_PATH):
-        params, headers = {"farm": farm, "lang": lang}, {}
-        if farm_token:
-            params[CALCULATOR_TOKEN_PARAM] = farm_token
-            headers[FARM_TOKEN_HEADER] = farm_token
-        transport = httpx.ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://saqi.local", timeout=20.0) as c:
-            r = await c.get(MORNING_LINE_PATH, params=params, headers=headers)
-        if r.status_code in (401, 403, 404):
-            return None, "calculator"
-        r.raise_for_status()
-        return r.json(), "calculator"
-    if not stand_in:
-        return None, "contract stub"  # the stub never answers for a real farm
-    return stub_morning_line.morning_line(farm, lang), "contract stub"
+async def fetch_morning_line(request: Request, farm: str, lang: str, day: str | None = None) -> dict | None:
+    """The calculator's answer, asked in process through its own route and access check.
+    None means not available (unknown farm, or a real farm whose credential is missing or refused)."""
+    headers, cookies = {}, {}
+    key = _farm_token(request)
+    if key:
+        headers[FARM_TOKEN_HEADER] = key
+    session = request.cookies.get(cookie_name(farm))
+    if session:
+        cookies[cookie_name(farm)] = session
+    transport = httpx.ASGITransport(app=request.app)
+    async with httpx.AsyncClient(transport=transport, base_url="https://saqi.local", timeout=30.0,
+                                 cookies=cookies) as c:
+        params = {"farm": farm, "lang": lang, **({"date": day} if day else {})}
+        r = await c.get(MORNING_LINE_PATH, params=params, headers=headers)
+    if r.status_code in (401, 403, 404):
+        return None
+    r.raise_for_status()
+    return r.json()
 
 
 @router.get("/api/agent/tools/get_morning_line")
-async def get_morning_line(request: Request, farm: str = Query(STAND_IN_FARM), lang: str = Query("en")):
+async def get_morning_line(request: Request, farm: str = Query(STAND_IN_FARM), lang: str = Query("en"),
+                           day: str | None = Query(None, alias="date", description="YYYY-MM-DD; default today")):
     if not _farm_ok(farm):
         return _bad("farm codes look like F-00")
     if lang not in LANGS:
         return _bad(f"lang must be one of {', '.join(LANGS)}")
+    if day is not None and not re.match(r"^\d{4}-\d{2}-\d{2}$", day):
+        return _bad("date looks like 2026-12-10")
     try:
-        payload, source = await fetch_morning_line(request.app, farm, lang, _farm_token(request))
+        payload = await fetch_morning_line(request, farm, lang, day)
     except (httpx.HTTPError, ValueError):
         view = tools.morning_line_view(None)
         view["error"] = "the calculator did not answer"
@@ -180,8 +174,8 @@ async def get_morning_line(request: Request, farm: str = Query(STAND_IN_FARM), l
     if payload is None:
         return JSONResponse(tools.not_available("get_morning_line", farm), status_code=404)
     view = tools.morning_line_view(payload)
-    view["source"] = source
-    return JSONResponse(view)
+    view["source"] = "Saqi calculator, GET /api/morning-line"
+    return JSONResponse(view, headers={"cache-control": "no-store"})
 
 
 @router.get("/api/agent/tools/get_farm_history")
@@ -201,13 +195,3 @@ def get_farm_history(request: Request, farm: str = Query(STAND_IN_FARM)):
     if view is None:
         return JSONResponse(tools.not_available("get_farm_history", farm), status_code=404)
     return JSONResponse(view)
-
-
-@router.get("/api/agent/stub/morning-line")
-def stub_route(farm: str = Query(STAND_IN_FARM), lang: str = Query("en")):
-    if not _farm_ok(farm) or lang not in LANGS:
-        return _bad("farm like F-00 and lang one of " + ", ".join(LANGS))
-    payload = stub_morning_line.morning_line(farm, lang) if tools.is_stand_in_farm(farm) else None
-    if payload is None:
-        return _bad(f"the stub knows only {', '.join(stub_morning_line.FARMS)}", 404)
-    return JSONResponse(payload)
