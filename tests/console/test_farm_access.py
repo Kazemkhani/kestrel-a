@@ -186,6 +186,26 @@ def test_card_is_404_for_unknown_or_unauthorised_and_has_no_referrer(registry):
     assert r.headers["cache-control"] == "no-store"
 
 
+def test_card_404_is_one_calm_page_for_every_id_and_the_api_keeps_json(registry):
+    _, token = registry
+    pages = [client().get("/card/F-55"), client().get("/card/F-01"), client().get("/card/F-01", params={"code": "guess"}),
+             client().get("/card/F-01", headers={TOKEN_HEADER: "wrong"}), client().get("/card/not-a-farm")]
+    for r in pages:
+        assert r.status_code == 404 and r.headers["content-type"].startswith("text/html")
+        assert r.headers["referrer-policy"] == "no-referrer" and r.headers["cache-control"] == "no-store"
+    assert len({r.text for r in pages}) == 1, "every unknown or unauthorised id gets the same bytes"
+    t = pages[0].text
+    assert 'data-test="not-found"' in t and '<html lang="en"' in t and "#F7F3EC".lower() in t.lower()
+    assert "F-55" not in t and "F-01" not in t and "detail" not in t and token not in t
+    assert 'lang="ar"' in t and 'href="/"' in t
+    other = client().get("/no-such-page")
+    assert other.status_code == 404 and other.text == t
+    j = api("F-55")
+    assert j.status_code == 404 and j.headers["content-type"].startswith("application/json") and "detail" in j.json()
+    assert client().get("/api/agent/tools/get_morning_line", params={"farm": "F-55"}).headers[
+        "content-type"].startswith("application/json")
+
+
 def test_link_code_becomes_a_strict_cookie_and_a_clean_redirect(registry):
     code = issue_link_code("F-01")
     r = client().get("/card/F-01", params={"code": code, "lang": "ar"})
