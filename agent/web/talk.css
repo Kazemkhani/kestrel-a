@@ -1,3 +1,35 @@
+/* Talk to Saqi. Brand: Paper background, Deep Palm text, Saqi Teal for the one action, Noto Sans and
+   Noto Sans Arabic (served by the card's asset route, so the page reads no outside address). */
+@font-face {
+  font-family: "Noto Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-arabic-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-arabic-600.woff2") format("woff2");
+}
 :root {
   --paper: #f7f3ec;
   --deep: #193f38;
@@ -7,7 +39,7 @@
   --sand-ink: #9c5e2e;
   --line: #d9d1c3;
   --latin: "Noto Sans", "Segoe UI", system-ui, sans-serif;
-  --arabic: "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
+  --arabic: "Noto Sans Arabic", "Noto Sans", "Geeza Pro", Tahoma, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -24,8 +56,8 @@ body {
   font-family: var(--arabic);
 }
 .band {
-  background: #7a1f1f;
-  color: #fff;
+  background: var(--deep);
+  color: var(--paper);
   font: 700 16px/1.4 var(--latin);
   padding: 8px 16px;
 }
@@ -42,20 +74,21 @@ footer {
 header {
   padding-top: 20px;
 }
+.home {
+  display: inline-block;
+  margin: 8px 0;
+}
 .lockup {
   display: block;
   width: 216px;
   height: auto;
-  margin: 8px 0 8px;
 }
 .lede {
   margin: 0 0 16px;
   font-size: 18px;
 }
 .label {
-  font: 500 13px/1.4 var(--latin);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font: 700 15px/1.4 var(--latin);
   margin: 20px 0 8px;
 }
 .farm {
@@ -71,16 +104,14 @@ header {
   font-weight: 700;
   font-size: 20px;
 }
+/* The farm's kind, said in words beside its name, not a badge. */
 .tag {
-  background: var(--sand-ink);
-  color: var(--paper);
-  font: 700 13px/1 var(--latin);
-  padding: 6px 8px;
-  border-radius: 4px;
-  letter-spacing: 0.04em;
+  color: var(--deep);
+  font: 500 15px/1.4 var(--latin);
+  letter-spacing: 0.03em;
 }
-.tag.private {
-  background: var(--frond);
+.tag::before {
+  content: "\00B7\00A0";
 }
 .farm-note {
   flex-basis: 100%;
@@ -94,8 +125,8 @@ header {
 .chip {
   min-height: 44px;
   padding: 8px 14px;
-  border-radius: 22px;
-  border: 1.5px solid var(--teal);
+  border-radius: 8px;
+  border: 2px solid var(--teal);
   background: transparent;
   color: var(--deep);
   font: 500 16px/1.2 var(--latin);
@@ -129,7 +160,7 @@ header {
   margin: 28px 0 8px;
   padding: 16px;
   border: 0;
-  border-radius: 48px;
+  border-radius: 16px;
   background: var(--teal);
   color: var(--paper);
   font: 700 30px/1.2 var(--latin);
@@ -162,9 +193,9 @@ header {
   min-height: 120px;
   max-height: 50vh;
   overflow-y: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fffdf8;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  background: transparent;
 }
 .transcript li {
   padding: 10px 14px;
@@ -186,7 +217,7 @@ header {
   color: var(--sand-ink);
 }
 .transcript .empty {
-  color: #5b6b66;
+  color: var(--deep);
   font-size: 15px;
 }
 .rules {

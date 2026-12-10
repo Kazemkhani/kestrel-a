@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="saqi-bundle" content="cluster/meta.json" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="../brand/saqi-favicon.svg" type="image/svg+xml" />
     <title>Saqi: Liwa farm map, Mezaira'a cluster</title>
     <style>
       @font-face {
@@ -49,8 +49,8 @@
           sans-serif;
       }
       .band {
-        background: #7a1f1f;
-        color: #fff;
+        background: var(--deep);
+        color: var(--paper);
         font:
           700 16px/1.4 "Noto Sans",
           sans-serif;
@@ -63,10 +63,25 @@
         margin: 0 auto;
         padding: 0 16px;
       }
+      .lockup {
+        display: block;
+        width: 180px;
+        margin: 20px 0 4px;
+      }
+      .lockup img {
+        display: block;
+        width: 180px;
+        height: auto;
+      }
       h1 {
         font-size: 32px;
         line-height: 1.2;
-        margin: 20px 0 4px;
+        margin: 12px 0 4px;
+      }
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 26px;
+        }
       }
       h2 {
         font-size: 20px;
@@ -92,10 +107,8 @@
         }
       }
       .panel {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 14px;
+        border-top: 2px solid var(--line);
+        padding: 12px 0 4px;
       }
       #map svg {
         width: 100%;
@@ -135,19 +148,19 @@
       }
       .cell:hover,
       .cell:focus {
-        stroke: #fff;
+        stroke: var(--paper);
         stroke-width: 0.9;
         outline: none;
       }
       .cell.selected {
-        stroke: #fff;
+        stroke: var(--paper);
         stroke-width: 1.1;
       }
       .cell.not_enough_data {
         fill: transparent;
         stroke: var(--paper);
-        stroke-width: 0.4;
-        stroke-dasharray: 0.8 0.6;
+        stroke-width: 0.5;
+        stroke-opacity: 0.8;
       }
       .controls {
         display: flex;
@@ -158,18 +171,24 @@
       }
       .controls button {
         font:
-          500 14px "Noto Sans",
+          500 15px "Noto Sans",
           sans-serif;
-        color: var(--deep);
-        background: var(--paper);
-        border: 1px solid var(--deep);
-        border-radius: 16px;
-        padding: 4px 12px;
+        color: var(--teal);
+        background: transparent;
+        border: 2px solid var(--teal);
+        border-radius: 8px;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 14px;
         cursor: pointer;
       }
       .controls button[aria-pressed="true"] {
-        background: var(--deep);
+        background: var(--teal);
         color: var(--paper);
+      }
+      .controls button:focus-visible {
+        outline: 3px solid var(--deep);
+        outline-offset: 2px;
       }
       .legend {
         display: flex;
@@ -182,26 +201,34 @@
           500 14px "Noto Sans",
           sans-serif;
       }
-      .chip {
-        display: inline-block;
-        padding: 1px 10px;
-        border-radius: 12px;
-        color: var(--paper);
-        font-weight: 700;
+      /* The legend: a square of the state's colour, as on the map, then its word. */
+      .legend li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
       }
-      .chip.steady {
+      .swatch {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 2px;
+        flex: none;
+      }
+      .swatch.steady {
         background: var(--steady);
       }
-      .chip.slipping {
+      .swatch.slipping {
         background: var(--slipping);
       }
-      .chip.lost {
+      .swatch.lost {
         background: var(--lost);
       }
-      .chip.not_enough_data {
-        background: transparent;
-        color: var(--deep);
-        border: 1px dashed var(--deep);
+      .swatch.not_enough_data {
+        background: var(--paper);
+        border: 1px solid var(--deep);
+      }
+      .legend b {
+        font-weight: 700;
       }
       .counts {
         font-size: 17px;
@@ -223,6 +250,12 @@
         padding-top: 20px;
         padding-bottom: 24px;
       }
+      footer p {
+        margin: 0 0 8px;
+      }
+      a {
+        color: var(--teal);
+      }
       table.lost-years {
         border-collapse: collapse;
         font-size: 14px;
@@ -235,6 +268,13 @@
   <body>
     <div id="band"></div>
     <header>
+      <a class="lockup" href="/" aria-label="Saqi home"
+        ><img
+          src="../brand/saqi-lockup-bilingual.svg"
+          alt="Saqi, ساقي"
+          width="180"
+          height="55"
+      /></a>
       <h1>Liwa farm map: the Mezaira'a cluster</h1>
       <p class="caption">
         About 3 km west of Mezaira'a, Liwa. Every square is a 90 m cell where
@@ -258,7 +298,8 @@
             </button>
           </div>
           <div class="controls zoom" role="group" aria-label="Zoom the map">
-            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <span class="caption">Zoom:</span>
+            <button type="button" id="zoom-in" aria-label="Zoom in">&plus;</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
             <button type="button" id="zoom-all">Whole map</button>
           </div>
@@ -627,12 +668,15 @@
             ["not_enough_data", "no_label_2025"],
           ].forEach(function (pair) {
             var li = document.createElement("li");
-            var chip = document.createElement("span");
-            chip.className = "chip " + pair[0];
-            chip.textContent = STATE_WORDS[pair[0]];
-            li.appendChild(chip);
+            var sw = document.createElement("span");
+            sw.className = "swatch " + pair[0];
+            sw.setAttribute("aria-hidden", "true");
+            var word = document.createElement("b");
+            word.textContent = STATE_WORDS[pair[0]];
+            li.appendChild(sw);
+            li.appendChild(word);
             li.appendChild(
-              document.createTextNode(" " + heads[pair[1]].value + " cells"),
+              document.createTextNode(heads[pair[1]].value + " cells"),
             );
             legend.appendChild(li);
           });
@@ -782,7 +826,7 @@
           for (var t = 0; t <= y1 + 1e-9; t += 0.1) {
             el(
               "line",
-              { x1: L, x2: W - R, y1: py(t), y2: py(t), stroke: "#e6dfd2" },
+              { x1: L, x2: W - R, y1: py(t), y2: py(t), stroke: "#D9D1C3" },
               svg,
             );
             el(

@@ -58,7 +58,7 @@
     el("farm-name").textContent = "Farm " + farm;
     el("band").hidden = !standIn;
     var tag = el("farm-tag");
-    tag.textContent = standIn ? "STAND-IN" : "PRIVATE LINK";
+    tag.textContent = standIn ? "Stand-in farm" : "Private link";
     tag.className = standIn ? "tag" : "tag private";
     el("farm-note").textContent = standIn
       ? "Invented farm for the demonstration. Its numbers are not a result."

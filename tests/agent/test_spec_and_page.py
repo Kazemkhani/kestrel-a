@@ -101,7 +101,10 @@ def test_talk_page_is_served_with_its_band_and_only_local_files():
     assert "STAND-IN DATA, NOT A RESULT" in html
     assert "Student prototype for the Tatweer Hackathon, Edition 2." in " ".join(html.split())
     refs = re.findall(r'(?:src|href)="([^"]+)"', html)
-    assert refs and all(ref.startswith("/talk/") or ref.startswith("data:") for ref in refs), refs
+    assert refs and all(ref.startswith("/talk/") or ref.startswith("data:") or ref == "/" for ref in refs), refs
+    css = c.get("/talk/talk.css").text
+    for font in re.findall(r'url\("([^"]+)"\)', css):
+        assert font.startswith("/card/assets/") and c.get(font).status_code == 200, font
     for ref in refs:
         if ref.startswith("/talk/"):
             assert c.get(ref).status_code == 200, ref
