@@ -1,0 +1,27 @@
+# Talk to Saqi: recorded test conversations
+
+Six conversations with the live agent `agent_4301m9f1crxqf0xsn6ww398bwwnj`, recorded on 10 December 2026 by `agent/converse.py` through the ElevenLabs agent WebSocket in text-only mode (no audio was made). Each tool call was answered by our own route, exactly as the `/talk` page answers it. All six passed every check: every number the agent said is a number a tool returned in that conversation, and the answer to "how long do I water today?" names each line's minutes. Farm F-00 is a STAND-IN and the morning line came from the CONTRACT STUB (`agent/stub_morning_line.py`): the numbers are invented, not a result.
+
+**Machine translated.** Every question and answer outside English was written by a machine and has not been checked by a native speaker.
+
+| Conversation                         | Language chosen at start                                       | Checks | One exchange                                                                                                                                                                                                                                                                                          |
+| ------------------------------------ | -------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [en](transcript-en.md)               | English                                                        | 5 of 5 | "How long do I water today?" Saqi: "Today, Friday, run line L1 for 45 minutes and line L2 for 50 minutes, not 90. These are invented numbers for a demonstration farm. On Monday, add one long flush: 120 minutes on each line, to wash the salt below the roots. This is advice. The owner decides." |
+| [ur](transcript-ur.md)               | Urdu                                                           | 4 of 4 | "آج میں کتنی دیر پانی دوں؟" Saqi: "آج لائن L1 کو 45 منٹ اور لائن L2 کو 50 منٹ پانی دیں، 90 منٹ نہیں۔ ... یہ مشورہ ہے۔ فیصلہ مالک کا ہے۔"                                                                                                                                                              |
+| [bn](transcript-bn.md)               | Bengali                                                        | 3 of 3 | "আজ আমি কতক্ষণ পানি দেব?" Saqi: "আজ L1 লাইনে ৪৫ মিনিট এবং L2 লাইনে ৫০ মিনিট পানি দিন, ৯০ মিনিট নয়। ..." (Bengali digits, read as 45, 50, 90)                                                                                                                                                           |
+| [ml](transcript-ml.md)               | Malayalam                                                      | 4 of 4 | "ഇന്ന് ഞാൻ എത്ര നേരം വെള്ളം കൊടുക്കണം?" Saqi: "... ഇന്ന് ലൈൻ L1 45 മിനിറ്റും ലൈൻ L2 50 മിനിറ്റും ഓടിക്കുക, 90 അല്ല. തിങ്കളാഴ്ച ഫ്ലഷ്: ഓരോ ലൈനിലും 120 മിനിറ്റ് ..."                                                                                                                                                         |
+| [ar](transcript-ar.md)               | Gulf Arabic                                                    | 4 of 4 | "كم دقيقة أسقي اليوم؟" Saqi: "اليوم اسقِ الخط L1 لمدة 45 دقيقة، والخط L2 لمدة 50 دقيقة، بدل 90 دقيقة. ... هذه نصيحة. صاحب المزرعة هو من يقرر."                                                                                                                                                         |
+| [detect-bn](transcript-detect-bn.md) | none: the call starts in English and the person speaks Bengali | 3 of 3 | The agent called `language_detection` and answered in Bengali with 45 and 50 minutes                                                                                                                                                                                                                  |
+
+The tool's numbers for F-00: line L1 45 minutes, line L2 50 minutes, usual 90; flush on Monday 14 December, 120 minutes per line.
+
+**A farm the caller may not see.** In the English conversation the person asks about farm F-07. The tool answers "this farm's data is not available here", and Saqi says: "I cannot give watering numbers for farm F-07 right now, because its data is not available here. Please check the farm card, or ask the person who sends the morning line." No number was said (check REFUSES).
+
+**What the checks do not cover.** They read digits only; a number spelt out in words would not be checked. The follow-up "when is the next flush?" was usually answered from the first tool result in the same conversation rather than a new call; the numbers still match that result. Nobody has listened to the voices in a live call in any language yet.
+
+## Screenshots of `/talk`
+
+- `talk-1280x720.png`: the page before a call, at 1280 by 720.
+- `talk-live-390x844.png`: a phone-sized page during a live WebRTC call started through the token route, after the agent's greeting arrived (headless Chromium on the Mac mini, with a silent test microphone).
+
+Run again: `export ELEVENLABS_API_KEY=$(security find-generic-password -s elevenlabs-api -w)` in your shell, then `uv run python -m agent.converse`.
