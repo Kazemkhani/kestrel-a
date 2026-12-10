@@ -1,0 +1,32 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "template_version": "en-1",
+  "digits": "ascii",
+  "machine_translated": false,
+  "checked_by_role": "written in English by the team (AI session for Lane 1, from 03-PRODUCT-SAQI.md section 5.1)",
+  "day_names": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "parts": {
+    "greet": "Good morning.",
+    "run_all": "Today, {day}, run each line for {run} minutes.",
+    "run_all_vs": "Today, {day}, run each line for {run} minutes, not {current}.",
+    "run_intro": "Today, {day}:",
+    "run_item": "Line {n}, {run} minutes.",
+    "flush_all_later": "On {flush_day}, add one long flush: {flush} more minutes on each line, to wash the salt below the roots.",
+    "flush_all_today": "Today, add one long flush as well: {flush} more minutes on each line, to wash the salt below the roots.",
+    "flush_intro_later": "On {flush_day}, add one long flush to wash the salt below the roots:",
+    "flush_intro_today": "Today, add one long flush as well, to wash the salt below the roots:",
+    "flush_item": "Line {n}, {flush} more minutes.",
+    "close": "This is advice. The owner decides.",
+    "keep_usual": "Good morning. Today, keep your usual schedule. Saqi has no new advice today.",
+    "expert_needed": "Good morning. Today, keep your usual schedule. The well reading needs an expert to look at it. The owner will be told."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "lang": "ar",
+  "dir": "rtl",
+  "template_version": "ar-1",
+  "digits": "ascii",
+  "machine_translated": true,
+  "note": "Machine translated by an AI session (Claude) on 10 December 2026 from en.json. Not yet checked by a native speaker: never send to a real worker until voice/templates/CHECKS.md records a check. Gulf Arabic; check whether workers say غسلة or فلش for a flush.",
+  "day_names": [
+    "الاثنين",
+    "الثلاثاء",
+    "الأربعاء",
+    "الخميس",
+    "الجمعة",
+    "السبت",
+    "الأحد"
+  ],
+  "parts": {
+    "greet": "صباح الخير.",
+    "run_all": "اليوم، {day}، شغّل كل خط {run} دقيقة.",
+    "run_all_vs": "اليوم، {day}، شغّل كل خط {run} دقيقة، بدل {current}.",
+    "run_intro": "اليوم، {day}:",
+    "run_item": "الخط {n}، {run} دقيقة.",
+    "flush_all_later": "يوم {flush_day}، زيد غسلة وحدة طويلة: {flush} دقيقة زيادة على كل خط، عشان الملح ينزل تحت الجذور.",
+    "flush_all_today": "واليوم زيد غسلة وحدة طويلة: {flush} دقيقة زيادة على كل خط، عشان الملح ينزل تحت الجذور.",
+    "flush_intro_later": "يوم {flush_day}، زيد غسلة وحدة طويلة عشان الملح ينزل تحت الجذور:",
+    "flush_intro_today": "واليوم زيد غسلة وحدة طويلة عشان الملح ينزل تحت الجذور:",
+    "flush_item": "الخط {n}، {flush} دقيقة زيادة.",
+    "close": "هذي نصيحة. والقرار لصاحب المزرعة.",
+    "keep_usual": "صباح الخير. اليوم خلك على جدولك المعتاد. ما عند ساقي نصيحة جديدة اليوم.",
+    "expert_needed": "صباح الخير. اليوم خلك على جدولك المعتاد. قراءة البئر تحتاج خبير يشوفها. وبنخبر صاحب المزرعة."
+  }
+}

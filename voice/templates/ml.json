@@ -1,0 +1,32 @@
+{
+  "lang": "ml",
+  "dir": "ltr",
+  "template_version": "ml-1",
+  "digits": "ascii",
+  "machine_translated": true,
+  "note": "Machine translated by an AI session (Claude) on 10 December 2026 from en.json. Not yet checked by a native speaker: never send to a real worker until voice/templates/CHECKS.md records a check. സുപ്രഭാതം is formal; a colloquial greeting may suit workers better. Check ലൈൻ and ഫ്ലഷ്.",
+  "day_names": [
+    "തിങ്കളാഴ്ച",
+    "ചൊവ്വാഴ്ച",
+    "ബുധനാഴ്ച",
+    "വ്യാഴാഴ്ച",
+    "വെള്ളിയാഴ്ച",
+    "ശനിയാഴ്ച",
+    "ഞായറാഴ്ച"
+  ],
+  "parts": {
+    "greet": "സുപ്രഭാതം.",
+    "run_all": "ഇന്ന്, {day}, ഓരോ ലൈനും {run} മിനിറ്റ് പ്രവർത്തിപ്പിക്കുക.",
+    "run_all_vs": "ഇന്ന്, {day}, ഓരോ ലൈനും {current} അല്ല, {run} മിനിറ്റ് പ്രവർത്തിപ്പിക്കുക.",
+    "run_intro": "ഇന്ന്, {day}:",
+    "run_item": "ലൈൻ {n}, {run} മിനിറ്റ്.",
+    "flush_all_later": "{flush_day} ഒരു നീണ്ട ഫ്ലഷ് കൂടി ചെയ്യുക: ഓരോ ലൈനിലും {flush} മിനിറ്റ് കൂടി, ഉപ്പ് വേരുകൾക്ക് താഴേക്ക് പോകാൻ.",
+    "flush_all_today": "ഇന്ന് ഒരു നീണ്ട ഫ്ലഷ് കൂടി ചെയ്യുക: ഓരോ ലൈനിലും {flush} മിനിറ്റ് കൂടി, ഉപ്പ് വേരുകൾക്ക് താഴേക്ക് പോകാൻ.",
+    "flush_intro_later": "{flush_day} ഉപ്പ് വേരുകൾക്ക് താഴേക്ക് പോകാൻ ഒരു നീണ്ട ഫ്ലഷ് കൂടി ചെയ്യുക:",
+    "flush_intro_today": "ഇന്ന് ഉപ്പ് വേരുകൾക്ക് താഴേക്ക് പോകാൻ ഒരു നീണ്ട ഫ്ലഷ് കൂടി ചെയ്യുക:",
+    "flush_item": "ലൈൻ {n}, {flush} മിനിറ്റ് കൂടി.",
+    "close": "ഇത് ഉപദേശമാണ്. ഉടമയാണ് തീരുമാനിക്കുന്നത്.",
+    "keep_usual": "സുപ്രഭാതം. ഇന്ന് പതിവ് സമയക്രമം തന്നെ തുടരുക. ഇന്ന് സാഖിക്ക് പുതിയ ഉപദേശമില്ല.",
+    "expert_needed": "സുപ്രഭാതം. ഇന്ന് പതിവ് സമയക്രമം തന്നെ തുടരുക. കിണറിലെ റീഡിംഗ് ഒരു വിദഗ്ധൻ നോക്കേണ്ടതുണ്ട്. ഉടമയെ അറിയിക്കും."
+  }
+}

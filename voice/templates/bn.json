@@ -1,0 +1,32 @@
+{
+  "lang": "bn",
+  "dir": "ltr",
+  "template_version": "bn-1",
+  "digits": "ascii",
+  "machine_translated": true,
+  "note": "Machine translated by an AI session (Claude) on 10 December 2026 from en.json. Not yet checked by a native speaker: never send to a real worker until voice/templates/CHECKS.md records a check. Check ফ্লাশ (speech to text heard it as 'flash') and Bangladeshi against West Bengal wording.",
+  "day_names": [
+    "সোমবার",
+    "মঙ্গলবার",
+    "বুধবার",
+    "বৃহস্পতিবার",
+    "শুক্রবার",
+    "শনিবার",
+    "রবিবার"
+  ],
+  "parts": {
+    "greet": "শুভ সকাল।",
+    "run_all": "আজ, {day}, প্রতিটি লাইন {run} মিনিট চালান।",
+    "run_all_vs": "আজ, {day}, প্রতিটি লাইন {run} মিনিট চালান, {current} নয়।",
+    "run_intro": "আজ, {day}:",
+    "run_item": "লাইন {n}, {run} মিনিট।",
+    "flush_all_later": "{flush_day} একবার লম্বা ফ্লাশও দিন: প্রতিটি লাইনে আরও {flush} মিনিট, যাতে লবণ শিকড়ের নিচে নেমে যায়।",
+    "flush_all_today": "আজ একবার লম্বা ফ্লাশও দিন: প্রতিটি লাইনে আরও {flush} মিনিট, যাতে লবণ শিকড়ের নিচে নেমে যায়।",
+    "flush_intro_later": "{flush_day} একবার লম্বা ফ্লাশও দিন, যাতে লবণ শিকড়ের নিচে নেমে যায়:",
+    "flush_intro_today": "আজ একবার লম্বা ফ্লাশও দিন, যাতে লবণ শিকড়ের নিচে নেমে যায়:",
+    "flush_item": "লাইন {n}, আরও {flush} মিনিট।",
+    "close": "এটা পরামর্শ। মালিক সিদ্ধান্ত নেবেন।",
+    "keep_usual": "শুভ সকাল। আজ আপনার নিয়মিত সময়সূচি রাখুন। আজ সাকির কোনো নতুন পরামর্শ নেই।",
+    "expert_needed": "শুভ সকাল। আজ আপনার নিয়মিত সময়সূচি রাখুন। কূপের রিডিং একজন বিশেষজ্ঞকে দেখাতে হবে। মালিককে জানানো হবে।"
+  }
+}

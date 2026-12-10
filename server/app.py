@@ -1,6 +1,7 @@
 """Saqi's small server: a health check and the built site as plain files.
 
-Serves dist/site/ when it exists (made by scripts/build.py), else web/.
+Serves dist/site/ when it exists (made by scripts/build.py), else web/, and the Saqi routes:
+GET /api/morning-line (server/morning_api.py) and the farm card at /card/<farm> (server/card.py).
 Holds no database and reads no request logs.
 """
 
@@ -10,6 +11,8 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+
+from server.morning_api import router as morning_router
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,5 +29,7 @@ app = FastAPI(title="Saqi", docs_url=None, redoc_url=None, openapi_url=None)
 def healthz() -> dict:
     return {"ok": True}
 
+
+app.include_router(morning_router)
 
 app.mount("/", StaticFiles(directory=site_dir(), html=True), name="site")

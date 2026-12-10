@@ -1,0 +1,32 @@
+{
+  "lang": "ur",
+  "dir": "rtl",
+  "template_version": "ur-1",
+  "digits": "ascii",
+  "machine_translated": true,
+  "note": "Machine translated by an AI session (Claude) on 10 December 2026 from en.json. Not yet checked by a native speaker: never send to a real worker until voice/templates/CHECKS.md records a check. Check that workers use the loanwords لائن and فلش.",
+  "day_names": [
+    "پیر",
+    "منگل",
+    "بدھ",
+    "جمعرات",
+    "جمعہ",
+    "ہفتہ",
+    "اتوار"
+  ],
+  "parts": {
+    "greet": "صبح بخیر۔",
+    "run_all": "آج، {day}، ہر لائن {run} منٹ چلائیں۔",
+    "run_all_vs": "آج، {day}، ہر لائن {run} منٹ چلائیں، {current} نہیں۔",
+    "run_intro": "آج، {day}:",
+    "run_item": "لائن {n}، {run} منٹ۔",
+    "flush_all_later": "{flush_day} کو ایک لمبا فلش بھی کریں: ہر لائن پر {flush} منٹ مزید، تاکہ نمک جڑوں سے نیچے چلا جائے۔",
+    "flush_all_today": "آج ایک لمبا فلش بھی کریں: ہر لائن پر {flush} منٹ مزید، تاکہ نمک جڑوں سے نیچے چلا جائے۔",
+    "flush_intro_later": "{flush_day} کو ایک لمبا فلش بھی کریں، تاکہ نمک جڑوں سے نیچے چلا جائے:",
+    "flush_intro_today": "آج ایک لمبا فلش بھی کریں، تاکہ نمک جڑوں سے نیچے چلا جائے:",
+    "flush_item": "لائن {n}، {flush} منٹ مزید۔",
+    "close": "یہ مشورہ ہے۔ فیصلہ مالک کرے گا۔",
+    "keep_usual": "صبح بخیر۔ آج اپنا معمول کا شیڈول رکھیں۔ آج ساقی کے پاس کوئی نیا مشورہ نہیں ہے۔",
+    "expert_needed": "صبح بخیر۔ آج اپنا معمول کا شیڈول رکھیں۔ کنویں کی ریڈنگ کسی ماہر کو دکھانی ہے۔ مالک کو بتا دیا جائے گا۔"
+  }
+}
