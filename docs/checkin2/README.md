@@ -25,6 +25,10 @@ What this shows: palm vigour from Landsat, every year since 1986. What it does n
 
 Each clear Landsat view of a plot, 1984 to 2025, gives one NDVI value; each year's point is their median. Rule, constants and sources: [docs/METHOD.md](../METHOD.md#vigour). Route: the USGS Landsat archive as copied by the Microsoft Planetary Computer, read without an account. The Earth Engine version follows once the team's project is registered.
 
+## Story video
+
+A 45-second story illustration of Saqi: [landscape](saqi-story-landscape.mp4), [portrait](saqi-story-portrait.mp4). The figures in its voice message are examples.
+
 ## Credits
 
 Landsat 4, 5, 7, 8 and 9 images courtesy of the U.S. Geological Survey.
