@@ -101,13 +101,17 @@ def test_talk_page_is_served_with_its_band_and_only_local_files():
     assert "STAND-IN DATA, NOT A RESULT" in html
     assert "Student prototype for the Tatweer Hackathon, Edition 2." in " ".join(html.split())
     refs = re.findall(r'(?:src|href)="([^"]+)"', html)
-    assert refs and all(ref.startswith("/talk/") or ref.startswith("data:") or ref == "/" for ref in refs), refs
+    # Only this site's own files and pages: the talk files, the shared design layer (/s/) and the other pages.
+    assert refs and all(ref.startswith("data:") or (ref.startswith("/") and not ref.startswith("//")) for ref in refs), refs
+    assert "/s/saqi.css" in refs and "/talk/talk.js" in refs
     css = c.get("/talk/talk.css").text
     for font in re.findall(r'url\("([^"]+)"\)', css):
         assert font.startswith("/card/assets/") and c.get(font).status_code == 200, font
     for ref in refs:
-        if ref.startswith("/talk/"):
+        if ref.startswith("/talk/") or ref.startswith("/s/"):
             assert c.get(ref).status_code == 200, ref
+    for font in re.findall(r'url\("([^"]+)"\)', c.get("/s/saqi.css").text):
+        assert font.startswith("/card/assets/") and c.get(font).status_code == 200, font
     assert c.get("/talk/../server/app.py").status_code == 404
     assert c.get("/talk/talk.html").status_code == 404
 

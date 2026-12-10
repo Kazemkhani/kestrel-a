@@ -62,6 +62,8 @@ def base():
         Mount("/vendor", StaticFiles(directory=ROOT / "vendor")),
         Mount("/brand", StaticFiles(directory=web / "brand")),
         Mount("/art", StaticFiles(directory=web / "art")),
+        Mount("/s", StaticFiles(directory=web / "s")),
+        Mount("/story", StaticFiles(directory=web / "story")),
         Mount("/map", StaticFiles(directory=web / "map", html=True)),
         Route("/", lambda request: FileResponse(web / "index.html")),
         Mount("/", app=saqi),
@@ -131,7 +133,7 @@ def test_page_meets_the_design_rules(base, browser, name, size):
     page.wait_for_timeout(300)
 
     assert errors == [], errors
-    assert must_say in page.content()
+    assert must_say in " ".join(page.content().split())  # as read: line breaks in the source are spaces
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "sideways scroll"
 
     small = page.evaluate(f"""() => [...document.querySelectorAll({CONTROLS!r})]

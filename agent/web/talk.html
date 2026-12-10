@@ -1,65 +1,85 @@
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  dir="ltr"
+  data-title-en="Talk to Saqi"
+  data-title-ar="تحدّث مع ساقي"
+>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f7f3ec" />
     <link rel="icon" href="/talk/brand/saqi-symbol.svg" type="image/svg+xml" />
     <title>Talk to Saqi</title>
+    <script>
+      (function () {
+        var r = document.documentElement,
+          l = null;
+        r.className += " js";
+        try {
+          l =
+            new URLSearchParams(location.search).get("lang") ||
+            localStorage.getItem("saqi-lang");
+        } catch (e) {}
+        if (l === "ar") {
+          r.lang = "ar";
+          r.dir = "rtl";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/s/saqi.css" />
     <link rel="stylesheet" href="/talk/talk.css" />
   </head>
   <body>
-    <div class="band" data-test="standin-band" id="band">
-      STAND-IN DATA, NOT A RESULT
-    </div>
-    <header class="top">
+    <header class="site-head">
       <a class="home" href="/" aria-label="Saqi home"
         ><img
-          class="lockup"
           src="/talk/brand/saqi-lockup-bilingual.svg"
           alt="Saqi, ساقي"
           width="168"
           height="51"
       /></a>
+      <nav aria-label="Saqi">
+        <a href="/map/" data-keep-lang
+          ><span data-l="en">Farm map</span
+          ><span data-l="ar" lang="ar">خريطة المزارع</span></a
+        >
+        <a href="/card/F-00" data-keep-lang
+          ><span data-l="en">Farm card</span
+          ><span data-l="ar" lang="ar">بطاقة المزرعة</span></a
+        >
+      </nav>
+      <button type="button" class="chip-btn" data-lang-toggle>
+        <span data-l="en" lang="ar">العربية</span
+        ><span data-l="ar" lang="en">English</span>
+      </button>
+      <button type="button" class="chip-btn" data-about>
+        <span data-l="en">About</span
+        ><span data-l="ar" lang="ar">عن النموذج</span>
+      </button>
     </header>
+    <!-- prettier-ignore -->
+    <div class="band" data-test="standin-band" id="band"><span data-l="ar" lang="ar">بيانات تجريبية، ليست نتيجة · </span>STAND-IN DATA, NOT A RESULT</div>
 
     <main data-test="talk">
-      <figure class="still">
-        <img
-          src="/talk/art/imran-listening-480.webp"
-          srcset="
-            /talk/art/imran-listening-480.webp 480w,
-            /talk/art/imran-listening-960.webp 960w
-          "
-          sizes="(min-width: 900px) 440px, calc(100vw - 32px)"
-          width="960"
-          height="960"
-          alt="A clay farm worker stands between the palms with a phone to his ear, listening."
-          decoding="async"
-        />
-        <figcaption>Imran listening: a still from our clay film.</figcaption>
-      </figure>
-
       <div class="call">
-        <h1>Ask Saqi how long to water today.</h1>
-        <p class="h1-ar" lang="ar" dir="rtl">اسأل ساقي كم تسقي اليوم.</p>
-        <p class="lede">
-          In your own language: how long to water today, when the next flush
-          is, or how the palms on your farm have done.
+        <p class="eyebrow rv">
+          <span data-l="en">Saqi's AI voice agent</span
+          ><span data-l="ar" lang="ar">وكيل ساقي الصوتي بالذكاء الاصطناعي</span>
         </p>
-
-        <section class="farm" aria-label="Farm">
-          <span class="farm-name" id="farm-name">Farm F-00</span>
-          <span class="tag" id="farm-tag">Stand-in farm</span>
-          <span class="farm-note" id="farm-note"
-            >Invented farm for the demonstration. Its numbers are not a
-            result.</span
-          >
-        </section>
+        <h1 class="rv step">
+          <span data-l="en">Ask Saqi how long to water today.</span
+          ><span data-l="ar" lang="ar">اسأل ساقي كم تسقي اليوم.</span>
+        </h1>
 
         <button type="button" class="talk" id="talk" data-state="idle">
+          <span class="rings" aria-hidden="true"><i></i><i></i></span>
           <span class="disc" aria-hidden="true"
-            ><svg viewBox="110 120 800 880" width="48" height="48">
+            ><svg viewBox="110 120 800 880">
               <g transform="translate(127 275) scale(4.4)">
                 <path
                   fill="#F7F3EC"
@@ -84,7 +104,10 @@
         </p>
 
         <section class="language" aria-label="Language">
-          <p class="label" id="lang-label">Language</p>
+          <p class="label" id="lang-label">
+            <span data-l="en">Speak in</span
+            ><span data-l="ar" lang="ar">تحدّث بـ</span>
+          </p>
           <div
             class="chips"
             role="radiogroup"
@@ -98,7 +121,8 @@
               aria-checked="true"
               data-lang=""
             >
-              Any (Saqi listens)
+              <span data-l="en">Any (Saqi listens)</span
+              ><span data-l="ar" lang="ar">أي لغة (ساقي يسمع)</span>
             </button>
             <button
               type="button"
@@ -153,36 +177,137 @@
               English
             </button>
           </div>
-          <p class="hint">
-            Saqi also follows the language you speak. Urdu, Bengali, Malayalam
-            and Arabic greetings are machine translated, not yet checked by a
-            native speaker.
-          </p>
         </section>
 
-        <section class="transcript" aria-label="What was said">
-          <p class="label">What was said</p>
-          <ol id="log" aria-live="polite"></ol>
-        </section>
-
-        <section class="rules" aria-label="About these answers">
-          <p>
-            Saqi is a machine voice. Every number it says comes from Saqi's own
-            calculator and map, never from the voice model.
-          </p>
-          <p>Palm vigour from Landsat (satellite), not a salt measurement.</p>
-          <p><strong>Saqi advises. The owner decides.</strong></p>
+        <section class="farm" aria-label="Farm">
+          <span class="farm-name" id="farm-name">Farm F-00</span>
+          <span class="tag" id="farm-tag">Stand-in farm</span>
+          <span class="farm-note" id="farm-note"
+            >Invented farm for the demonstration. Its numbers are not a
+            result.</span
+          >
         </section>
       </div>
+
+      <section class="transcript" aria-label="What was said">
+        <p class="label">
+          <span data-l="en">What was said</span
+          ><span data-l="ar" lang="ar">ما قيل</span>
+        </p>
+        <ol id="log" aria-live="polite"></ol>
+      </section>
+
+      <figure class="still">
+        <img
+          src="/talk/art/imran-listening-480.webp"
+          srcset="
+            /talk/art/imran-listening-480.webp 480w,
+            /talk/art/imran-listening-960.webp 960w
+          "
+          sizes="(min-width: 900px) 420px, calc(100vw - 32px)"
+          width="960"
+          height="960"
+          alt="A clay farm worker stands between the palms with a phone to his ear, listening."
+          decoding="async"
+          loading="lazy"
+        />
+        <figcaption class="caption">
+          <span data-l="en">Imran listening: a still from our clay film.</span
+          ><span data-l="ar" lang="ar"
+            >عمران يستمع: لقطة من فيلمنا بالصلصال.</span
+          >
+        </figcaption>
+      </figure>
     </main>
 
-    <footer>
-      Student prototype for the Tatweer Hackathon, Edition 2. Not a service of
-      any government body, the festival or the sponsor. Voice by ElevenLabs.
-      The picture is a still from our clay film. The Arabic line is machine
-      translated, not yet checked by a native speaker.
+    <footer class="site-foot">
+      <div class="wrap">
+        <p><span lang="en" dir="ltr">Student prototype for the Tatweer Hackathon, Edition 2. Not a service of any government body, the festival or the sponsor.</span> <span data-l="ar" lang="ar">نموذج طلابي لهاكاثون تطوير، النسخة الثانية. ليس خدمة لأي جهة حكومية أو للمهرجان أو للراعي.</span></p>
+        <div class="links">
+          <button type="button" class="chip-btn" data-about>
+            <span data-l="en">About this prototype</span
+            ><span data-l="ar" lang="ar">عن هذا النموذج</span>
+          </button>
+        </div>
+      </div>
     </footer>
 
-    <script src="/talk/talk.js"></script>
+    <dialog class="about" id="about" aria-labelledby="about-title">
+      <div class="about-in">
+        <div class="about-head">
+          <h2 id="about-title">
+            <span data-l="en">About these answers</span
+            ><span data-l="ar" lang="ar">عن هذه الإجابات</span>
+          </h2>
+          <button type="button" class="chip-btn" data-close>
+            <span data-l="en">Close</span
+            ><span data-l="ar" lang="ar">إغلاق</span>
+          </button>
+        </div>
+        <ul>
+          <li>
+            <span data-l="en"
+              ><b>Where the AI is.</b> Saqi's voice agent (ElevenLabs) listens
+              and speaks. Every number it says comes from Saqi's own calculator
+              and map, never from the voice model.</span
+            ><span data-l="ar" lang="ar"
+              ><b>أين الذكاء الاصطناعي.</b> وكيل ساقي الصوتي (ElevenLabs) يسمع
+              ويتكلّم. كل رقم يقوله يأتي من حاسبة ساقي وخريطته، وليس من نموذج
+              الصوت أبداً.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"
+              ><b>A machine voice.</b> Saqi is not a person.</span
+            ><span data-l="ar" lang="ar"><b>صوت آلي.</b> ساقي ليس شخصاً.</span>
+          </li>
+          <li>
+            <span data-l="en"
+              ><b>Stand-in farm.</b> Farm F-00 is invented for the
+              demonstration. Its numbers are not a result.</span
+            ><span data-l="ar" lang="ar"
+              ><b>مزرعة تجريبية.</b> المزرعة F-00 مُتخيَّلة للعرض، وأرقامها ليست
+              نتيجة.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"
+              >Palm vigour from Landsat (satellite), not a salt
+              measurement.</span
+            ><span data-l="ar" lang="ar"
+              >حيوية النخيل من لاندسات (قمر صناعي)، وليست قياساً للملوحة.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"
+              ><b>Machine translated.</b> Saqi also follows the language you
+              speak. Urdu, Bengali, Malayalam and Arabic greetings are machine
+              translated, not yet checked by a native speaker. So is the Arabic
+              on this page.</span
+            ><span data-l="ar" lang="ar"
+              ><b>ترجمة آلية.</b> يتبع ساقي اللغة التي تتحدث بها. التحيات
+              بالأردية والبنغالية والمالايالامية والعربية مترجمة آلياً، ولم
+              يراجعها متحدث أصلي بعد، وكذلك العربية في هذه الصفحة.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"><b>Saqi advises. The owner decides.</b></span
+            ><span data-l="ar" lang="ar"><b>ساقي ينصح، والمالك يقرّر.</b></span>
+          </li>
+          <li>
+            <span data-l="en"
+              >Calls last up to three minutes. The picture is a still from our
+              clay film. Voice by ElevenLabs.</span
+            ><span data-l="ar" lang="ar"
+              >تستمر المكالمة حتى ثلاث دقائق. الصورة لقطة من فيلمنا بالصلصال.
+              الصوت من ElevenLabs.</span
+            >
+          </li>
+        </ul>
+      </div>
+    </dialog>
+
+    <script src="/s/saqi.js" defer></script>
+    <script src="/talk/talk.js" defer></script>
   </body>
 </html>

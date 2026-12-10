@@ -1,33 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" data-title-en="Saqi: Liwa farm map, Mezaira'a cluster" data-title-ar="ساقي: خريطة مزارع ليوا، تجمع مزيرعة">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f3ec" />
     <meta name="saqi-bundle" content="cluster/meta.json" />
     <link rel="icon" href="../brand/saqi-favicon.svg" type="image/svg+xml" />
     <title>Saqi: Liwa farm map, Mezaira'a cluster</title>
+    <script>
+      (function () {
+        var r = document.documentElement, l = null;
+        r.className += " js";
+        try { l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("saqi-lang"); } catch (e) {}
+        if (l === "ar") { r.lang = "ar"; r.dir = "rtl"; }
+      })();
+    </script>
+    <link rel="stylesheet" href="/s/saqi.css" />
     <style>
-      @font-face {
-        font-family: "Noto Sans";
-        src: url("../vendor/noto-sans-5.1.1/noto-sans-latin-400-normal.woff2")
-          format("woff2");
-        font-weight: 400;
-        font-display: swap;
-      }
-      @font-face {
-        font-family: "Noto Sans";
-        src: url("../vendor/noto-sans-5.1.1/noto-sans-latin-500-normal.woff2")
-          format("woff2");
-        font-weight: 500;
-        font-display: swap;
-      }
-      @font-face {
-        font-family: "Noto Sans";
-        src: url("../vendor/noto-sans-5.1.1/noto-sans-latin-700-normal.woff2")
-          format("woff2");
-        font-weight: 700;
-        font-display: swap;
-      }
       /* Saqi brand kit tokens (docs/DESIGN.md). The state colours are data; Saqi Teal is the one accent. */
       :root {
         --paper: #f7f3ec;
@@ -44,14 +33,8 @@
       * {
         box-sizing: border-box;
       }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--deep);
-        font:
-          400 17px/1.6 "Noto Sans",
-          sans-serif;
-        -webkit-text-size-adjust: 100%;
+      #chart text {
+        font-family: "Noto Sans", "Noto Sans Arabic", sans-serif;
       }
       :focus-visible {
         outline: 3px solid var(--teal);
@@ -66,46 +49,36 @@
         padding: 9px 16px;
         letter-spacing: 0.02em;
       }
-      header,
-      main,
-      footer {
+      .page-head,
+      main {
         max-width: 1200px;
         margin: 0 auto;
         padding: 0 16px;
       }
-      .lockup {
-        display: inline-block;
-        margin: 20px 0 8px;
-        padding: 6px 0;
+      .page-head {
+        padding-top: 28px;
       }
-      .lockup img {
-        display: block;
-        width: 168px;
-        height: auto;
+      .page-head h1 {
+        font-size: var(--t-display);
+        margin: 4px 0 8px;
       }
-      h1 {
-        font-size: 36px;
-        line-height: 1.2;
-        letter-spacing: -0.01em;
-        margin: 16px 0 8px;
-      }
-      @media (max-width: 480px) {
-        h1 {
-          font-size: 28px;
-        }
+      .page-head .lede {
+        font-size: 18px;
+        color: var(--soft);
+        max-width: 40ch;
       }
       h2 {
         font-size: 20px;
         line-height: 1.35;
         margin: 0 0 8px;
       }
-      header .caption {
+      .page-head .caption {
         max-width: 46em;
         font-size: 16px;
         color: var(--soft);
         margin: 0 0 6px;
       }
-      header .vigour-line {
+      .page-head .vigour-line {
         color: var(--teal);
         font-weight: 600;
         margin-bottom: 0;
@@ -155,6 +128,7 @@
         overflow: hidden;
         border: 1px solid var(--line);
         background: #e9dccb;
+        aspect-ratio: 141 / 126;
       }
       #map svg {
         width: 100%;
@@ -315,17 +289,6 @@
         color: var(--soft);
         margin-top: 12px;
       }
-      footer {
-        font-size: 14px;
-        color: var(--soft);
-        margin-top: 40px;
-        padding-top: 20px;
-        padding-bottom: 40px;
-        border-top: 1px solid var(--line);
-      }
-      footer p {
-        margin: 0 0 8px;
-      }
       a {
         color: var(--teal);
       }
@@ -342,34 +305,66 @@
       table.lost-years td {
         padding: 1px 8px 1px 0;
       }
+      .more-box {
+        margin-top: 16px;
+        border-top: 1px solid var(--line);
+        padding-top: 4px;
+      }
+      .more-box summary {
+        cursor: pointer;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        font: 700 16px / 1.3 var(--body);
+        color: var(--teal);
+        list-style: none;
+      }
+      .more-box summary::-webkit-details-marker {
+        display: none;
+      }
+      .more-box summary::after {
+        content: "+";
+        margin-inline-start: auto;
+        font: 800 22px / 1 var(--display);
+      }
+      .more-box[open] summary::after {
+        content: "\2212";
+      }
+      #cell-title {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 26px;
+        line-height: 1.15;
+      }
+      .layout {
+        margin-bottom: 8px;
+      }
     </style>
   </head>
   <body>
-    <div id="band"></div>
-    <header>
-      <a class="lockup" href="/" aria-label="Saqi home"
-        ><img
-          src="../brand/saqi-lockup-bilingual.svg"
-          alt="Saqi, ساقي"
-          width="180"
-          height="55"
-      /></a>
-      <h1>Liwa farm map: the Mezaira'a cluster</h1>
-      <p class="caption">
-        About 3 km west of Mezaira'a, Liwa. Every square is a 90 m cell where
-        Landsat once saw palm cover, with its palm vigour every year since 1986.
-        Tap a cell to see its forty years.
-      </p>
-      <p class="caption vigour-line">
-        Palm vigour from Landsat (satellite), not a salt measurement.
-      </p>
+    <header class="site-head">
+      <a class="home" href="/" aria-label="Saqi home"><img src="../brand/saqi-lockup-bilingual.svg" alt="Saqi, ساقي" width="168" height="51" /></a>
+      <nav aria-label="Saqi">
+        <a href="/map/" aria-current="page"><span data-l="en">Farm map</span><span data-l="ar" lang="ar">خريطة المزارع</span></a>
+        <a href="/card/F-00" data-keep-lang><span data-l="en">Farm card</span><span data-l="ar" lang="ar">بطاقة المزرعة</span></a>
+      </nav>
+      <button type="button" class="chip-btn" data-lang-toggle><span data-l="en" lang="ar">العربية</span><span data-l="ar" lang="en">English</span></button>
+      <button type="button" class="chip-btn" data-about><span data-l="en">About</span><span data-l="ar" lang="ar">عن النموذج</span></button>
+      <a class="btn talk-pill" href="/talk" data-keep-lang style="min-height: 44px; font-size: 15px; padding: 0 16px"><span data-l="en">Talk to Saqi</span><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a>
     </header>
+    <div id="band"></div>
+    <div class="page-head">
+      <p class="eyebrow"><span data-l="en">Near Mezaira'a, Liwa · 1986 to 2025</span><span data-l="ar" lang="ar">قرب مزيرعة، ليوا · من 1986 إلى 2025</span></p>
+      <h1><span data-l="en">Forty years of palms, square by square.</span><span data-l="ar" lang="ar">أربعون عاماً من النخيل، مربعاً بمربع.</span></h1>
+      <p class="lede"><span data-l="en">Tap a square to see its palm vigour every year since 1986.</span><span data-l="ar" lang="ar">اضغط على مربع لترى حيوية نخيله كل عام منذ 1986.</span></p>
+      <p class="caption vigour-line"><span data-l="en">Palm vigour from Landsat (satellite), not a salt measurement.</span><span data-l="ar" lang="ar">حيوية النخيل من لاندسات (قمر صناعي)، وليست قياساً للملوحة.</span></p>
+    </div>
     <main data-test="cluster-map">
       <div class="layout">
         <section class="panel" id="map-panel">
           <div class="toolbar">
           <div class="controls" role="group" aria-label="Background image year">
-            <span class="caption">Background:</span>
+            <span class="caption"><span data-l="en">Picture</span><span data-l="ar" lang="ar">الصورة</span></span>
             <button type="button" data-year="2025" aria-pressed="true">
               2025
             </button>
@@ -378,14 +373,15 @@
             </button>
           </div>
           <div class="controls zoom" role="group" aria-label="Zoom the map">
-            <span class="caption">Zoom:</span>
+            <span class="caption"><span data-l="en">Zoom</span><span data-l="ar" lang="ar">تكبير</span></span>
             <button type="button" id="zoom-in" aria-label="Zoom in">&plus;</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
-            <button type="button" id="zoom-all">Whole map</button>
+            <button type="button" id="zoom-all"><span data-l="en">Whole map</span><span data-l="ar" lang="ar">الخريطة كلها</span></button>
           </div>
           </div>
           <div
             id="map"
+            role="region"
             aria-label="Map of the Mezaira'a cluster, cells coloured by their 2025 label"
           ></div>
           <p id="picked" class="caption" aria-live="polite"></p>
@@ -396,37 +392,92 @@
         </section>
         <section class="panel" id="cell-panel" aria-live="polite">
           <h2 id="cell-title">Tap a cell</h2>
-          <p id="cell-label" class="caption">
-            Its forty-year palm vigour appears here, with the bare-sand level of
-            each year for comparison.
-          </p>
+          <p id="cell-label" class="caption"><span data-l="en">Its forty-year palm vigour appears here, with the bare-sand level of each year for comparison.</span><span data-l="ar" lang="ar">تظهر هنا حيوية نخيله على مدى أربعين عاماً، مع مستوى الرمل الجرداء في كل سنة للمقارنة.</span></p>
           <div id="chart"></div>
           <p id="cell-note" class="caption"></p>
-          <h2 class="more">Cells lost, by year</h2>
-          <p class="caption">
-            The lost year is the first year of the run of bare years that lasts
-            to 2025. A cell can hold one plot's palms or parts of two.
-          </p>
-          <table class="lost-years" id="lost-years"></table>
-          <h2 class="more">Desk backtest, first version</h2>
-          <p id="backtest" class="caption"></p>
+          <details class="more-box">
+            <summary><span data-l="en">Squares lost, by year</span><span data-l="ar" lang="ar">المربعات المفقودة، حسب السنة</span></summary>
+            <p class="caption">
+              <span data-l="en">The lost year is the first year of the run of bare years that lasts to 2025. A cell can hold one plot's palms or parts of two.</span>
+              <span data-l="ar" lang="ar">سنة الفقد هي أول سنة من سلسلة السنوات الجرداء التي تستمر حتى 2025. قد يضم المربع نخيل قطعة واحدة أو أجزاء من قطعتين.</span>
+            </p>
+            <table class="lost-years" id="lost-years"></table>
+          </details>
+          <details class="more-box">
+            <summary><span data-l="en">Would the flag have warned in time?</span><span data-l="ar" lang="ar">هل كان التنبيه سينذر في الوقت المناسب؟</span></summary>
+            <p id="backtest" class="caption" lang="en" dir="ltr"></p>
+          </details>
         </section>
       </div>
     </main>
-    <footer>
-      Student prototype for the Tatweer Hackathon, Edition 2. Not a service of
-      any government body, the festival or the sponsor. A label describes palm
-      vigour on a cell, never why it changed: the owner knows why. Cells are
-      anonymous and are not farm boundaries.
+    <footer class="site-foot">
+      <div class="wrap">
+        <p><span lang="en" dir="ltr">Student prototype for the Tatweer Hackathon, Edition 2. Not a service of any government body, the festival or the sponsor.</span> <span data-l="ar" lang="ar">نموذج طلابي لهاكاثون تطوير، النسخة الثانية. ليس خدمة لأي جهة حكومية أو للمهرجان أو للراعي.</span></p>
+        <div class="links">
+          <button type="button" class="chip-btn" data-about><span data-l="en">About this map</span><span data-l="ar" lang="ar">عن هذه الخريطة</span></button>
+          <a class="chip-btn" href="/talk" data-keep-lang><span data-l="en">Talk to Saqi</span><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a>
+        </div>
+      </div>
     </footer>
+
+    <dialog class="about" id="about" aria-labelledby="about-title">
+      <div class="about-in">
+        <div class="about-head">
+          <h2 id="about-title"><span data-l="en">About this map</span><span data-l="ar" lang="ar">عن هذه الخريطة</span></h2>
+          <button type="button" class="chip-btn" data-close><span data-l="en">Close</span><span data-l="ar" lang="ar">إغلاق</span></button>
+        </div>
+        <ul>
+          <li><span data-l="en"><b>Where.</b> About 3 km west of Mezaira'a, Liwa. Every square is a 90 m cell where Landsat once saw palm cover, with its palm vigour every year since 1986.</span><span data-l="ar" lang="ar"><b>أين.</b> على بعد نحو 3 كم غرب مزيرعة، ليوا. كل مربع خلية 90 متراً رأى فيها لاندسات غطاءً من النخيل، مع حيوية نخيله كل عام منذ 1986.</span></li>
+          <li><span data-l="en"><b>Not a salt measurement.</b> Palm vigour from Landsat (satellite), not a salt measurement.</span><span data-l="ar" lang="ar"><b>ليست قياساً للملوحة.</b> حيوية النخيل من لاندسات (قمر صناعي)، وليست قياساً للملوحة.</span></li>
+          <li><span data-l="en"><b>Never why.</b> A label describes palm vigour on a cell, never why it changed: the owner knows why.</span><span data-l="ar" lang="ar"><b>لا نقول السبب.</b> يصف التصنيف حيوية النخيل في المربع، ولا يقول لماذا تغيّرت: المالك يعرف السبب.</span></li>
+          <li><span data-l="en"><b>Not farms.</b> Cells are anonymous and are not farm boundaries.</span><span data-l="ar" lang="ar"><b>ليست مزارع.</b> المربعات بلا أسماء، وليست حدود مزارع.</span></li>
+          <li><span data-l="en"><b>Machine translated.</b> The Arabic on this page is machine translated, not yet checked by a native speaker.</span><span data-l="ar" lang="ar"><b>ترجمة آلية.</b> العربية في هذه الصفحة مترجمة آلياً، ولم يراجعها متحدث أصلي بعد.</span></li>
+          <li><span data-l="en"><b>Saqi advises. The owner decides.</b></span><span data-l="ar" lang="ar"><b>ساقي ينصح، والمالك يقرّر.</b></span></li>
+        </ul>
+        <p class="sources" id="about-credits" lang="en" dir="ltr"></p>
+      </div>
+    </dialog>
+    <script src="/s/saqi.js" defer></script>
     <script>
       (function () {
         "use strict";
+        // English and Arabic for every word the script writes (the Arabic is machine translated, see About).
+        var WORDS = {
+          en: {
+            steady: "Steady", slipping: "Slipping", lost: "Lost", not_enough_data: "No label",
+            since: " since ", below: ". Its forty years are below the map.", cells: " cells",
+            counts: function (h) {
+              return h.cells.value + " cells of 90 m (" + h.cells_area_km2.value + " square kilometres). Labels for 2025: " +
+                h.steady_2025.value + " steady, " + h.slipping_2025.value + " slipping, " + h.lost_2025.value + " lost, " +
+                h.no_label_2025.value + " with no label.";
+            },
+            estimate: "estimate: ", background: "Background: ", lostWord: "lost ", slippingSince: "slipping since ",
+            rule: "Rule ", tap: "Tap a cell",
+            note: "Each point: the median of that year's clear Landsat views of the cell (measured, NDVI, no unit). Dashed line: the bare-sand level of that year. ",
+            gaps: " years with too few clear views have no point. ",
+          },
+          ar: {
+            steady: "ثابتة", slipping: "تتراجع", lost: "مفقودة", not_enough_data: "بلا تصنيف",
+            since: " منذ ", below: ". أعوامه الأربعون تحت الخريطة.", cells: " مربعاً",
+            counts: function (h) {
+              return h.cells.value + " مربعاً من 90 متراً (" + h.cells_area_km2.value + " كيلومتر مربع). تصنيفات 2025: " +
+                h.steady_2025.value + " ثابتة، " + h.slipping_2025.value + " تتراجع، " + h.lost_2025.value + " مفقودة، " +
+                h.no_label_2025.value + " بلا تصنيف.";
+            },
+            estimate: "تقدير: ", background: "الصورة: ", lostWord: "فُقد ", slippingSince: "يتراجع منذ ",
+            rule: "القاعدة ", tap: "اضغط على مربع",
+            note: "كل نقطة: وسيط صور لاندسات الصافية للمربع في تلك السنة (مُقاس، NDVI، بلا وحدة). الخط المتقطع: مستوى الرمل الجرداء في تلك السنة. ",
+            gaps: " سنوات بلا نقطة لقلة الصور الصافية. ",
+          },
+        };
+        function tr(key) {
+          return WORDS[document.documentElement.lang === "ar" ? "ar" : "en"][key];
+        }
         var STATE_WORDS = {
-          steady: "Steady",
-          slipping: "Slipping",
-          lost: "Lost",
-          not_enough_data: "No label",
+          get steady() { return tr("steady"); },
+          get slipping() { return tr("slipping"); },
+          get lost() { return tr("lost"); },
+          get not_enough_data() { return tr("not_enough_data"); },
         };
         var STATE_COLOURS = {
           steady: "#486E4E",
@@ -587,6 +638,11 @@
               c.setAttribute("visibility", "visible");
             });
           }
+          function pickedLine() {
+            if (!selected) return;
+            var lab = selected.v.label;
+            text("picked", selected.id + ": " + STATE_WORDS[lab.state] + (lab.since_year ? tr("since") + lab.since_year : "") + tr("below"));
+          }
           function select(cell, fromLink) {
             if (selected) selected.rect.classList.remove("selected");
             selected = cell;
@@ -594,12 +650,7 @@
             placeRing();
             showCell(cell.v, vigour);
             var lab = cell.v.label;
-            text(
-              "picked",
-              cell.id + ": " + STATE_WORDS[lab.state] +
-                (lab.since_year ? " since " + lab.since_year : "") +
-                ". Its forty years are below the map.",
-            );
+            pickedLine();
             if (fromLink) {
               setView(cell.cx - w / 8, cell.cy - h / 8, w / 4);
             }
@@ -711,17 +762,18 @@
             var lines = meta.sources.map(function (s) {
               return s.credit_line;
             });
-            text(
-              "credits",
-              "Background: " +
+            var line = 
+              tr("background") +
                 b.credit_line +
                 ", " +
                 b.date +
                 " (true colour, display stretch). Data: " +
                 lines.join(". ") +
-                ".",
-            );
+                ".";
+            text("credits", line);
+            text("about-credits", "Background: " + b.credit_line + ", " + b.date + ". Data: " + lines.join(". ") + ". Weather data by Open-Meteo.com (CC BY 4.0).");
           }
+          var bgYear = "2025";
           buttons.forEach(function (b) {
             b.addEventListener("click", function () {
               buttons.forEach(function (o) {
@@ -731,7 +783,8 @@
                 "href",
                 BASE + "background-" + b.dataset.year + ".png",
               );
-              credits(b.dataset.year);
+              bgYear = b.dataset.year;
+              credits(bgYear);
             });
           });
           credits("2025");
@@ -742,41 +795,37 @@
             heads[x.id] = x;
           });
           var legend = document.getElementById("legend");
-          [
-            ["steady", "steady_2025"],
-            ["slipping", "slipping_2025"],
-            ["lost", "lost_2025"],
-            ["not_enough_data", "no_label_2025"],
-          ].forEach(function (pair) {
-            var li = document.createElement("li");
-            var sw = document.createElement("span");
-            sw.className = "swatch " + pair[0];
-            sw.setAttribute("aria-hidden", "true");
-            var word = document.createElement("b");
-            word.textContent = STATE_WORDS[pair[0]];
-            li.appendChild(sw);
-            li.appendChild(word);
-            li.appendChild(
-              document.createTextNode(heads[pair[1]].value + " cells"),
-            );
-            legend.appendChild(li);
-          });
-          text(
-            "counts",
-            heads.cells.value +
-              " cells of 90 m (" +
-              heads.cells_area_km2.value +
-              " square kilometres). Labels for 2025: " +
-              heads.steady_2025.value +
-              " steady, " +
-              heads.slipping_2025.value +
-              " slipping, " +
-              heads.lost_2025.value +
-              " lost, " +
-              heads.no_label_2025.value +
-              " with no label.",
-          );
-          text("counts-note", "estimate: " + heads.cells.assumption + ".");
+          function words() {
+            legend.innerHTML = "";
+            [
+              ["steady", "steady_2025"],
+              ["slipping", "slipping_2025"],
+              ["lost", "lost_2025"],
+              ["not_enough_data", "no_label_2025"],
+            ].forEach(function (pair) {
+              var li = document.createElement("li");
+              var sw = document.createElement("span");
+              sw.className = "swatch " + pair[0];
+              sw.setAttribute("aria-hidden", "true");
+              var word = document.createElement("b");
+              word.textContent = STATE_WORDS[pair[0]];
+              li.appendChild(sw);
+              li.appendChild(word);
+              li.appendChild(document.createTextNode(heads[pair[1]].value + tr("cells")));
+              legend.appendChild(li);
+            });
+            text("counts", tr("counts")(heads));
+            text("counts-note", tr("estimate") + heads.cells.assumption + ".");
+            credits(bgYear);
+            pickedLine();
+            if (selected) showCell(selected.v, vigour);
+            else text("cell-title", tr("tap"));
+            cells.forEach(function (c) {
+              c.rect.setAttribute("aria-label", c.id + ": " + STATE_WORDS[c.v.label.state]);
+            });
+          }
+          words();
+          document.addEventListener("saqi:lang", words);
 
           // Lost by year.
           var lb = summary.lost_by_year;
@@ -853,21 +902,20 @@
             v.plot_id +
               ": " +
               STATE_WORDS[lab.state] +
-              (lab.since_year ? " since " + lab.since_year : ""),
+              (lab.since_year ? tr("since") + lab.since_year : ""),
           );
           text(
             "cell-label",
-            "Rule " + lab.rule_version + ": " + lab.reason + ".",
+            tr("rule") + lab.rule_version + ": " + lab.reason + ".",
           );
           var nulls = s.values.filter(function (x) {
             return x === null;
           }).length;
           text(
             "cell-note",
-            "Each point: the median of that year's clear Landsat views of the cell (measured, NDVI, no unit). " +
-              "Dashed line: the bare-sand level of that year. " +
+            tr("note") +
               (nulls
-                ? nulls + " years with too few clear views have no point. "
+                ? nulls + tr("gaps")
                 : "") +
               vigour.screen_line +
               ".",
@@ -991,7 +1039,7 @@
               { x: x + 4, y: T + 12, "font-size": 12, fill: colour },
               svg,
             ).textContent =
-              (lab.state === "lost" ? "lost " : "slipping since ") +
+              (lab.state === "lost" ? tr("lostWord") : tr("slippingSince")) +
               lab.since_year;
           }
         }

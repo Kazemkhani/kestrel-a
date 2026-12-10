@@ -39,11 +39,22 @@ The Saqi lockup and symbol on `/talk` (`agent/web/brand/`) are the team's own, c
 | --- | --- | --- | --- |
 | Noto Sans, Latin 400, 500, 700 | 5.1.1 | SIL Open Font License 1.1 | npm `@fontsource/noto-sans` |
 | Noto Sans Arabic, 400, 600, 700 | 5.1.1 | SIL Open Font License 1.1 | npm `@fontsource/noto-sans-arabic` |
+| Baloo Bhaijaan 2, Latin and Arabic 700 and 800 | 5.3.1 | SIL Open Font License 1.1 | npm `@fontsource/baloo-bhaijaan-2`; the display face for headlines on every page (`docs/DESIGN.md`) |
+
+## Motion (in `vendor/`, unmodified, with its licence)
+
+| File | Package and version | Licence | What Saqi uses it for |
+| --- | --- | --- | --- |
+| `gsap-3.15.1/gsap.min.js`, `gsap-3.15.1/ScrollTrigger.min.js` | npm `gsap` 3.15.1 (published 4 Nov 2026) | GSAP Standard "No Charge" License (free for commercial and non-commercial use; not an OSI open-source licence; text in `vendor/gsap-3.15.1/LICENSE.md`) | The home page's scroll story: scroll progress for the forty-year grid, the phone's minutes and the farm card; about 46 KB compressed, home page only. Pinning is CSS `position: sticky`; no smooth-scroll library (Lenis was left out so a phone keeps its own scrolling) |
+
+The shared design layer (`web/s/saqi.css`, `web/s/saqi.js`, `web/s/home.js`) is Saqi's own code, written during the hackathon, with no library.
 
 ## Pictures and sounds (the team's own)
 
 | Files | What they are |
 | --- | --- |
+| `web/art/palm-salt-560.webp`, `-1080.webp`; `web/art/owner-card-560.webp`, `-1080.webp` | The salt-crusted palm and Abu Saeed with his card, stills from the same film, cropped square for the home page |
+| `web/story/voice/morning-<lang>.mp3` | The recorded ElevenLabs morning lines of the stand-in farm (`data/audio/F-00/2026-12-10-<lang>.mp3`), re-encoded at 48 kbit/s mono with ffmpeg for the home page; played only after a tap |
 | `web/art/imran-valve-640.webp`, `-1200.webp` | Imran at the valve, a still from Team Visionary's own claymation film for Saqi (December 2026), cropped for the home page |
 | `agent/web/art/imran-listening-480.webp`, `-960.webp` | Imran listening on the phone, a still from the same film, for `/talk` |
 | `web/brand/sound/saqi-arrival.mp3`, `saqi-drop.mp3`, `saqi-drop-2.mp3`, `saqi-settle.mp3` | The symbol's three sounds from the Saqi brand guide, made with ElevenLabs (team subscription) to the brand brief; played on the home page only after a tap on "Play with sound" |

@@ -1,6 +1,7 @@
 """The map on a phone: a link opens one cell, a tap picks the nearest cell with a ring, and the map zooms.
 
-Runs the page in Chromium at phone size (390 x 844, touch) against web/map/ and cluster/ served as plain files,
+Runs the page in Chromium at phone size (390 x 844, touch) against web/ and cluster/ served as plain files (and the
+fonts from the card's asset route),
 so it tests the page as written, not a stale build.
 """
 
@@ -15,7 +16,7 @@ import pytest
 import uvicorn
 from playwright.sync_api import sync_playwright
 from starlette.applications import Starlette
-from starlette.routing import Mount
+from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,7 +30,10 @@ def _free_port() -> int:
 
 @pytest.fixture(scope="module")
 def page():
-    app = Starlette(routes=[Mount("/cluster", StaticFiles(directory=ROOT / "cluster")),
+    from server.card import card_asset  # the fonts, as the site serves them
+
+    app = Starlette(routes=[Route("/card/assets/{name}", lambda request: card_asset(request.path_params["name"])),
+                            Mount("/cluster", StaticFiles(directory=ROOT / "cluster")),
                             Mount("/vendor", StaticFiles(directory=ROOT / "vendor")),
                             Mount("/", StaticFiles(directory=ROOT / "web", html=True))])
     port = _free_port()

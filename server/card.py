@@ -45,6 +45,10 @@ ASSETS = {
                                    "font/woff2"),
     "noto-sans-arabic-600.woff2": (ROOT / "vendor/noto-sans-arabic-5.1.1/noto-sans-arabic-arabic-600-normal.woff2",
                                    "font/woff2"),
+    # The display face for headlines on every page (docs/DESIGN.md): Baloo Bhaijaan 2, Latin and Arabic.
+    **{f"display-{script}-{weight}.woff2": (
+        ROOT / f"vendor/baloo-bhaijaan-2-5.3.1/baloo-bhaijaan-2-{script}-{weight}-normal.woff2", "font/woff2")
+       for script in ("latin", "arabic") for weight in (700, 800)},
 }
 
 router = APIRouter()
@@ -249,28 +253,42 @@ def render_card(profile: dict, access: str, lang: str, day: date) -> str:
     credits = [src["credit_line"] for src in meta.get("sources", []) if src.get("credit_line")]
     credits += ["Weather data by Open-Meteo.com (CC BY 4.0)", s["method_credit"]]
     title = f'{s["title"]} {profile["farm_id"]}'
+    about_items = "".join(f"<li>{esc(x)}</li>" for x in (
+        [s["standin_note"]] if profile.get("stand_in") else []) + [s["s1_sub"], s["s4_3"]]
+        + ([s["machine_label"] + "."] if s.get("machine_translated") else []) + [s["advises"], s["footer"]])
+    head = (f'<header class="site-head"><a class="home" href="/?lang={lang}" aria-label="Saqi home">'
+            f'<img src="/brand/saqi-lockup-bilingual.svg" alt="Saqi, ساقي" width="168" height="51"></a>'
+            f'<nav aria-label="Saqi"><a href="/map/?lang={lang}">{esc(s["nav_map"])}</a>'
+            f'<a href="/talk?lang={lang}">{esc(s["nav_talk"])}</a></nav>'
+            f'<a class="chip-btn" href="?lang={other}{keyq}" lang="{other}" data-test="card-other-lang">{esc(s["other_lang"])}</a>'
+            f'<button type="button" class="chip-btn" data-about>{esc(s["about"])}</button></header>')
+    about = (f'<dialog class="about" id="about" aria-labelledby="about-title"><div class="about-in">'
+             f'<div class="about-head"><h2 id="about-title">{esc(s["about_title"])}</h2>'
+             f'<button type="button" class="chip-btn" data-close>{esc(s["close"])}</button></div>'
+             f'<ul>{about_items}</ul><div class="sources" lang="en" dir="ltr">'
+             f'{"".join(f"<p>{esc(x)}</p>" for x in credits)}</div></div></dialog>')
     return f"""<!doctype html>
-<html lang="{lang}" dir="{s['dir']}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<html lang="{lang}" dir="{s['dir']}"><head><meta charset="utf-8"><meta name="saqi-lang" content="server">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#f7f3ec">
 <meta name="saqi-bundle" content="{'/data/meta.json' if profile.get('fixture') else '/cluster/meta.json'}">
 <title>{esc(title)}</title><link rel="icon" href="data:,">
-<link rel="stylesheet" href="/card/assets/card.css"></head>
-<body>{band}{machine}
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="/s/saqi.css"><link rel="stylesheet" href="/card/assets/card.css"></head>
+<body>{head}{band}{machine}
 <main data-test="farm-card">
 <header class="top"><div class="brand">{symbol}<h1>{esc(s['title'])}</h1></div>
-<nav class="langs" aria-label="language"><a href="?lang={lang}{keyq}" aria-current="true">{esc(s['this_lang'])}</a>
-<a href="?lang={other}{keyq}" lang="{other}">{esc(s['other_lang'])}</a>
-<button class="no-print" type="button" onclick="window.print()">{esc(s['print'])}</button></nav></header>
+<nav class="langs no-print" aria-label="Print"><button type="button" class="chip-btn" onclick="window.print()">{esc(s['print'])}</button></nav></header>
 <p class="farm-line">{esc(s['farm_line'].format(farm=profile['farm_id'], place=place, date=fmt_date(day, lang)))}</p>
-{standin}
+<div class="print-only">{standin}</div>
 {section_palms(profile, show_location, s)}
 {section_water(view, reason, show_measured, s, lang)}
 {section_well(profile, day, show_measured, s, lang)}
 <section data-test="card-satellite"><h2>{esc(s['s4_title'])}</h2><ol class="s4"><li>{esc(s['s4_1'])}</li><li>{esc(s['s4_2'])}</li><li>{esc(s['s4_3'])}</li></ol></section>
 <footer><p class="advises">{esc(s['advises'])}</p><p class="both">{both('footer')}</p>
-<p>{esc(s['credits_title'])}:</p><ul>{''.join(f'<li>{esc(x)}</li>' for x in credits)}</ul></footer>
-</main></body></html>
+<div class="print-only"><p>{esc(s['credits_title'])}:</p><ul>{''.join(f'<li>{esc(x)}</li>' for x in credits)}</ul></div>
+<p class="no-print"><button type="button" class="chip-btn" data-about>{esc(s['about_title'])}</button></p></footer>
+</main>{about}<script src="/s/saqi.js" defer></script></body></html>
 """
 
 

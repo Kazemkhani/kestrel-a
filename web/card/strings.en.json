@@ -53,5 +53,10 @@
   "est_needed": "the palms' water use from the forecast reference evapotranspiration, the FAO-56 crop factor and the area each palm draws from; the flush from FAO Paper 29 and the well reading.",
   "est_given": "each line's emitter flow, measured by bucket test, times the run minutes recorded for it, every day.",
   "est_advised": "the morning lines' minutes for the week, plus the flush, times the measured flow.",
-  "role_standin": "a teammate (stand-in: invented, not measured)"
+  "role_standin": "a teammate (stand-in: invented, not measured)",
+  "nav_map": "Farm map",
+  "nav_talk": "Talk to Saqi",
+  "about": "About",
+  "about_title": "About this card",
+  "close": "Close"
 }

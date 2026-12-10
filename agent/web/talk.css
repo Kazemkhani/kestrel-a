@@ -1,118 +1,282 @@
-/* Talk to Saqi. Brand: Paper background, Deep Palm text, Saqi Teal for the one action (docs/DESIGN.md), Noto Sans and
-   Noto Sans Arabic (served by the card's asset route, so the page reads no outside address). */
-@font-face {
-  font-family: "Noto Sans";
-  font-weight: 400;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-400.woff2") format("woff2");
+/* Talk to Saqi. The shared layer (/s/saqi.css) gives the tokens, fonts, header, About panel and motion; this file
+   lays out the one action on this page: the call. */
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px var(--gutter) 0;
+  display: grid;
+  gap: 32px;
 }
-@font-face {
-  font-family: "Noto Sans";
-  font-weight: 500;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Noto Sans";
-  font-weight: 700;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-700.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Noto Sans Arabic";
-  font-weight: 400;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-arabic-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Noto Sans Arabic";
-  font-weight: 600;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-arabic-600.woff2") format("woff2");
-}
-:root {
-  --paper: #f7f3ec;
-  --raised: #fcfaf6;
-  --deep: #193f38;
-  --teal: #146d69;
-  --sand-ink: #9c5e2e;
-  --soft: rgba(25, 63, 56, 0.74);
-  --line: rgba(25, 63, 56, 0.12);
-  --shadow: 0 12px 32px -16px rgba(25, 63, 56, 0.28);
-  --frame: 83.333ms; /* on twos, 12 frames a second */
-  --latin: "Noto Sans", "Segoe UI", system-ui, sans-serif;
-  --arabic: "Noto Sans Arabic", "Noto Sans", "Geeza Pro", Tahoma, sans-serif;
-}
-* {
-  box-sizing: border-box;
-}
-html,
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--deep);
-}
-body {
-  font: 400 17px/1.6 var(--latin);
-  -webkit-text-size-adjust: 100%;
-}
-[lang="ar"],
-[lang="ur"] {
-  font-family: var(--arabic);
-}
-:focus-visible {
-  outline: 3px solid var(--teal);
-  outline-offset: 3px;
-}
-.band {
-  background: var(--deep);
-  color: var(--paper);
-  font: 700 16px/1.4 var(--latin);
-  padding: 9px 16px;
-  letter-spacing: 0.02em;
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: 72px;
+    padding-top: 56px;
+    align-items: start;
+  }
+  .call {
+    grid-row: 1 / span 2;
+  }
 }
 .band[hidden] {
   display: none;
 }
-.top,
-main,
-footer {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 0 16px;
+
+.call {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0;
 }
-.top {
-  padding-top: 20px;
-}
-.home {
-  display: inline-block;
-  padding: 6px 0;
-}
-.lockup {
-  display: block;
-  width: 168px;
-  height: auto;
+.call h1 {
+  font-size: var(--t-display);
+  max-width: 13ch;
+  margin-top: 8px;
 }
 
-/* Imran listening beside the call; on a phone the still sits above it, cropped to his face. */
-main {
+/* The call button: the qaf disc, big, under the headline. Rings breathe on twos while the call is live. */
+.talk {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  padding-top: 20px;
+  justify-items: center;
+  gap: 14px;
+  margin-top: 32px;
+  padding: 0 8px 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--teal);
+  font: 800 26px / 1.1 var(--display);
+  min-height: 48px;
+  -webkit-tap-highlight-color: transparent;
 }
-@media (min-width: 900px) {
-  main {
-    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-    gap: 64px;
-    padding-top: 36px;
-    align-items: start;
+.talk .disc {
+  width: 168px;
+  height: 168px;
+  background: var(--teal);
+  box-shadow: var(--shadow-lift);
+  transition:
+    transform var(--dur-press) var(--ease-press),
+    background-color var(--dur-ui) var(--ease-out);
+}
+.talk .disc svg {
+  width: 56%;
+  height: 56%;
+}
+.talk:hover .disc {
+  background: var(--teal-press);
+}
+.talk:active .disc {
+  transform: scale(0.96);
+}
+.talk .rings {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 168px;
+  height: 168px;
+  margin-left: -84px;
+  pointer-events: none;
+}
+.talk .rings i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  opacity: 0;
+}
+.talk[data-state="live"] .disc {
+  background: var(--deep);
+}
+.talk[data-state="live"] .rings i {
+  animation: talk-ring calc(var(--frame) * 24) steps(8, end) infinite;
+}
+.talk[data-state="live"] .rings i + i {
+  animation-delay: calc(var(--frame) * 12);
+}
+.talk[data-state="busy"] .disc {
+  animation: talk-busy calc(var(--frame) * 8) steps(2, end) infinite;
+}
+@keyframes talk-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
   }
-  .still {
-    position: sticky;
-    top: 24px;
+  to {
+    transform: scale(1.45);
+    opacity: 0;
   }
 }
+@keyframes talk-busy {
+  50% {
+    transform: scale(0.97);
+  }
+}
+.talk-label:lang(ar),
+[lang="ar"] .talk-label {
+  font-family: var(--display);
+}
+.status {
+  margin-top: 10px;
+  min-height: 1.6em;
+  font-size: 15px;
+  color: var(--soft);
+  max-width: 34ch;
+}
+
+.label {
+  font: 700 12px / 1.4 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin: 0 0 10px;
+}
+.label:lang(ar),
+[lang="ar"] .label {
+  letter-spacing: 0;
+  font-size: 14px;
+}
+.language {
+  margin-top: 28px;
+  width: 100%;
+  max-width: 460px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.chip {
+  font: 600 15px / 1 var(--body);
+  color: var(--deep);
+  background: var(--raised);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-control);
+  min-height: 44px;
+  padding: 0 14px;
+  cursor: pointer;
+  transition:
+    transform var(--dur-press) var(--ease-press),
+    border-color var(--dur-ui) var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out);
+}
+.chip:lang(ar),
+.chip:lang(ur) {
+  font-family: var(--body-ar);
+}
+.chip:hover {
+  border-color: var(--teal);
+}
+.chip:active {
+  transform: scale(0.96);
+}
+.chip[aria-checked="true"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--paper);
+}
+
+/* The farm: one quiet line. */
+.farm {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 10px;
+  max-width: 460px;
+}
+.farm-name {
+  font-weight: 700;
+}
+.tag {
+  font: 700 12px / 1 var(--body);
+  letter-spacing: 0.04em;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--deep);
+  color: var(--paper);
+}
+.tag.private {
+  background: var(--teal);
+}
+.farm-note {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+/* What was said: a conversation, Saqi on the start side, the visitor on the end side. */
+.transcript {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-surface);
+  padding: 18px 16px;
+}
+#log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-height: 46vh;
+  overflow: auto;
+}
+#log li {
+  display: grid;
+  gap: 2px;
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+  animation: said-in var(--dur-step) var(--ease-step);
+}
+#log li.you {
+  justify-self: end;
+  background: var(--teal);
+  color: var(--paper);
+  border-color: var(--teal);
+  border-radius: 18px 18px 6px 18px;
+}
+#log li.tool {
+  justify-self: center;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 2px 8px;
+  font-size: 13px;
+  color: var(--soft);
+  text-align: center;
+}
+#log li.empty {
+  justify-self: stretch;
+  max-width: 100%;
+  background: transparent;
+  border: 1.5px dotted var(--line);
+  color: var(--soft);
+  font-size: 15px;
+  text-align: center;
+  animation: none;
+}
+#log .who {
+  font: 700 12px / 1.3 var(--body);
+  opacity: 0.8;
+}
+#log li.tool .who {
+  display: none;
+}
+@keyframes said-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 .still {
   margin: 0;
 }
@@ -120,251 +284,23 @@ main {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  object-position: 50% 22%;
-  border-radius: 20px;
-  background: #e9dccb;
-}
-@media (min-width: 900px) {
-  .still img {
-    aspect-ratio: 1 / 1;
-  }
+  border-radius: var(--r-picture);
+  background: var(--sand-pale);
 }
 .still figcaption {
-  font-size: 14px;
-  color: var(--soft);
   margin-top: 8px;
 }
-
-h1 {
-  font: 700 34px/1.2 var(--latin);
-  letter-spacing: -0.01em;
-  margin: 0 0 6px;
-  text-wrap: balance;
-}
-.h1-ar {
-  font: 600 28px/1.6 var(--arabic);
-  margin: 0 0 12px;
-}
-@media (max-width: 600px) {
-  h1 {
-    font-size: 28px;
+@media (max-width: 899px) {
+  .still {
+    max-width: 420px;
+    justify-self: center;
   }
-  .h1-ar {
-    font-size: 24px;
-  }
-}
-.lede {
-  margin: 0 0 20px;
-  color: var(--soft);
-  max-width: 34em;
 }
 
-.farm {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 10px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.farm-name {
-  font: 700 18px/1.4 var(--latin);
-}
-.tag {
-  color: var(--soft);
-  font: 500 15px/1.4 var(--latin);
-}
-.tag::before {
-  content: "\00B7\00A0";
-}
-.tag.private {
-  color: var(--teal);
-}
-.farm-note {
-  flex-basis: 100%;
-  font-size: 15px;
-  color: var(--soft);
-}
-
-/* The call: one round teal button with the symbol, its word beneath, the status under it. */
-.talk {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin: 32px auto 0;
-  padding: 8px 24px;
-  background: transparent;
-  border: 0;
-  border-radius: 16px;
-  color: var(--deep);
-  font: 700 20px/1.3 var(--latin);
-  cursor: pointer;
-  min-width: 200px;
-}
-.disc {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: var(--shadow);
-}
-.talk:hover .disc {
-  background: #115c58;
-}
-.disc svg {
-  width: 52px;
-  height: 52px;
-  overflow: visible;
-}
-.talk[data-state="busy"] {
-  cursor: progress;
-}
-.talk[data-state="busy"] .disc {
-  opacity: 0.72;
-}
-.talk[data-state="live"] .disc {
-  background: var(--deep);
-}
-/* While Saqi is on the line, one ring steps outwards on twos and is held, never smooth. */
-.talk[data-state="live"] .disc::after {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border-radius: 50%;
-  border: 2px solid var(--teal);
-  animation: listen calc(var(--frame) * 24) steps(6, end) infinite;
-}
-@keyframes listen {
-  from {
-    inset: -4px;
-    opacity: 0.9;
-  }
-  to {
-    inset: -22px;
-    opacity: 0;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .talk[data-state="live"] .disc::after {
+  .talk[data-state] .rings i,
+  .talk[data-state] .disc,
+  #log li {
     animation: none;
-    inset: -8px;
-    opacity: 0.8;
   }
-}
-.status {
-  text-align: center;
-  font-size: 16px;
-  color: var(--soft);
-  margin: 6px 0 0;
-  min-height: 1.6em;
-}
-
-.label {
-  font: 700 15px/1.4 var(--latin);
-  margin: 0 0 10px;
-}
-.language {
-  margin-top: 36px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-/* Six languages as one tidy grid of equal choices. */
-.chips {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.chip {
-  min-height: 48px;
-  padding: 8px 10px;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: var(--raised);
-  color: var(--deep);
-  font: 500 16px/1.3 var(--latin);
-  cursor: pointer;
-}
-.chip[lang="ar"],
-.chip[lang="ur"] {
-  font-family: var(--arabic);
-  font-size: 17px;
-}
-.chip:hover {
-  border-color: var(--teal);
-}
-.chip[aria-checked="true"] {
-  border-color: var(--teal);
-  background: var(--teal);
-  color: var(--paper);
-}
-.chip.any {
-  grid-column: 1 / -1;
-}
-.hint {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--soft);
-  margin: 10px 0 0;
-}
-
-.transcript {
-  margin-top: 32px;
-}
-.transcript ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  min-height: 120px;
-  max-height: 50vh;
-  overflow-y: auto;
-  background: var(--raised);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-}
-.transcript li {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
-  overflow-wrap: anywhere;
-}
-.transcript li:last-child {
-  border-bottom: 0;
-}
-.transcript .who {
-  display: block;
-  font: 500 13px/1.4 var(--latin);
-  color: var(--soft);
-}
-.transcript .saqi .who {
-  color: var(--teal);
-}
-.transcript .tool {
-  font-size: 14px;
-  color: var(--soft);
-}
-.transcript .empty {
-  color: var(--soft);
-  font-size: 15px;
-}
-.rules {
-  margin: 28px 0 8px;
-  font-size: 15px;
-  line-height: 1.55;
-}
-.rules p {
-  margin: 0 0 8px;
-}
-footer {
-  margin-top: 40px;
-  padding-top: 20px;
-  padding-bottom: 40px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  color: var(--soft);
 }
