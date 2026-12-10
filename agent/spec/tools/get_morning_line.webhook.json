@@ -1,7 +1,7 @@
 {
   "type": "webhook",
   "name": "get_morning_line",
-  "description": "Today's morning line for one farm from Saqi's own calculator: run minutes for each irrigation line, the usual minutes, the next flush day and its minutes per line, and how they were worked out with sources. Call it for any question about how long to water today, which line, or when the next flush is. Say only numbers it returns.",
+  "description": "Today's morning line for one farm from Saqi's own calculator: run minutes for each irrigation line and the usual minutes, the next flush day with each line's extra flush minutes, the calculator's sentence in the person's language, and how it was worked out with sources. Call it for any question about how long to water today, which line, or when the next flush is. Say only numbers it returns.",
   "response_timeout_secs": 10,
   "api_schema": {
     "url": "{BASE_URL}/api/agent/tools/get_morning_line",

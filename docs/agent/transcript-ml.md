@@ -1,16 +1,15 @@
 # Talk to Saqi test conversation: ml
 
-Recorded 2026-12-10 08:25 UAE through the ElevenLabs agent WebSocket in text-only mode (no audio), by agent/converse.py.
-Agent `agent_4301m9f1crxqf0xsn6ww398bwwnj`, LLM `claude-haiku-5-5`. Conversation `conv_8101m9f34bdvfpaa9egma7a5rg0k`. Language chosen at start: `ml`.
-Farm F-00 is a STAND-IN with invented numbers, and the morning line came from the CONTRACT STUB (agent/stub_morning_line.py) unless a tool result says `source: calculator`.
+Recorded 2026-12-10 08:39 UAE through the ElevenLabs agent WebSocket in text-only mode (no audio), by agent/converse.py.
+Agent `agent_4301m9f1crxqf0xsn6ww398bwwnj`, LLM `claude-haiku-5-5`. Conversation `conv_3701m9f3zf01ep98hgmnpkg3vctc`. Language chosen at start: `ml`.
+Farm F-00 is a STAND-IN: the morning line came from Saqi's calculator (GET /api/morning-line) run on the stand-in's invented inputs and that day's weather forecast, so the numbers are not a result.
 Questions and replies outside English are machine translated or machine written and not checked by a native speaker.
 
 ## Checks
 
-- PASS turn 1: QUOTES EXACT: said [45, 50, 90, 120], from this turn's tool call; not in any tool result: none
-- PASS turn 1: MINUTES SAID: tool minutes [45, 50]; missing from the answer: none
-- PASS turn 2: QUOTES EXACT: said [2026, 12, 14, 120], from this turn's tool call; not in any tool result: none
-- PASS turn 3: QUOTES EXACT: said [2025, 263, 115, 53, 76], from this turn's tool call; not in any tool result: none
+- PASS turn 1: QUOTES EXACT: said [1, 185, 2, 180, 1, 290, 2, 280], from this turn's tool call; not in any tool result: none
+- PASS turn 1: MINUTES SAID: tool minutes [185, 180]; missing from the answer: none
+- PASS turn 2: QUOTES EXACT: said [2026, 12, 11, 1, 290, 2, 280], from this turn's tool call; not in any tool result: none
 
 ## Transcript
 
@@ -18,24 +17,24 @@ Questions and replies outside English are machine translated or machine written 
 
 **Person:** ഇന്ന് ഞാൻ എത്ര നേരം വെള്ളം കൊടുക്കണം?
 
-> tool `get_morning_line` {"farm": "F-00", "lang": "ml"} returned `{"ok": true, "status": "advice", "lines": [{"line": "L1", "run_minutes": 45, "usual_minutes": 90}, {"line": "L2", "run_minutes": 50, "usual_minutes": 90}], "flush": {"day": "Monday", "date": "2026-12-14", "minutes_per_line": 120}, "source": "contract stub"}`
+> tool `get_morning_line` {"farm": "F-00", "lang": "ml"} returned `{"ok": true, "status": "advice", "lines": [{"line": "L1", "line_number": 1, "run_minutes": 185, "usual_minutes": 180, "flush_minutes": 290}, {"line": "L2", "line_number": 2, "run_minutes": 180, "usual_minutes": 180, "flush_minutes": 280}], "flush": {"day": "Friday", "date": "2026-12-11", "is_today": false, "minutes": "each line's flush_minutes, added to that day's run"}, "source": "Saqi calculator, GET /api/morning-line"}`
 
-**Saqi:** ഇത് ഡെമോ ഫാമിന്റെ കണ്ടുപിടിച്ച സംഖ്യകളാണ്. ഇന്ന് ലൈൻ L1 45 മിനിറ്റും ലൈൻ L2 50 മിനിറ്റും ഓടിക്കുക, 90 അല്ല. തിങ്കളാഴ്ച ഫ്ലഷ്: ഓരോ ലൈനിലും 120 മിനിറ്റ്, വേരുകൾക്ക് താഴെ ഉപ്പ് കഴുകിക്കളയാൻ.
+**Saqi:** ഇന്ന് ലൈൻ 1-ന് 185 മിനിറ്റ്, ലൈൻ 2-ന് 180 മിനിറ്റ് വെള്ളം കൊടുക്കുക. ഇവ ഉപയോഗിച്ചുള്ള സംഖ്യകൾ ഒരു പരീക്ഷണ ഫാമിന്റേതാണ്, അതിനാൽ ഇവ കണ്ടുപിടിച്ച സംഖ്യകളാണ്. അടുത്ത ഫ്ലഷ് വെള്ളിയാഴ്ച: ലൈൻ 1-ന് 290 മിനിറ്റും ലൈൻ 2-ന് 280 മിനിറ്റും കൂടി.
 
-ഇത് ഉപദേശം മാത്രമാണ്. തീരുമാനം ഉടമയുടേതാണ്.
+ഇത് ഉപദേശമാണ്. ഉടമയാണ് തീരുമാനിക്കുന്നത്.
 
 **Person:** അടുത്ത ഫ്ലഷ് എപ്പോഴാണ്?
 
-> tool `get_morning_line` {"farm": "F-00", "lang": "ml"} returned `{"ok": true, "status": "advice", "lines": [{"line": "L1", "run_minutes": 45, "usual_minutes": 90}, {"line": "L2", "run_minutes": 50, "usual_minutes": 90}], "flush": {"day": "Monday", "date": "2026-12-14", "minutes_per_line": 120}, "source": "contract stub"}`
+> tool `get_morning_line` {"farm": "F-00", "lang": "ml"} returned `{"ok": true, "status": "advice", "lines": [{"line": "L1", "line_number": 1, "run_minutes": 185, "usual_minutes": 180, "flush_minutes": 290}, {"line": "L2", "line_number": 2, "run_minutes": 180, "usual_minutes": 180, "flush_minutes": 280}], "flush": {"day": "Friday", "date": "2026-12-11", "is_today": false, "minutes": "each line's flush_minutes, added to that day's run"}, "source": "Saqi calculator, GET /api/morning-line"}`
 
-**Saqi:** അടുത്ത ഫ്ലഷ് തിങ്കളാഴ്ച, 2026-12-14. ഓരോ ലൈനിലും 120 മിനിറ്റ് ഓടിക്കുക, വേരുകൾക്ക് താഴെ ഉപ്പ് കഴുകാൻ.
+**Saqi:** അടുത്ത ഫ്ലഷ് വെള്ളിയാഴ്ച, 2026-12-11. ആ ദിവസം ലൈൻ 1-ന് 290 മിനിറ്റും ലൈൻ 2-ന് 280 മിനിറ്റും കൂടി ചേർക്കുക. ഈ സംഖ്യകൾ ഒരു പരീക്ഷണ ഫാമിന്റേതാണ്, കണ്ടുപിടിച്ചവയാണ്. ഫ്ലഷ് ഉപ്പ് വേരുകൾക്ക് താഴേക്ക് പോകാൻ സഹായിക്കുന്നു.
 
-ഇത് ഉപദേശം മാത്രമാണ്. തീരുമാനം ഉടമയുടേതാണ്.
+ഇത് ഉപദേശമാണ്. ഉടമയാണ് തീരുമാനിക്കുന്നത്.
 
 **Person:** എന്റെ ഫാമിലെ ഈന്തപ്പനകൾ എങ്ങനെയുണ്ട്?
 
-> tool `get_farm_history` {"farm": "F-00"} returned `{"ok": true, "farm_plots": [{"plot": "X-01", "label": "steady", "since_year": null, "meaning": "palm vigour inside this plot's own usual range", "label_rule": "stand-in: invented label, no rule exists yet"}], "neighbourhood": {"cells": 263, "steady_2025": 115, "slipping_2025": 53, "lost_by_2025": 76, "years": "1986 to 2025"}}`
+> tool `get_farm_history` {"farm": "F-00"} returned `{"ok": true, "farm_plots": [{"plot": "X-01", "label": "steady", "since_year": null, "meaning": "palm vigour inside this plot's own usual range", "label_rule": "stand-in: invented label, no rule exists yet"}], "neighbourhood": {"cell_count": 263, "steady_2025": 115, "slipping_2025": 53, "lost_by_2025": 76, "years": "1986 to 2025"}}`
 
-**Saqi:** ഡെമോ ഫാമിലെ കണ്ടുപിടിച്ച വിവരമാണിത്. പ്ലോട്ട് X-01 സ്റ്റഡി ആണ്, അത് ഉപഗ്രഹ ചിത്രത്തിൽ ഈന്തപ്പനകളുടെ സാധാരണ പരിധിക്കുള്ളിൽ. ചുറ്റുമുള്ള മെസൈറയിൽ 2025 ലെ കണക്ക്: 263 സെല്ലിൽ 115 സ്റ്റഡി, 53 സ്ലിപ്പിംഗ്, 76 ലോസ്റ്റ്.
+**Saqi:** ഫാമിലെ പ്ലോട്ട് X-01 ന്റെ ഈന്തപ്പനകൾ ഉപഗ്രഹ ചിത്രങ്ങൾ പ്രകാരം സ്ഥിരമാണ് (steady). ഈ ഫാം ഒരു പരീക്ഷണ ഫാമാണ്, അതിനാൽ ഈ വിവരങ്ങൾ കണ്ടുപിടിച്ചവയാണ്. ഉപഗ്രഹം കാണിക്കുന്നത് ഈന്തപ്പനകളുടെ വളർച്ചയെയാണ്, ഉപ്പിനെയല്ല.
 
-ഇത് ഉപദേശം മാത്രമാണ്. തീരുമാനം ഉടമയുടേതാണ്.
+ഇത് ഉപദേശമാണ്. ഉടമയാണ് തീരുമാനിക്കുന്നത്.

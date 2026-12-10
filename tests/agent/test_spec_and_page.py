@@ -81,10 +81,11 @@ def test_the_agent_never_gets_the_farm_token():
     js = (AGENT / "web" / "talk.js").read_text(encoding="utf-8")
     start = js.index("var options = {")
     options = js[start: js.index("};", start)]
-    assert "farmToken" not in options and "token: " not in options.replace("conversationToken: token", "")
+    assert "farmKey" not in options and "key" not in options.lower().replace("conversationtoken", "")
     assert "dynamicVariables: { farm_id: farm }" in options
-    assert js.count("X-Saqi-Farm-Token") == 1  # only on the request to our own tool route
-    assert "history.replaceState" in js  # the token leaves the address bar
+    assert js.count('"X-Saqi-Farm-Key"') == 1  # only on the request to our own tool route
+    assert "history.replaceState" in js  # the key leaves the address bar
+    assert "location.search" not in js  # a key is read from the fragment only, never from the query
 
 
 def test_talk_page_is_served_with_its_band_and_only_local_files():

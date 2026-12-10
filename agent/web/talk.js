@@ -1,8 +1,11 @@
 // Talk to Saqi. Starts a voice conversation with the private ElevenLabs agent and answers its two
 // client tools from Saqi's own server routes. The API key never reaches this page: the server
-// gives a short-lived conversation token. A real farm's access token, when the page was opened
-// from that farm's private link (#farm=F-03&token=...), stays in this closure and goes only to
-// our own tool routes, never to ElevenLabs and never into the agent's prompt or variables.
+// gives a short-lived conversation token.
+// Farms: the stand-in by default. A real farm when the page is opened as /talk#farm=F-01&key=<farm
+// key> (the fragment never reaches a server or a log), or as /talk#farm=F-01 on a phone where the
+// owner already opened the farm card's private link (the owner's session cookie, which the browser
+// sends by itself). The key stays in this closure and goes only, as the X-Saqi-Farm-Key header, to
+// our own tool routes: never to ElevenLabs, never into the agent's prompt or variables.
 (function () {
   "use strict";
 
@@ -29,24 +32,18 @@
     language = "",
     busy = false;
 
-  // The farm: the stand-in by default; a real farm only from its private link with its token.
+  // The farm: the stand-in by default; a real farm only from its private link.
   var link = readLink();
   var farm = null,
-    farmToken = null;
+    farmKey = null;
 
   function readLink() {
     var out = {};
-    var parts = [
-      location.hash.replace(/^#/, ""),
-      location.search.replace(/^\?/, ""),
-    ];
-    parts.forEach(function (part) {
-      new URLSearchParams(part).forEach(function (v, k) {
-        if (!(k in out)) out[k] = v;
-      });
+    new URLSearchParams(location.hash.replace(/^#/, "")).forEach(function (v, k) {
+      out[k] = v;
     });
-    if (out.token) {
-      // Keep the token out of the address bar, history, screenshots and any shared link.
+    if (location.hash) {
+      // Keep the farm key out of the address bar, history, screenshots and any shared link.
       history.replaceState(null, "", location.pathname);
     }
     return out;
@@ -56,9 +53,8 @@
     var standIns = config.stand_in_farms || [config.farm];
     var asked = /^[A-Z]-\d{2}$/.test(link.farm || "") ? link.farm : config.farm;
     var standIn = standIns.indexOf(asked) !== -1;
-    if (!standIn && !link.token) ((asked = config.farm), (standIn = true));
     farm = asked;
-    farmToken = standIn ? null : link.token;
+    farmKey = standIn ? null : link.key || null;
     el("farm-name").textContent = "Farm " + farm;
     el("band").hidden = !standIn;
     var tag = el("farm-tag");
@@ -66,7 +62,7 @@
     tag.className = standIn ? "tag" : "tag private";
     el("farm-note").textContent = standIn
       ? "Invented farm for the demonstration. Its numbers are not a result."
-      : "Opened from this farm's private link. Nothing you say is kept on this page.";
+      : "This farm's numbers open only with its private link. Without it, Saqi says they are not available here.";
   }
 
   function addLine(kind, who, text) {
@@ -107,8 +103,7 @@
     if (name === "get_morning_line")
       q.set("lang", String((params && params.lang) || language || "en"));
     var headers = {};
-    if (farmToken && q.get("farm") === farm)
-      headers["X-Saqi-Farm-Token"] = farmToken;
+    if (farmKey && q.get("farm") === farm) headers["X-Saqi-Farm-Key"] = farmKey;
     addLine(
       "tool",
       "Saqi's data",

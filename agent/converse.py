@@ -203,8 +203,8 @@ def write(run: dict, checks, model: str) -> Path:
              f"Recorded {when} through the ElevenLabs agent WebSocket in text-only mode (no audio), by agent/converse.py.",
              f"Agent `{agent_id()}`, LLM `{model}`. Conversation `{run.get('conversation_id')}`. "
              f"Language chosen at start: `{run['lang'] or 'none (detection)'}`.",
-             "Farm F-00 is a STAND-IN with invented numbers, and the morning line came from the CONTRACT STUB "
-             "(agent/stub_morning_line.py) unless a tool result says `source: calculator`.",
+             "Farm F-00 is a STAND-IN: the morning line came from Saqi's calculator (GET /api/morning-line) "
+             "run on the stand-in's invented inputs and that day's weather forecast, so the numbers are not a result.",
              "Questions and replies outside English are machine translated or machine written and not checked "
              "by a native speaker.", "", "## Checks", ""]
     for name, ok, detail in checks:
@@ -221,7 +221,7 @@ def write(run: dict, checks, model: str) -> Path:
             short = {k: r.get(k) for k in ("ok", "status", "lines", "flush", "farm_plots", "error", "source") if k in r}
             if "neighbourhood" in r:
                 n = r["neighbourhood"]
-                short["neighbourhood"] = {k: n.get(k) for k in ("cells", "steady_2025", "slipping_2025",
+                short["neighbourhood"] = {k: n.get(k) for k in ("cell_count", "steady_2025", "slipping_2025",
                                                                 "lost_by_2025", "years")}
             lines.append(f"> tool `{x['name']}` {json.dumps(x['parameters'], ensure_ascii=False)} returned "
                          f"`{json.dumps(short, ensure_ascii=False)}`")

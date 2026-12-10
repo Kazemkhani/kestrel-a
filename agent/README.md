@@ -15,7 +15,6 @@ Agent: `agent_4301m9f1crxqf0xsn6ww398bwwnj` ("Talk to Saqi", private). Ids are i
 | `sync.py`                        | Creates or updates the tools and the agent from `spec/`, idempotently                                                  |
 | `server.py`                      | `/talk`, its files, `/api/agent/config`, `/api/agent/token` and the two tool routes, included by `server/app.py`       |
 | `tools.py`                       | What each tool hands the agent: exact numbers, or a refusal                                                            |
-| `stub_morning_line.py`           | CONTRACT STUB for `GET /api/morning-line`, invented numbers, used only while that route is not on the app              |
 | `elevenlabs_api.py`              | The small API client; the key comes only from `ELEVENLABS_API_KEY`                                                     |
 | `converse.py`                    | Recorded test conversations through the live agent, written to `docs/agent/`                                           |
 | `web/`                           | The page: `talk.html`, `talk.css`, `talk.js`, the brand SVGs, and vendored libraries with their licences               |
@@ -38,26 +37,19 @@ Without `ELEVENLABS_API_KEY` the page still loads and says the voice is not set 
 2. The page starts a WebRTC session with `@elevenlabs/client` (vendored, no CDN), with the chosen language as an override (or none, and the agent's language detection follows the speaker), and the farm code as the dynamic variable `farm_id`.
 3. When the agent calls `get_morning_line` or `get_farm_history`, the page calls our own route (`/api/agent/tools/<name>`) and returns its JSON to the agent unchanged.
 
-## Farm access
+## Farm access (server/access.py decides)
 
-- Stand-in farms (`data/farms/<code>.json` with `"fixture": true`, today only F-00) are open to anyone.
-- A real farm is answered only when the page was opened from that farm's private link, `/talk#farm=F-03&token=...` (the fragment never reaches a server log; `?farm=&token=` also works). The page removes the token from the address bar, keeps it in memory, and sends it only as the `X-Saqi-Farm-Token` header on the two tool routes. It never goes to ElevenLabs, into the prompt or into a dynamic variable. Our route passes it to the calculator, which checks it.
-- An unknown farm, a real farm without its token and a refused token all get the same 404 answer, "this farm's data is not available here", with the instruction to point to the farm card. The agent then says it cannot give the numbers and names the farm card (tested live in `docs/agent/transcript-en.md`, last turn).
-- No tool answer carries coordinates, outlines or a bounding box (tested).
-- `get_farm_history` serves stand-in farms only for now: real farms' plot links live in `private/` and no token check exists for them yet.
+- Stand-in farms (`fixtures/farms/`, `"stand_in": true`, today only F-00) are open to anyone.
+- A real farm is answered only with that farm's own credential, which our tool route passes on to `GET /api/morning-line` and its access check:
+  - its farm key, when the page was opened as `/talk#farm=F-01&key=<farm key>`. The fragment never reaches a server or a log; the page removes it from the address bar, keeps the key in memory and sends it only as the `X-Saqi-Farm-Key` header to our two tool routes. It never goes to ElevenLabs, into the prompt or into a dynamic variable (the agent gets only the farm code); or
+  - the owner's session cookie, which the browser sends by itself on a phone where the owner opened the farm card's private link (`/card/F-01?code=...`); then `/talk#farm=F-01` is enough.
+- An unknown farm, a real farm without its credential and a refused one all get the same 404, "this farm's data is not available here", with the instruction to point to the farm card. The agent then says it cannot give the numbers and names the farm card (`docs/agent/transcript-en.md`, last turn; `tests/agent/test_tool_routes.py`).
+- No tool answer carries coordinates, a grid point, outlines or the weather block (tested): the view copies named fields only.
+- `get_farm_history` serves stand-in farms only for now: real farms' plot links live in `private/` and no access check exists for them yet.
 
-## Contract assumed for `/api/morning-line`
+## The calculator behind `get_morning_line`
 
-The calculator's route is being built on `wp/morning-line`. Until it is registered on the app, the tool reads `stub_morning_line.py`; once `server/app.py` has a route at `/api/morning-line` (before the site mount), `agent/server.py` calls it in process instead, with no flag to flip, and `/api/agent/config` says `"morning_line_source": "calculator"`. `tools.morning_line_view` reads these fields, and refuses rather than guesses when one is missing:
-
-- `status`: `advice` or `keep_usual`; `farm`, `date`, `day_name`, `fixture` (stand-in or not), `stub`
-- `lines[]`: `line_id`, `run_minutes`, `current_run_minutes` (number objects or plain numbers)
-- `flush`: `day_name`, `date`, `minutes_per_line`, or null
-- `working[]`: `what`, `value`, `unit`, `kind`, `source`, `assumption`
-- `spoken_text`, `spoken_lang`; `safety.reason`
-- the token: passed as the query parameter `token` and the header `X-Saqi-Farm-Token` (`CALCULATOR_TOKEN_PARAM` in `server.py`); 401, 403 and 404 all mean not available.
-
-If the real route names a field differently, change `tools.morning_line_view` and `CALCULATOR_TOKEN_PARAM` only, and run `uv run pytest -q tests/agent` and `uv run python -m agent.converse`.
+The tool route calls `GET /api/morning-line` (server/morning_api.py) in process, through its own access check, and `tools.morning_line_view` keeps only: `farm_code`, `stand_in`, `date`, `status`, `line_slots.day_name_en`, each line's `line_id`, `n`, `run_minutes`, `current_run_minutes` and `flush_minutes`, the flush day and date, `spoken.text` in the asked language (with its machine-translated flag), and one line per working step with its result and the document it rests on. A missing run minute makes the view refuse; `keep_usual` gives no minutes at all. A contract stub stood in for the route while it was built on `wp/morning-line`; it was removed once the route reached dev.
 
 ## Server tools, for when the service is deployed
 
@@ -67,7 +59,7 @@ Client tools need the browser. For a phone number, or to stop trusting the brows
 uv run python -m agent.sync --tools webhook --base-url https://<deployed service>
 ```
 
-The webhook tools call `GET <base>/api/agent/tools/get_morning_line?farm=&lang=` and `.../get_farm_history?farm=`. On a phone call there is no private link, so only stand-in farms answer until a caller can be tied to a farm in a way the owner agreed to. Switching back is `uv run python -m agent.sync` (client tools).
+The webhook tools call `GET <base>/api/agent/tools/get_morning_line?farm=&lang=` and `.../get_farm_history?farm=`. On a phone call there is no private link: ElevenLabs calls our routes without a farm key, so only stand-in farms answer until a caller can be tied to a farm in a way the owner agreed to (for example a per-farm key held in an ElevenLabs secret and chosen by a spoken code, which needs Amir's decision). Switching back is `uv run python -m agent.sync` (client tools).
 
 ## Putting it on a phone number (not done; needs Amir)
 
