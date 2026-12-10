@@ -106,6 +106,28 @@
       #map image {
         image-rendering: pixelated;
       }
+      /* One finger scrolls the page until the map is zoomed; two fingers pinch the map. */
+      #map svg {
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #map.zoomed svg {
+        touch-action: none;
+        cursor: grab;
+      }
+      .ring {
+        pointer-events: none;
+        fill: none;
+      }
+      .zoom button {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      #picked {
+        min-height: 1.6em;
+        margin: 8px 0 0;
+      }
       .cell {
         cursor: pointer;
         stroke: var(--paper);
@@ -235,10 +257,16 @@
               2000
             </button>
           </div>
+          <div class="controls zoom" role="group" aria-label="Zoom the map">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+            <button type="button" id="zoom-all">Whole map</button>
+          </div>
           <div
             id="map"
             aria-label="Map of the Mezaira'a cluster, cells coloured by their 2025 label"
           ></div>
+          <p id="picked" class="caption" aria-live="polite"></p>
           <ul class="legend" id="legend"></ul>
           <p class="counts" id="counts"></p>
           <p class="caption" id="counts-note"></p>
@@ -357,6 +385,8 @@
             byId[p.plot_id] = p;
           });
           var selected = null;
+          var cells = [];
+          var cellById = {};
           place.plots.forEach(function (c) {
             var v = byId[c.plot_id];
             var state = v.label.state;
@@ -377,20 +407,180 @@
               },
               svg,
             );
-            function pick() {
-              if (selected) selected.classList.remove("selected");
-              selected = r;
-              r.classList.add("selected");
-              showCell(v, vigour);
-            }
-            r.addEventListener("click", pick);
+            var cell = { id: c.plot_id, cx: c.col * 3 + 1.5, cy: c.row * 3 + 1.5, rect: r, v: v };
+            cells.push(cell);
+            cellById[c.plot_id] = cell;
             r.addEventListener("keydown", function (e) {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                pick();
+                select(cell, false);
               }
             });
           });
+
+          // Selection ring: Paper outside, Deep Palm inside, the same size on screen at every zoom.
+          var ringOuter = el("circle", { class: "ring", stroke: "#F7F3EC", "stroke-width": 5,
+            "vector-effect": "non-scaling-stroke", visibility: "hidden" }, svg);
+          var ring = el("circle", { class: "ring", stroke: "#193F38", "stroke-width": 2.5,
+            "vector-effect": "non-scaling-stroke", visibility: "hidden", "data-test": "selection-ring" }, svg);
+
+          // Zoom: the SVG's viewBox is the view. Pinch, the buttons, or ctrl and the wheel (a trackpad pinch).
+          var view = { x: 0, y: 0, w: w, h: h };
+          var mapBox = document.getElementById("map");
+          function pxPerUnit() {
+            return svg.getBoundingClientRect().width / view.w;
+          }
+          function setView(x, y, vw) {
+            vw = Math.max(w / 8, Math.min(w, vw));
+            var vh = (vw * h) / w;
+            view = {
+              x: Math.max(0, Math.min(w - vw, x)),
+              y: Math.max(0, Math.min(h - vh, y)),
+              w: vw,
+              h: vh,
+            };
+            svg.setAttribute("viewBox", [view.x, view.y, view.w, view.h].join(" "));
+            mapBox.classList.toggle("zoomed", view.w < w - 1e-6);
+            placeRing();
+          }
+          function zoomAt(factor, cx, cy) {
+            var nw = Math.max(w / 8, Math.min(w, view.w / factor));
+            var k = nw / view.w;
+            setView(cx - (cx - view.x) * k, cy - (cy - view.y) * k, nw);
+          }
+          function toSvg(clientX, clientY) {
+            var r = svg.getBoundingClientRect();
+            return {
+              x: view.x + ((clientX - r.left) / r.width) * view.w,
+              y: view.y + ((clientY - r.top) / r.height) * view.h,
+            };
+          }
+          function placeRing() {
+            if (!selected) return;
+            var rr = 14 / pxPerUnit();
+            [ringOuter, ring].forEach(function (c) {
+              c.setAttribute("cx", selected.cx);
+              c.setAttribute("cy", selected.cy);
+              c.setAttribute("r", Math.max(2.6, rr));
+              c.setAttribute("visibility", "visible");
+            });
+          }
+          function select(cell, fromLink) {
+            if (selected) selected.rect.classList.remove("selected");
+            selected = cell;
+            cell.rect.classList.add("selected");
+            placeRing();
+            showCell(cell.v, vigour);
+            var lab = cell.v.label;
+            text(
+              "picked",
+              cell.id + ": " + STATE_WORDS[lab.state] +
+                (lab.since_year ? " since " + lab.since_year : "") +
+                ". Its forty years are below the map.",
+            );
+            if (fromLink) {
+              setView(cell.cx - w / 8, cell.cy - h / 8, w / 4);
+            }
+            if (location.hash !== "#" + cell.id && history.replaceState) {
+              history.replaceState(null, "", "#" + cell.id);
+            }
+          }
+          // A tap picks the nearest cell within about 28 px, so a 7 px cell is easy to hit on a phone.
+          function nearest(clientX, clientY) {
+            var p = toSvg(clientX, clientY), best = null, bd = Infinity;
+            cells.forEach(function (c) {
+              var d = Math.hypot(c.cx - p.x, c.cy - p.y);
+              if (d < bd) {
+                bd = d;
+                best = c;
+              }
+            });
+            return best && bd * pxPerUnit() <= 28 ? best : null;
+          }
+          var pointers = {};
+          var gesture = null;
+          function count() {
+            return Object.keys(pointers).length;
+          }
+          svg.addEventListener("pointerdown", function (e) {
+            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            if (count() === 1) gesture = { x: e.clientX, y: e.clientY, moved: false, multi: false };
+            else if (gesture) gesture.multi = true;
+            try {
+              svg.setPointerCapture(e.pointerId);
+            } catch (err) {
+              /* a synthetic pointer cannot be captured */
+            }
+          });
+          svg.addEventListener("pointermove", function (e) {
+            var prev = pointers[e.pointerId];
+            if (!prev) return;
+            var ids = Object.keys(pointers);
+            if (ids.length === 2) {
+              var other = pointers[ids[0] == e.pointerId ? ids[1] : ids[0]];
+              var d0 = Math.hypot(prev.x - other.x, prev.y - other.y);
+              var d1 = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+              var mid = toSvg((e.clientX + other.x) / 2, (e.clientY + other.y) / 2);
+              if (d0 > 0 && d1 > 0) zoomAt(d1 / d0, mid.x, mid.y);
+            } else if (ids.length === 1 && view.w < w) {
+              var k = view.w / svg.getBoundingClientRect().width;
+              setView(view.x - (e.clientX - prev.x) * k, view.y - (e.clientY - prev.y) * k, view.w);
+            }
+            if (gesture && Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) > 6) gesture.moved = true;
+            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+          });
+          function release(e, cancelled) {
+            if (!pointers[e.pointerId]) return;
+            delete pointers[e.pointerId];
+            if (count() === 0) {
+              if (!cancelled && gesture && !gesture.moved && !gesture.multi) {
+                var c = nearest(e.clientX, e.clientY);
+                if (c) select(c, false);
+              }
+              gesture = null;
+            }
+          }
+          svg.addEventListener("pointerup", function (e) {
+            release(e, false);
+          });
+          svg.addEventListener("pointercancel", function (e) {
+            release(e, true);
+          });
+          svg.addEventListener(
+            "wheel",
+            function (e) {
+              if (!e.ctrlKey) return; // a plain wheel scrolls the page
+              e.preventDefault();
+              var p = toSvg(e.clientX, e.clientY);
+              zoomAt(Math.exp(-e.deltaY / 200), p.x, p.y);
+            },
+            { passive: false },
+          );
+          function centre() {
+            return selected
+              ? { x: selected.cx, y: selected.cy }
+              : { x: view.x + view.w / 2, y: view.y + view.h / 2 };
+          }
+          document.getElementById("zoom-in").addEventListener("click", function () {
+            var c = centre();
+            var nw = Math.max(w / 8, view.w / 2);
+            setView(c.x - nw / 2, c.y - (nw * h) / w / 2, nw);
+          });
+          document.getElementById("zoom-out").addEventListener("click", function () {
+            var c = centre();
+            var nw = Math.min(w, view.w * 2);
+            setView(c.x - nw / 2, c.y - (nw * h) / w / 2, nw);
+          });
+          document.getElementById("zoom-all").addEventListener("click", function () {
+            setView(0, 0, w);
+          });
+          // A link such as /map/#C-143 opens the map on that cell, zoomed in, with the ring on it.
+          function fromHash() {
+            var id = decodeURIComponent(location.hash.replace(/^#/, ""));
+            if (cellById[id]) select(cellById[id], true);
+          }
+          window.addEventListener("hashchange", fromHash);
+          window.addEventListener("resize", placeRing);
 
           // Background year buttons.
           var buttons = document.querySelectorAll(".controls button");
@@ -527,6 +717,7 @@
               ". " +
               evidence.cautions[0],
           );
+          fromHash();
         }
 
         function showCell(v, vigour) {
