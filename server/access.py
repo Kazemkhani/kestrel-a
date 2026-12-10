@@ -23,6 +23,7 @@ Commands (each secret is printed once; only its hash is stored):
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import hmac
 import json
@@ -120,14 +121,22 @@ def _private_path(farm_id: str):
 
 
 def _update(farm_id: str, change) -> dict:
+    """Read, change and write one private profile as a single step: an exclusive lock on a sidecar file is
+    held across the whole read-modify-write, so two requests can never both act on the same old state."""
     path = _private_path(farm_id)
-    profile = json.loads(path.read_text(encoding="utf-8"))
-    if profile.get("stand_in"):
-        raise ValueError("a stand-in farm is public and takes no secret")
-    change(profile)
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    lock_path = path.with_suffix(".json.lock")
+    with open(lock_path, "a+") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            profile = json.loads(path.read_text(encoding="utf-8"))
+            if profile.get("stand_in"):
+                raise ValueError("a stand-in farm is public and takes no secret")
+            change(profile)
+            tmp = path.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            tmp.replace(path)
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
     return profile
 
 
@@ -159,23 +168,26 @@ def issue_link_code(farm_id: str, hours: int = LINK_HOURS, now: datetime | None 
 
 
 def redeem_link_code(farm_id: str, code: str | None, now: datetime | None = None) -> str:
-    """Spend a link code and open a browser session. Returns the session secret for the cookie.
-    A wrong, expired or already used code raises the one 404."""
+    """Spend a link code and open a browser session, as one locked step. Returns the session secret for the
+    cookie. A wrong, expired or already used code (including one spent a moment ago by a request running
+    at the same time) raises the one 404."""
     profile = _load(farm_id)
     if _is_public(profile) or not code:
         raise not_found(farm_id)
     t = _now(now)
-    hit = _match(code, _live(profile.get("link_codes"), t))
-    if hit is None:
-        raise not_found(farm_id)
     session = secrets.token_urlsafe(32)
 
-    def change(p):
-        for e in p.get("link_codes") or []:
-            if e.get("sha256") == hit["sha256"]:
-                e["used"] = t.isoformat(timespec="seconds")
+    def check_and_spend(p):
+        # Re-found under the lock: the check and the spend can never be split by another request.
+        hit = _match(code, _live(p.get("link_codes"), t))
+        if hit is None:
+            raise not_found(farm_id)
+        hit["used"] = t.isoformat(timespec="seconds")
         p["sessions"] = _live(p.get("sessions"), t) + [_entry(session, t, timedelta(days=SESSION_DAYS), "browser")]
-    _update(farm_id, change)
+    try:
+        _update(farm_id, check_and_spend)
+    except ValueError:
+        raise not_found(farm_id) from None
     return session
 
 

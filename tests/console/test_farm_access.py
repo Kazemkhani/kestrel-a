@@ -243,3 +243,52 @@ def test_log_filter_is_installed_on_the_access_logger():
     assert any(isinstance(f, ScrubSecrets) for f in logging.getLogger("uvicorn.access").filters)
     assert access.install_log_filter() is None  # idempotent
     assert sum(isinstance(f, ScrubSecrets) for f in logging.getLogger("uvicorn.access").filters) == 1
+
+
+# ------------------------------------------------------------------ one code, one session, even at once
+
+
+def _redeem_many(farm, code, n):
+    import threading
+
+    from fastapi import HTTPException
+
+    from server.access import redeem_link_code
+    barrier, results = threading.Barrier(n), []
+
+    def go():
+        barrier.wait()
+        try:
+            results.append(("ok", redeem_link_code(farm, code)))
+        except HTTPException as exc:
+            results.append(("404", exc.status_code))
+    threads = [threading.Thread(target=go) for _ in range(n)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    return results
+
+
+def test_concurrent_redemptions_exactly_one_succeeds(registry):
+    for _ in range(5):
+        code = issue_link_code("F-01")
+        results = _redeem_many("F-01", code, 8)
+        assert sum(1 for r in results if r[0] == "ok") == 1
+        assert sorted(r[1] for r in results if r[0] == "404") == [404] * 7
+
+
+def test_a_code_spent_after_the_first_check_is_refused_under_the_lock(registry, monkeypatch):
+    """Both requests pass the unlocked first look; only the locked check-and-spend decides."""
+    from fastapi import HTTPException
+
+    from server import access as acc
+    code = issue_link_code("F-01")
+    stale = farms.load_farm("F-01")  # still shows the code unused
+    acc.redeem_link_code("F-01", code)
+    monkeypatch.setattr(acc, "_load", lambda farm_id: stale)
+    with pytest.raises(HTTPException) as exc:
+        acc.redeem_link_code("F-01", code)
+    assert exc.value.status_code == 404
+    stored = json.loads((registry[0] / "F-01.json").read_text(encoding="utf-8"))
+    assert len(stored["sessions"]) == 1
