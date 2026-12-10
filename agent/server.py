@@ -4,8 +4,14 @@ server/app.py includes this router before it mounts the site, so these paths win
 
   GET /talk                               the page (agent/web/talk.html)
   GET /talk/<file>                        its script, style and vendored files (agent/web/)
-  GET /api/agent/config                   agent id, languages, the preselected stand-in farm
-  GET /api/agent/token                    a short-lived conversation token; the API key stays here
+  GET /api/agent/config                   agent id, how to connect, languages, the stand-in farm
+  GET /api/agent/token                    development only (SAQI_AGENT_TOKEN_ROUTE=1): a signed
+                                          conversation URL (15 minutes); the API key stays here
+
+Production holds no ElevenLabs key (no API key goes onto Google Cloud). The agent is public and
+protected by ElevenLabs' own safeguards (agent/spec/agent.json: an origin allowlist, an Origin
+header required, 3-minute calls, 2 at once, 150 a day), and the page connects with the agent id
+only. The token route answers 404 unless SAQI_AGENT_TOKEN_ROUTE=1, which is never set in the image.
   GET /api/agent/tools/get_morning_line   ?farm=&lang=  the morning line, as the agent may say it
   GET /api/agent/tools/get_farm_history   ?farm=        plots and the forty-year cluster summary
 
@@ -28,7 +34,7 @@ import json
 import os
 import re
 import time
-from collections import deque
+from collections import OrderedDict, deque
 from pathlib import Path
 
 import httpx
@@ -45,11 +51,17 @@ MORNING_LINE_PATH = "/api/morning-line"
 STAND_IN_FARM = "F-00"
 LANGS = ["ur", "bn", "ml", "ar", "en"]
 FARM_RE = re.compile(r"^[A-Z]-\d{2}$")
-TOKENS_PER_WINDOW, WINDOW_SECONDS = 12, 600
+TOKEN_ROUTE_FLAG = "SAQI_AGENT_TOKEN_ROUTE"
+# Token rate limits, per client and for the whole server, over one window. The client is
+# request.client: the socket peer, or under Cloud Run the caller that uvicorn reads from the
+# platform's X-Forwarded-For (server/Dockerfile runs uvicorn with --proxy-headers).
+TOKENS_PER_WINDOW, GLOBAL_TOKENS_PER_WINDOW, WINDOW_SECONDS = 12, 40, 600
+MAX_CLIENTS_TRACKED = 1000
 FARM_TOKEN_HEADER = TOKEN_HEADER  # "X-Saqi-Farm-Key", as server/access.py reads it
 
 router = APIRouter()
-_token_log: dict[str, deque] = {}
+_token_log: OrderedDict[str, deque] = OrderedDict()  # client -> times, least recently used first
+_global_log: deque = deque()
 
 
 def agent_id() -> str | None:
@@ -87,11 +99,18 @@ def talk_file(rel: str):
 
 # ---- config and token ---------------------------------------------------------------------------
 
+def token_route_on() -> bool:
+    return os.environ.get(TOKEN_ROUTE_FLAG, "") == "1"
+
+
 @router.get("/api/agent/config")
 def config() -> dict:
+    aid = agent_id()
+    token_mode = token_route_on() and bool(elevenlabs_api.api_key())
     return {
-        "agent_id": agent_id(),
-        "voice_ready": bool(agent_id() and elevenlabs_api.api_key()),
+        "agent_id": aid,
+        "connect": "token" if token_mode else "public",
+        "voice_ready": bool(aid),
         "farm": STAND_IN_FARM,
         "farm_is_stand_in": True,
         "stand_in_farms": tools.stand_in_farms(),
@@ -101,31 +120,46 @@ def config() -> dict:
     }
 
 
-def _allow_token(client: str) -> bool:
-    now = time.monotonic()
-    log = _token_log.setdefault(client, deque())
+def _prune(log: deque, now: float) -> None:
     while log and now - log[0] > WINDOW_SECONDS:
         log.popleft()
-    if len(log) >= TOKENS_PER_WINDOW:
+
+
+def _allow_token(client: str) -> bool:
+    """At most TOKENS_PER_WINDOW per client and GLOBAL_TOKENS_PER_WINDOW in all, per window. The
+    per-client table is bounded: idle clients are dropped, then the least recently seen ones."""
+    now = time.monotonic()
+    _prune(_global_log, now)
+    for key in [k for k, v in _token_log.items() if not v or now - v[-1] > WINDOW_SECONDS]:
+        del _token_log[key]
+    log = _token_log.pop(client, deque())
+    _prune(log, now)
+    _token_log[client] = log  # most recently used last
+    while len(_token_log) > MAX_CLIENTS_TRACKED:
+        _token_log.popitem(last=False)
+    if len(log) >= TOKENS_PER_WINDOW or len(_global_log) >= GLOBAL_TOKENS_PER_WINDOW:
         return False
     log.append(now)
+    _global_log.append(now)
     return True
 
 
 @router.get("/api/agent/token")
 async def token(request: Request) -> JSONResponse:
+    if not token_route_on():
+        return _bad("not found", 404)
     aid = agent_id()
     if not aid or not elevenlabs_api.api_key():
         return _bad("the voice is not set up on this server", 503)
     client = request.client.host if request.client else "unknown"
     if not _allow_token(client):
-        return _bad("too many conversations from this device; wait a few minutes", 429)
+        return _bad("too many conversations started; wait a few minutes", 429)
     try:
-        tok = await elevenlabs_api.conversation_token(aid)
+        url = await elevenlabs_api.conversation_url(aid)
     except (elevenlabs_api.ElevenLabsError, httpx.HTTPError) as exc:
         status = getattr(exc, "status", 0)
-        return _bad(f"ElevenLabs did not give a token (status {status})", 502)
-    return JSONResponse({"token": tok}, headers={"cache-control": "no-store"})
+        return _bad(f"ElevenLabs did not give a conversation URL (status {status})", 502)
+    return JSONResponse({"signed_url": url}, headers={"cache-control": "no-store"})
 
 
 # ---- the tools ----------------------------------------------------------------------------------

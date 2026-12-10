@@ -80,7 +80,7 @@
       "text_normalisation_type": "elevenlabs"
     },
     "conversation": {
-      "max_duration_seconds": 300,
+      "max_duration_seconds": 180,
       "client_events": [
         "conversation_initiation_metadata",
         "audio",
@@ -138,7 +138,19 @@
   },
   "platform_settings": {
     "auth": {
-      "enable_auth": true
+      "enable_auth": false,
+      "allowlist": [
+        {
+          "hostname": "saqi-web-3vbnfaojgq-ww.a.run.app"
+        },
+        {
+          "hostname": "localhost"
+        },
+        {
+          "hostname": "127.0.0.1"
+        }
+      ],
+      "require_origin_header": true
     },
     "overrides": {
       "conversation_config_override": {
@@ -151,7 +163,10 @@
       }
     },
     "call_limits": {
-      "daily_limit": 300
+      "agent_concurrency_limit": 2,
+      "daily_limit": 150,
+      "bursting_enabled": false
     }
-  }
+  },
+  "_access": "Public agent, no key on any server: ElevenLabs' own safeguards. Origins allowed: saqi-web-3vbnfaojgq-ww.a.run.app, and localhost and 127.0.0.1 for development (ElevenLabs matches the hostname without its port: 'localhost:8080' was refused in a probe on 10 Dec 2026, 'localhost' admits any local port); a connection without an Origin header is refused; calls end at 3 minutes; at most 2 at once, no bursting past it; at most 150 conversations a day. The docs say not to combine signed URLs (enable_auth) with an allowlist, so enable_auth is off."
 }

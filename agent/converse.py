@@ -4,7 +4,8 @@
   uv run python -m agent.converse                 # all five languages, plus language detection
   uv run python -m agent.converse --lang ur       # one language
 
-How it works: it asks ElevenLabs for a signed WebSocket URL (server side, with the key), opens the
+How it works: it opens the public agent's WebSocket (wss://api.elevenlabs.io/v1/convai/conversation
+?agent_id=...) with the Origin http://localhost:8080, which the agent's allowlist admits, opens the
 conversation in text-only mode with the language chosen as the page's chips would choose it, and
 types each question as a user message. When the agent calls a client tool, this script answers it
 exactly as the /talk page does: it calls our own route (/api/agent/tools/...) on the Saqi app, in
@@ -43,6 +44,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "agent"
 UAE = timezone(timedelta(hours=4))
 QUIET_SECONDS = 6.0
+ORIGIN = "http://localhost:8080"  # on the agent's allowlist (agent/spec/agent.json)
 TURN_LIMIT_SECONDS = 60.0
 
 QUESTIONS = {
@@ -93,10 +95,10 @@ def call_tool(client: TestClient, name: str, params: dict) -> tuple[dict, bool]:
 
 
 async def converse(name: str, lang: str | None, questions: list[str], client: TestClient) -> dict:
-    url = el.signed_url(agent_id())
+    url = f"wss://api.elevenlabs.io/v1/convai/conversation?agent_id={agent_id()}"
     turns: list[dict] = []
     meta: dict = {}
-    async with websockets.connect(url, max_size=2**22) as ws:
+    async with websockets.connect(url, max_size=2**22, origin=ORIGIN) as ws:
         override = {"conversation": {"text_only": True}}
         if lang:
             override["agent"] = {"language": lang}

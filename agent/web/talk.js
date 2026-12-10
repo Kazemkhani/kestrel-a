@@ -121,6 +121,22 @@
       });
   }
 
+  // How to connect. Production: the public agent id only (the agent is protected by ElevenLabs'
+  // origin allowlist and call limits), with no request to our token route. Development, when the
+  // server says so: a signed conversation URL from /api/agent/token.
+  function connection() {
+    if (config.connect !== "token") {
+      if (!config.agent_id) return Promise.reject(new Error("no agent is set up"));
+      return Promise.resolve({ agentId: config.agent_id });
+    }
+    return fetch("/api/agent/token", { cache: "no-store" }).then(function (r) {
+      return r.json().then(function (body) {
+        if (!r.ok || !body.signed_url) throw new Error(body.error || "no conversation URL");
+        return { signedUrl: body.signed_url };
+      });
+    });
+  }
+
   function start() {
     if (!window.ElevenLabsClient || !window.ElevenLabsClient.Conversation) {
       say("The voice library did not load. Reload the page.");
@@ -136,18 +152,13 @@
           t.stop();
         });
         say("Connecting to Saqi.");
-        return fetch("/api/agent/token", { cache: "no-store" });
+        return connection();
       })
-      .then(function (r) {
-        return r.json().then(function (body) {
-          if (!r.ok || !body.token) throw new Error(body.error || "no token");
-          return body.token;
-        });
-      })
-      .then(function (token) {
+      .then(function (connect) {
         var options = {
-          conversationToken: token,
-          connectionType: "webrtc",
+          // WebSocket, not WebRTC: the browser sends its Origin on a WebSocket, which the agent's
+          // allowlist checks; a WebRTC join reaches the agent without one and is refused.
+          connectionType: "websocket",
           dynamicVariables: { farm_id: farm },
           libsampleratePath: config.libsamplerate_path,
           clientTools: {
@@ -179,6 +190,8 @@
             say("The call has ended.");
           },
         };
+        if (connect.signedUrl) options.signedUrl = connect.signedUrl;
+        else options.agentId = connect.agentId;
         if (language) options.overrides = { agent: { language: language } };
         return window.ElevenLabsClient.Conversation.startSession(options);
       })

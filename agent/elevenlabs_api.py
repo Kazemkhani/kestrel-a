@@ -7,7 +7,7 @@ errors raised here carry the HTTP status and the API's error text with the key r
 Endpoints used (read from https://api.elevenlabs.io/openapi.json on 10 December 2026):
   POST  /v1/convai/agents/create            GET/PATCH /v1/convai/agents/{agent_id}
   GET   /v1/convai/agents?search=           POST /v1/convai/tools, PATCH /v1/convai/tools/{id}
-  GET   /v1/convai/tools?search=            GET  /v1/convai/conversation/token?agent_id=
+  GET   /v1/convai/tools?search=
   GET   /v1/convai/conversation/get-signed-url?agent_id=
 """
 
@@ -49,20 +49,21 @@ def request(method: str, path: str, *, params: dict | None = None, json: dict | 
     return r.json() if r.content else {}
 
 
-async def conversation_token(agent_id: str) -> str:
-    """A short-lived WebRTC conversation token for a private agent (server side only)."""
+async def conversation_url(agent_id: str) -> str:
+    """A signed WebSocket URL, valid 15 minutes, for one conversation (development only).
+    A WebSocket carries the browser's Origin, which the agent's allowlist checks."""
     key = api_key()
     if not key:
         raise ElevenLabsError(0, f"{KEY_ENV} is not set on this server")
     async with httpx.AsyncClient(timeout=15.0) as client:
-        r = await client.get(API + "/v1/convai/conversation/token", params={"agent_id": agent_id},
+        r = await client.get(API + "/v1/convai/conversation/get-signed-url", params={"agent_id": agent_id},
                              headers={"xi-api-key": key})
     if r.status_code >= 400:
-        raise ElevenLabsError(r.status_code, "the token request was refused")
-    token = (r.json() or {}).get("token")
-    if not isinstance(token, str) or not token:
-        raise ElevenLabsError(502, "the token answer had no token")
-    return token
+        raise ElevenLabsError(r.status_code, "the request was refused")
+    url = (r.json() or {}).get("signed_url")
+    if not isinstance(url, str) or not url.startswith("wss://"):
+        raise ElevenLabsError(502, "the answer had no signed URL")
+    return url
 
 
 def signed_url(agent_id: str) -> str:

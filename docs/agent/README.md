@@ -1,6 +1,6 @@
 # Talk to Saqi: recorded test conversations
 
-Six conversations with the live agent `agent_4301m9f1crxqf0xsn6ww398bwwnj`, recorded on 10 December 2026 by `agent/converse.py` through the ElevenLabs agent WebSocket in text-only mode (no audio was made). Each tool call was answered by our own route, exactly as the `/talk` page answers it, and the morning line came from Saqi's calculator (`GET /api/morning-line`). All six passed every check: every number the agent said is a number a tool returned in that conversation, and the answer to "how long do I water today?" names each line's minutes. Farm F-00 is a STAND-IN: the calculator ran on its invented inputs and that day's weather forecast, so the numbers are not a result.
+Six conversations with the live agent `agent_4301m9f1crxqf0xsn6ww398bwwnj`, recorded on 10 December 2026 by `agent/converse.py` through the public agent's WebSocket (Origin `http://localhost:8080`) in text-only mode (no audio was made). Each tool call was answered by our own route, exactly as the `/talk` page answers it, and the morning line came from Saqi's calculator (`GET /api/morning-line`). All six passed every check: every number the agent said is a number a tool returned in that conversation, and the answer to "how long do I water today?" names each line's minutes. Farm F-00 is a STAND-IN: the calculator ran on its invented inputs and that day's weather forecast, so the numbers are not a result.
 
 **Machine translated.** Every question and answer outside English was written by a machine and has not been checked by a native speaker.
 
@@ -22,6 +22,6 @@ The calculator's numbers for F-00 on Thursday 10 December: line 1 185 minutes, l
 ## Screenshots of `/talk`
 
 - `talk-1280x720.png`: the page before a call, at 1280 by 720.
-- `talk-live-390x844.png`: a phone-sized page during a live WebRTC call started through the token route, after the agent's greeting arrived (headless Chromium on the Mac mini, with a silent test microphone).
+- `talk-live-390x844.png`: a phone-sized page during a live call to the public agent, with no key on the server, as served from the production origin (headless Chromium on the Mac mini; requests to that origin answered by the local app, with a silent test microphone), after the agent's greeting arrived. The same page from `https://evil.example` was refused.
 
 Run again: `export ELEVENLABS_API_KEY=$(security find-generic-password -s elevenlabs-api -w)` in your shell, then `uv run python -m agent.converse`.

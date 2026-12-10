@@ -56,7 +56,12 @@ def test_the_dry_run_body_holds_no_secret_and_resolves_every_placeholder():
 def test_the_spec_keeps_the_choices_and_the_rules():
     spec = json.loads((SPEC / "agent.json").read_text(encoding="utf-8"))
     cc = spec["conversation_config"]
-    assert spec["platform_settings"]["auth"]["enable_auth"] is True  # private agent: token needed
+    auth, limits = spec["platform_settings"]["auth"], spec["platform_settings"]["call_limits"]
+    # Public agent behind ElevenLabs' own safeguards: no key on any server.
+    assert auth["enable_auth"] is False and auth["require_origin_header"] is True
+    assert [a["hostname"] for a in auth["allowlist"]] == ["saqi-web-3vbnfaojgq-ww.a.run.app", "localhost", "127.0.0.1"]
+    assert cc["conversation"]["max_duration_seconds"] == 180
+    assert limits == {"agent_concurrency_limit": 2, "daily_limit": 150, "bursting_enabled": False}
     assert not cc["agent"]["prompt"]["llm"].startswith("gemini")
     assert cc["tts"]["model_id"].startswith("eleven_v4")
     assert set(cc["language_presets"]) == {"ur", "bn", "ml", "ar"}
@@ -81,7 +86,7 @@ def test_the_agent_never_gets_the_farm_token():
     js = (AGENT / "web" / "talk.js").read_text(encoding="utf-8")
     start = js.index("var options = {")
     options = js[start: js.index("};", start)]
-    assert "farmKey" not in options and "key" not in options.lower().replace("conversationtoken", "")
+    assert "farmKey" not in options and "key" not in options.lower()
     assert "dynamicVariables: { farm_id: farm }" in options
     assert js.count('"X-Saqi-Farm-Key"') == 1  # only on the request to our own tool route
     assert "history.replaceState" in js  # the key leaves the address bar
@@ -117,3 +122,46 @@ def test_the_conversation_checker_reads_digits_in_every_script():
     assert converse.numbers_in("L1 ৪৫ মিনিট, L2 ٥٠ دقیقه, ൪൫") == [45, 50, 45]
     assert converse.numbers_in("farm F-07 is not available") == []
     assert converse.tool_numbers({"lines": [{"run_minutes": 45}], "date": "2026-12-14"}) >= {45, 2026, 12, 14}
+
+
+def test_the_production_page_starts_with_the_agent_id_and_never_calls_the_token_route(monkeypatch):
+    """In a real browser: every request goes to the app in process; the voice library is replaced by
+    a recorder, so nothing reaches ElevenLabs. Production config: no token flag (and a key present,
+    to show the flag alone decides)."""
+    from playwright.sync_api import sync_playwright
+
+    monkeypatch.delenv("SAQI_AGENT_TOKEN_ROUTE", raising=False)
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "fake-key-the-page-must-never-use-1")
+    c = TestClient(app)
+    asked = []
+
+    def serve(route):
+        path = route.request.url.split("saqi.test", 1)[1]
+        asked.append(path)
+        if path.startswith("/talk/vendor/elevenlabs-client"):
+            return route.fulfill(status=200, content_type="text/javascript", body="""
+              window.ElevenLabsClient = { Conversation: { startSession: function (o) {
+                window.__session = { agentId: o.agentId || null, signed: o.signedUrl || o.conversationToken || null,
+                                     connection: o.connectionType,
+                                     variables: o.dynamicVariables, tools: Object.keys(o.clientTools) };
+                return Promise.resolve({ endSession: function () {} }); } } };""")
+        r = c.get(path)
+        route.fulfill(status=r.status_code, body=r.content, content_type=r.headers.get("content-type", "text/plain"))
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chromium")
+        page = browser.new_page()
+        page.add_init_script("""Object.defineProperty(navigator, "mediaDevices", { value: {
+            getUserMedia: async () => ({ getTracks: () => [{ stop() {} }] }) } });""")
+        page.route("**/*", lambda route: serve(route) if "saqi.test" in route.request.url else route.abort())
+        page.goto("http://saqi.test/talk", wait_until="networkidle")
+        page.click("#talk")
+        page.wait_for_function("window.__session !== undefined", timeout=10000)
+        session = page.evaluate("window.__session")
+        browser.close()
+    assert session["agentId"] == json.loads((SPEC / "agent-id.json").read_text())["agent_id"]
+    assert session["signed"] is None and session["connection"] == "websocket"
+    assert session["variables"] == {"farm_id": "F-00"}
+    assert sorted(session["tools"]) == ["get_farm_history", "get_morning_line"]
+    assert "/api/agent/config" in asked
+    assert not any(p.startswith("/api/agent/token") for p in asked), asked
