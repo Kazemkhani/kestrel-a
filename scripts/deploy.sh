@@ -79,7 +79,7 @@ trap 'rm -f "$CFG"' EXIT
 cat >"$CFG" <<EOF
 steps:
   - name: gcr.io/cloud-builders/docker
-    args: ["build", "--pull", "-t", "${IMAGE}", "."]
+    args: ["build", "--pull", "-f", "server/Dockerfile", "-t", "${IMAGE}", "."]
 images: ["${IMAGE}"]
 serviceAccount: "${BUILD_SA}"
 options:

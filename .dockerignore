@@ -2,7 +2,6 @@
 # An allow-list: everything is left out except what the Dockerfile copies.
 # private/, var/, .env files, .git and .venv never leave the laptop.
 /*
-!/Dockerfile
 !/.dockerignore
 !/pyproject.toml
 !/uv.lock

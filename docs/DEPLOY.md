@@ -27,6 +27,12 @@ The script refuses a dirty working tree and an unpushed commit, runs `bash scrip
 
 Settings applied on every deploy: minimum instances 0 (or `MIN_INSTANCES`), maximum instances 2, 512 MiB, 1 vCPU, concurrency 80, timeout 30 s, unauthenticated access (every page is public), environment variables `GOOGLE_CLOUD_PROJECT` and `RUN_REGION` (and `VERTEX_*` only if set in the shell). If Amir has created the `presenter-code` secret, it is mounted as `PRESENTER_CODE` (grant `saqi-run` Secret Accessor on it first). The ElevenLabs key never goes to the cloud: the audio is pre-made.
 
+## The image
+
+There is one image definition, `server/Dockerfile` (the root `Dockerfile` was removed on 10 Dec 2026, when it no longer matched what the server reads). `scripts/deploy.sh` builds it with `docker build -f server/Dockerfile .`. It copies everything `/`, `/map/`, `/card/<farm>`, `/api/morning-line` and `/talk` read at run time: `server/`, `engine/`, `voice/`, `fixtures/farms/`, `fixtures/weather/`, `cluster/`, `web/card/`, `vendor/`, `data/voice/`, `data/audio/`, `agent/` and `dist/site/`. `.gcloudignore` (the Cloud Build upload) and `.dockerignore` (the build context) are allow-lists of the same folders; `private/`, `var/` and `.env` files are never uploaded. It runs as a non-root user that can write only `/app/var/` (live weather records), with uvicorn's `--proxy-headers` so the caller's address comes from Cloud Run's front end. `tests/console/test_dockerfile.py` checks all of this.
+
+**Talk to Saqi on the cloud needs no key.** `/talk` connects to the public ElevenLabs agent by its id; the agent's own safeguards (origin allowlist with this service's host, 3-minute calls, 2 at once, 150 a day) are set in `agent/spec/agent.json` and applied with `uv run python -m agent.sync` from a laptop. Do not set `SAQI_AGENT_TOKEN_ROUTE` or `ELEVENLABS_API_KEY` on the service: the token route is for local development only. If the service URL ever changes, add the new host to the agent's allowlist first, or `/talk` will be refused.
+
 ## Roll back
 
 ```
