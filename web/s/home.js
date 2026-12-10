@@ -375,7 +375,10 @@
       }
       if (!audio) {
         // The clip loads only now, after the tap: a page that is only read never fetches it.
-        audio = new Audio("story/voice/morning-" + current + ".mp3");
+        // Hindi has no clip of its own: spoken Urdu and Hindi are close, so it plays the Urdu one.
+        audio = new Audio(
+          "story/voice/morning-" + (lines[current].clip || current) + ".mp3",
+        );
         audio.addEventListener("ended", function () {
           bubble.classList.remove("playing");
           cancelAnimationFrame(raf);
@@ -435,11 +438,12 @@
       .to({}, { duration: 0.3 });
   })();
 
-  // ------------------------------------------------------------- (d) five languages, one voice
+  // ------------------------------------------------------------- (d) six languages, one voice
   (function ai() {
     var el = $("langs-cycle");
     var words = [
       ["اردو", "ur", "rtl"],
+      ["हिन्दी", "hi", "ltr"],
       ["বাংলা", "bn", "ltr"],
       ["മലയാളം", "ml", "ltr"],
       ["العربية", "ar", "rtl"],
@@ -453,7 +457,7 @@
     }
     show();
     if (still) {
-      // Nothing moves: the five names side by side, each in its own direction.
+      // Nothing moves: the six names side by side, each in its own direction.
       el.textContent = "";
       el.removeAttribute("lang");
       el.style.display = "flex";

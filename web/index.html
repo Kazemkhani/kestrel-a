@@ -538,12 +538,11 @@
         text-align: end;
       }
       .voices {
-        display: flex;
+        /* Six languages: two even rows of three, never one left alone on a line. */
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
         gap: 6px;
         padding: 12px 16px 4px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        flex-wrap: wrap;
       }
       .voices button {
         font: 600 13px / 1 var(--body);
@@ -1919,6 +1918,15 @@
                   type="button"
                   role="radio"
                   aria-checked="false"
+                  data-v="hi"
+                  lang="hi"
+                >
+                  हिन्दी
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
                   data-v="bn"
                   lang="bn"
                 >
@@ -2072,10 +2080,10 @@
                 >
                 <p>
                   <span data-l="en"
-                    >Urdu, Bengali, Malayalam, Arabic or English.</span
+                    >Urdu, Hindi, Bengali, Malayalam, Arabic or English.</span
                   ><span data-l="ar" lang="ar"
-                    >الأردية أو البنغالية أو المالايالامية أو العربية أو
-                    الإنجليزية.</span
+                    >الأردية أو الهندية أو البنغالية أو المالايالامية أو العربية
+                    أو الإنجليزية.</span
                   >
                 </p>
               </div>
@@ -2268,9 +2276,9 @@
         >
         <p class="sub">
           <span data-l="en"
-            >By voice, in five languages. It needs your microphone.</span
+            >By voice, in six languages. It needs your microphone.</span
           ><span data-l="ar" lang="ar"
-            >بالصوت، بخمس لغات. يحتاج إلى الميكروفون.</span
+            >بالصوت، بست لغات. يحتاج إلى الميكروفون.</span
           >
         </p>
         <ul class="routes">
@@ -2387,13 +2395,16 @@
           <li>
             <span data-l="en"
               ><b>Machine voice, machine translation.</b> The message is read by
-              an ElevenLabs machine voice. Urdu, Bengali, Malayalam and Arabic
-              are machine translated, not yet checked by a native speaker. So is
-              the Arabic on this page.</span
+              an ElevenLabs machine voice. Urdu, Hindi, Bengali, Malayalam and
+              Arabic are machine translated, not yet checked by a native speaker. So is
+              the Arabic on this page. The Hindi button plays the Urdu recording,
+              written in Hindi script: spoken, the two are close.</span
             ><span data-l="ar" lang="ar"
               ><b>صوت آلي وترجمة آلية.</b> تقرأ الرسالة صوتٌ آلي من ElevenLabs.
-              الأردية والبنغالية والمالايالامية والعربية مترجمة آلياً، ولم
-              يراجعها متحدث أصلي بعد، وكذلك العربية في هذه الصفحة.</span
+              الأردية والهندية والبنغالية والمالايالامية والعربية مترجمة آلياً، ولم
+              يراجعها متحدث أصلي بعد، وكذلك العربية في هذه الصفحة. زر الهندية
+              يشغّل التسجيل الأردي مكتوباً بالخط الهندي، فاللغتان متقاربتان
+              في الكلام.</span
             >
           </li>
           <li>
@@ -2493,6 +2504,12 @@
         },
         "ur": {
           "t": "صبح بخیر۔ آج، جمعرات: لائن 1، 185 منٹ۔ لائن 2، 180 منٹ۔ جمعہ کو ایک لمبا فلش بھی کریں، تاکہ نمک جڑوں سے نیچے چلا جائے: لائن 1، 290 منٹ مزید۔ لائن 2، 280 منٹ مزید۔ یہ مشورہ ہے۔ فیصلہ مالک کرے گا۔",
+          "d": 24.0,
+          "c": [2.22, 4.53, 14.33, 17.56]
+        },
+        "hi": {
+          "t": "सुबह बख़ैर। आज, जुमेरात: लाइन 1, 185 मिनट। लाइन 2, 180 मिनट। जुमा को एक लंबा फ्लश भी करें, ताकि नमक जड़ों से नीचे चला जाए: लाइन 1, 290 मिनट मज़ीद। लाइन 2, 280 मिनट मज़ीद। यह मशवरा है। फ़ैसला मालिक करेगा।",
+          "clip": "ur",
           "d": 24.0,
           "c": [2.22, 4.53, 14.33, 17.56]
         },

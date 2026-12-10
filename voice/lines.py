@@ -15,11 +15,11 @@ from functools import lru_cache
 from pathlib import Path
 
 TEMPLATES = Path(__file__).resolve().parent / "templates"
-LANGS = ("ur", "bn", "ml", "ar", "en")
+LANGS = ("ur", "hi", "bn", "ml", "ar", "en")
 MACHINE_LABEL_EN = "Machine translated, not yet checked by a native speaker"
 MACHINE_LABEL_AR = "ترجمة آلية، لم يراجعها متحدث أصلي بعد"
-_LOCAL_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹০১২৩৪৫৬৭৮৯൦൧൨൩൪൫൬൭൮൯",
-                              "0123456789" * 4)
+_LOCAL_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹০১২৩৪৫৬৭৮৯൦൧൨൩൪൫൬൭൮൯०१२३४५६७८९",
+                              "0123456789" * 5)
 
 
 @lru_cache(maxsize=None)

@@ -42,8 +42,13 @@ def test_the_story_says_each_step_with_its_source():
     # (c) the product: the recorded morning line in five languages, minutes from the recorded line
     for lang in ("ur", "bn", "ml", "ar", "en"):
         assert f'data-v="{lang}"' in flat and (ROOT / "web" / "story" / "voice" / f"morning-{lang}.mp3").is_file()
+    # Hindi plays the Urdu clip, its words written in Devanagari, and the page says so
+    assert 'data-v="hi"' in flat and '"clip": "ur"' in flat
+    assert "The Hindi button plays the Urdu recording" in flat
     for minutes in ("185", "180", "+290", "+280"):
         assert f">{minutes}<" in flat
+    # Talk to Saqi listens in six languages, Hindi among them
+    assert "Urdu, Hindi, Bengali, Malayalam, Arabic or English." in flat and "in six languages" in flat
     # (d) where the AI is, plainly
     assert "Where the AI is" in flat and "It never makes one up." in flat
     # the opening: the leader's words, verbatim from story/STORY-BRIEF.md (the key phrase only wrapped for its
@@ -76,10 +81,18 @@ def test_the_story_lines_match_the_recorded_morning_line():
     lines = json.loads(re.search(r'id="voice-lines" type="application/json">(.*?)</script>',
                                  PAGE.read_text(encoding="utf-8"), re.S).group(1))
     recorded = json.loads((ROOT / "data" / "voice" / "F-00" / "2026-12-10.json").read_text(encoding="utf-8"))["lines"]
-    assert set(lines) == set(recorded)
-    for lang, line in lines.items():
+    own = {lang: line for lang, line in lines.items() if "clip" not in line}
+    assert set(own) == set(recorded)
+    for lang, line in own.items():
         assert line["t"] == recorded[lang]["text"], lang
+    for lang, line in lines.items():
         assert len(line["c"]) == 4 and line["c"] == sorted(line["c"]) and line["c"][-1] < line["d"], lang
+    # A language that borrows another's clip (Hindi plays the Urdu one) says the same numbers, with its timings
+    for lang, line in lines.items():
+        if "clip" in line:
+            src = lines[line["clip"]]
+            assert "clip" not in src and (line["d"], line["c"]) == (src["d"], src["c"]), lang
+            assert re.findall(r"\d+", line["t"]) == re.findall(r"\d+", src["t"]), lang
 
 
 def test_every_english_line_has_its_arabic_twin():

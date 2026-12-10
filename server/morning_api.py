@@ -69,7 +69,7 @@ def private_headers(access: str) -> dict:
 
 @router.get("/api/morning-line")
 def get_morning_line(request: Request, response: Response, farm: str = Query(..., description="farm id, for example F-00"),
-                     lang: str = Query("en", description="ur, bn, ml, ar or en"),
+                     lang: str = Query("en", description="ur, hi, bn, ml, ar or en"),
                      date_: str | None = Query(None, alias="date", description="YYYY-MM-DD, default today in the UAE"),
                      header_key: str | None = Header(None, alias=TOKEN_HEADER)):
     if lang not in LANGS:

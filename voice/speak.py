@@ -1,6 +1,6 @@
-"""Voice one farm's morning line in the five languages, and write the files the console and pages read.
+"""Voice one farm's morning line in the six languages, and write the files the console and pages read.
 
-  python -m voice.speak --farm F-00 --date 2026-12-10 [--langs ur,bn,ml,ar,en] [--no-audio]
+  python -m voice.speak --farm F-00 --date 2026-12-10 [--langs ur,hi,bn,ml,ar,en] [--no-audio]
 
 For the stand-in farm it writes data/voice/F-00/<date>.json and data/audio/F-00/<date>-<lang>.mp3
 (docs/CONTRACT.md section 2); for a real farm, private/voice/ and private/audio/ (never committed).
