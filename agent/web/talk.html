@@ -66,15 +66,17 @@
     <div class="band" data-test="standin-band" id="band"><span data-l="ar" lang="ar">بيانات تجريبية، ليست نتيجة · </span>STAND-IN DATA, NOT A RESULT</div>
 
     <main data-test="talk">
+      <!-- The call, on Deep Palm: one headline, one button, the language. No labels above the headline. -->
+      <section class="call-field">
       <div class="call">
-        <p class="eyebrow rv">
-          <span data-l="en">Saqi's AI voice agent</span
-          ><span data-l="ar" lang="ar">وكيل ساقي الصوتي بالذكاء الاصطناعي</span>
-        </p>
         <h1 class="rv step">
           <span data-l="en">Ask Saqi how long to water today.</span
           ><span data-l="ar" lang="ar">اسأل ساقي كم تسقي اليوم.</span>
         </h1>
+        <p class="ai-line rv" style="--d: 120ms">
+          <span data-l="en">Saqi's AI voice agent answers, in your language.</span
+          ><span data-l="ar" lang="ar">وكيل ساقي الصوتي بالذكاء الاصطناعي يجيبك، بلغتك.</span>
+        </p>
 
         <button type="button" class="talk" id="talk" data-state="idle">
           <span class="rings" aria-hidden="true"><i></i><i></i></span>
@@ -188,12 +190,14 @@
           >
         </section>
       </div>
+      </section>
 
-      <section class="transcript" aria-label="What was said">
-        <p class="label">
+      <div class="after">
+      <section class="transcript" aria-labelledby="said-title">
+        <h2 id="said-title">
           <span data-l="en">What was said</span
           ><span data-l="ar" lang="ar">ما قيل</span>
-        </p>
+        </h2>
         <ol id="log" aria-live="polite"></ol>
       </section>
 
@@ -218,6 +222,7 @@
           >
         </figcaption>
       </figure>
+      </div>
     </main>
 
     <footer class="site-foot">

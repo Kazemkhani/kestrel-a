@@ -38,7 +38,7 @@ def test_the_story_says_each_step_with_its_source():
     # (b) the pain, from the real cluster bundle and EAD
     assert "76 of 263 palm squares near Mezaira'a are gone." in flat
     assert "about 20 times faster than rain refills it" in flat and "022021-Groundwater-Feature" in flat
-    assert "around 8,000 farms across the emirate were abandoned due to high salinity, according to EAD." in flat
+    assert "around 8,000 farms across the emirate were abandoned due to high salinity, according to ead." in flat.lower()
     # (c) the product: the recorded morning line in five languages, minutes from the recorded line
     for lang in ("ur", "bn", "ml", "ar", "en"):
         assert f'data-v="{lang}"' in flat and (ROOT / "web" / "story" / "voice" / f"morning-{lang}.mp3").is_file()
@@ -46,13 +46,19 @@ def test_the_story_says_each_step_with_its_source():
         assert f">{minutes}<" in flat
     # (d) where the AI is, plainly
     assert "Where the AI is" in flat and "It never makes one up." in flat
-    # the opening: the leader's words, verbatim from story/STORY-BRIEF.md, text only, credited, with the source
+    # the opening: the leader's words, verbatim from story/STORY-BRIEF.md (the key phrase only wrapped for its
+    # hand-drawn mark), credited, with the source
+    words = re.sub(r"<[^>]+>", "", flat)
     assert ("The date palm legacy is fundamental to our identity and a duty inherited across generations. We are "
-            "dedicated to keeping its heritage and practices active among our youth.") in flat
-    assert "موروث النخلة جزء أصيل من هويتنا ومسؤولية تتوارثها الأجيال، ونحرص على أن تبقى معارفه وممارساته حاضرة في حياة أبنائنا." in flat
+            "dedicated to keeping its heritage and practices active among our youth.") in words
+    assert "موروث النخلة جزء أصيل من هويتنا ومسؤولية تتوارثها الأجيال، ونحرص على أن تبقى معارفه وممارساته حاضرة في حياة أبنائنا." in words
     assert "hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed" in flat
+    # The official photograph, with Amir's permission of 10 December 2026: one picture, the Media Office's own
+    # frame, credited on the page, recorded in LIBRARIES.md; never a drawn, generated or moving likeness.
     quote = flat[flat.index('id="quote"'):flat.index('id="loss"')]
-    assert "<img" not in quote and "<video" not in quote, "a quote card, never a likeness"
+    assert quote.count("<img") == 1 and "<video" not in quote and "<canvas" not in quote
+    assert "art/hamdan-bin-zayed-dates-festival-2026-10-23-800.webp" in quote
+    assert "Photo: Abu Dhabi Media Office" in quote and "Abu Dhabi Media Office" in (ROOT / "LIBRARIES.md").read_text()
     # the goals Saqi serves, never one it is part of
     assert "c2n1hu5-adafsa-outlines-agricultural-transformation" in flat and "not part of any government programme" in flat
     assert "Agentic" not in flat and "AI-agent" not in flat
@@ -83,3 +89,15 @@ def test_every_english_line_has_its_arabic_twin():
         r'<footer class="site-foot">.*?</p>', t, re.S).group(0)
     assert t.count('data-l="en"') == t.count('data-l="ar"') - always.count('data-l="ar"')
     assert "—" not in t and "–" not in t, "no em or en dashes"
+
+
+def test_the_generic_card_layout_is_gone():
+    """docs/DESIGN-DOCTRINE.md section 7: no eyebrow labels, no callout borders, no boxed goals, no per-card Source
+    lines on the home page; every source sits in the one drawer."""
+    t = PAGE.read_text(encoding="utf-8")
+    assert 'class="eyebrow' not in t and "text-transform: uppercase" not in t
+    assert "border-inline-start: 4px" not in t and "border-left:" not in t
+    assert 'class="src"' not in t and ">Source:" not in t and ">Sources:" not in t
+    drawer = t[t.index('id="sources"'):t.index("</details>", t.index('id="sources"'))]
+    for url in ("022021-Groundwater-Feature", "c2n1hu5-adafsa", "the-uae-water-security-strategy-2036", "80074.pdf"):
+        assert url in drawer, url

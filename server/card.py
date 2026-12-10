@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
@@ -52,6 +53,25 @@ ASSETS = {
 }
 
 router = APIRouter()
+
+
+NUMBERED = re.compile(r"^([0-9\u0660-\u0669]+)\.\s*(.+)$", re.S)
+
+
+def heading(title: str) -> str:
+    """A part's heading: its number as a large numeral on screen, kept as "1." in print and for screen readers."""
+    m = NUMBERED.match(title)
+    if not m:
+        return f"<h2>{esc(title)}</h2>"
+    return f'<h2><span class="no">{esc(m.group(1))}<span class="dot">.</span></span> <span class="t">{esc(m.group(2))}</span></h2>'
+
+
+# Part 4's three sentences, each with its own drawn sign: what the satellite shows, what it cannot, who knows why.
+S4_SIGNS = (
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24s8-12 20-12 20 12 20 12-8 12-20 12S4 24 4 24z" fill="none" stroke="#F7F3EC" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="#CA824B"/></svg>',
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c6 9 13 15 13 23a13 13 0 0 1-26 0c0-8 7-14 13-23z" fill="none" stroke="#F7F3EC" stroke-width="3"/><path d="M9 39 39 9" stroke="#CA824B" stroke-width="3.5" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="7" fill="#CA824B"/><path d="M10 42c1-9 7-14 14-14s13 5 14 14" fill="none" stroke="#F7F3EC" stroke-width="3" stroke-linecap="round"/></svg>',
+)
 
 
 @lru_cache(maxsize=None)
@@ -145,7 +165,7 @@ def section_palms(profile: dict, show_location: bool, s: dict) -> str:
         counts = {st: sum(1 for p in vig["plots"] if p["label"]["state"] == st) for st in STATES}
         first = vig["bare_sand_level"]["years"][0]
         body = f'<p>{esc(s["s1_hidden"].format(steady=counts["steady"], slipping=counts["slipping"], lost=counts["lost"], ned=counts["not_enough_data"]))}</p>'
-    return (f'<section data-test="card-palms"><h2>{esc(s["s1_title"].format(first_year=first))}</h2>'
+    return (f'<section data-test="card-palms">{heading(s["s1_title"].format(first_year=first))}'
             f'<p class="sat">{esc(s["s1_sub"])}</p>{body}</section>')
 
 
@@ -153,7 +173,7 @@ def section_palms(profile: dict, show_location: bool, s: dict) -> str:
 
 
 def section_water(view: dict | None, reason: str | None, show_measured: bool, s: dict, lang: str) -> str:
-    head = f'<section data-test="card-water"><h2>{esc(s["s2_title"])}</h2>'
+    head = f'<section data-test="card-water">{heading(s["s2_title"])}'
     if view is None or view.get("status") != "advice":
         why = reason or (view or {}).get("refusal", {}).get("reason", "")
         return head + f'<p>{esc(s["no_advice"].format(reason=why))}</p></section>'
@@ -199,7 +219,7 @@ def band_key(ecw: float, c: dict) -> str:
 
 
 def section_well(profile: dict, day: date, show_measured: bool, s: dict, lang: str) -> str:
-    head = f'<section data-test="card-well"><h2>{esc(s["s3_title"])}</h2>'
+    head = f'<section data-test="card-well">{heading(s["s3_title"])}'
     if not show_measured:
         return head + f'<p>{esc(s["s1_hidden"].split(".")[0])}.</p></section>'
     c = load_constants()["constants"]
@@ -277,14 +297,14 @@ def render_card(profile: dict, access: str, lang: str, day: date) -> str:
 <link rel="stylesheet" href="/s/saqi.css"><link rel="stylesheet" href="/card/assets/card.css"></head>
 <body>{head}{band}{machine}
 <main data-test="farm-card">
-<header class="top"><div class="brand">{symbol}<h1>{esc(s['title'])}</h1></div>
+<div class="card-head"><header class="top"><div class="brand">{symbol}<h1>{esc(s['title'])}</h1></div>
 <nav class="langs no-print" aria-label="Print"><button type="button" class="chip-btn" onclick="window.print()">{esc(s['print'])}</button></nav></header>
-<p class="farm-line">{esc(s['farm_line'].format(farm=profile['farm_id'], place=place, date=fmt_date(day, lang)))}</p>
+<p class="farm-line">{esc(s['farm_line'].format(farm=profile['farm_id'], place=place, date=fmt_date(day, lang)))}</p></div>
 <div class="print-only">{standin}</div>
 {section_palms(profile, show_location, s)}
 {section_water(view, reason, show_measured, s, lang)}
 {section_well(profile, day, show_measured, s, lang)}
-<section data-test="card-satellite"><h2>{esc(s['s4_title'])}</h2><ol class="s4"><li>{esc(s['s4_1'])}</li><li>{esc(s['s4_2'])}</li><li>{esc(s['s4_3'])}</li></ol></section>
+<section data-test="card-satellite">{heading(s['s4_title'])}<ol class="s4">{''.join(f'<li>{sign}<span>{esc(s[k])}</span></li>' for sign, k in zip(S4_SIGNS, ('s4_1', 's4_2', 's4_3')))}</ol></section>
 <footer><p class="advises">{esc(s['advises'])}</p><p class="both">{both('footer')}</p>
 <div class="print-only"><p>{esc(s['credits_title'])}:</p><ul>{''.join(f'<li>{esc(x)}</li>' for x in credits)}</ul></div>
 <p class="no-print"><button type="button" class="chip-btn" data-about>{esc(s['about_title'])}</button></p></footer>

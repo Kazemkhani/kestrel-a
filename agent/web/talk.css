@@ -2,21 +2,32 @@
    lays out the one action on this page: the call. */
 
 main {
+  display: grid;
+  gap: 0;
+}
+/* The call: a full-bleed Deep Palm field, the qaf disc in Saqi Teal at its heart. */
+.call-field {
+  background: var(--deep);
+  color: var(--paper);
+  padding: 40px var(--gutter) 48px;
+}
+.after {
   max-width: 1120px;
+  width: 100%;
   margin: 0 auto;
-  padding: 28px var(--gutter) 0;
+  padding: 40px var(--gutter) 0;
   display: grid;
   gap: 32px;
 }
 @media (min-width: 900px) {
-  main {
+  .call-field {
+    padding-block: 72px 80px;
+  }
+  .after {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     column-gap: 72px;
-    padding-top: 56px;
+    padding-top: 64px;
     align-items: start;
-  }
-  .call {
-    grid-row: 1 / span 2;
   }
 }
 .band[hidden] {
@@ -30,9 +41,14 @@ main {
   gap: 0;
 }
 .call h1 {
-  font-size: var(--t-display);
-  max-width: 13ch;
-  margin-top: 8px;
+  font-size: var(--t-hero);
+  max-width: 12ch;
+}
+.ai-line {
+  margin-top: 14px;
+  font: 800 clamp(19px, 4.8vw, 24px) / 1.3 var(--display);
+  color: var(--sand-pale);
+  max-width: 24ch;
 }
 
 /* The call button: the qaf disc, big, under the headline. Rings breathe on twos while the call is live. */
@@ -46,7 +62,7 @@ main {
   background: none;
   border: 0;
   cursor: pointer;
-  color: var(--teal);
+  color: var(--paper);
   font: 800 26px / 1.1 var(--display);
   min-height: 48px;
   -webkit-tap-highlight-color: transparent;
@@ -55,7 +71,9 @@ main {
   width: 168px;
   height: 168px;
   background: var(--teal);
-  box-shadow: var(--shadow-lift);
+  box-shadow:
+    0 0 0 6px rgba(247, 243, 236, 0.14),
+    0 24px 60px -20px rgba(0, 0, 0, 0.55);
   transition:
     transform var(--dur-press) var(--ease-press),
     background-color var(--dur-ui) var(--ease-out);
@@ -83,11 +101,11 @@ main {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px solid var(--teal);
+  border: 2px solid var(--sand);
   opacity: 0;
 }
 .talk[data-state="live"] .disc {
-  background: var(--deep);
+  background: var(--sand-ink);
 }
 .talk[data-state="live"] .rings i {
   animation: talk-ring calc(var(--frame) * 24) steps(8, end) infinite;
@@ -121,21 +139,14 @@ main {
   margin-top: 10px;
   min-height: 1.6em;
   font-size: 15px;
-  color: var(--soft);
+  color: var(--on-deep-soft);
   max-width: 34ch;
 }
 
 .label {
-  font: 700 12px / 1.4 var(--body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--soft);
-  margin: 0 0 10px;
-}
-.label:lang(ar),
-[lang="ar"] .label {
-  letter-spacing: 0;
-  font-size: 14px;
+  font: 800 19px / 1.3 var(--display);
+  color: var(--paper);
+  margin: 0 0 12px;
 }
 .language {
   margin-top: 28px;
@@ -150,9 +161,9 @@ main {
 }
 .chip {
   font: 600 15px / 1 var(--body);
-  color: var(--deep);
-  background: var(--raised);
-  border: 1.5px solid var(--line);
+  color: var(--paper);
+  background: transparent;
+  border: 1.5px solid rgba(247, 243, 236, 0.4);
   border-radius: var(--r-control);
   min-height: 44px;
   padding: 0 14px;
@@ -167,15 +178,15 @@ main {
   font-family: var(--body-ar);
 }
 .chip:hover {
-  border-color: var(--teal);
+  border-color: var(--paper);
 }
 .chip:active {
   transform: scale(0.96);
 }
 .chip[aria-checked="true"] {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: var(--paper);
+  background: var(--sand-pale);
+  border-color: var(--sand-pale);
+  color: var(--deep);
 }
 
 /* The farm: one quiet line. */
@@ -192,11 +203,10 @@ main {
   font-weight: 700;
 }
 .tag {
-  font: 700 12px / 1 var(--body);
-  letter-spacing: 0.04em;
+  font: 700 13px / 1 var(--body);
   padding: 6px 8px;
   border-radius: 6px;
-  background: var(--deep);
+  background: var(--sand-ink);
   color: var(--paper);
 }
 .tag.private {
@@ -205,15 +215,13 @@ main {
 .farm-note {
   flex-basis: 100%;
   font-size: 14px;
-  color: var(--soft);
+  color: var(--on-deep-soft);
 }
 
 /* What was said: a conversation, Saqi on the start side, the visitor on the end side. */
-.transcript {
-  background: var(--raised);
-  border: 1px solid var(--line);
-  border-radius: var(--r-surface);
-  padding: 18px 16px;
+.transcript h2 {
+  font-size: var(--t-title);
+  margin-bottom: 14px;
 }
 #log {
   list-style: none;
@@ -230,8 +238,8 @@ main {
   max-width: 88%;
   padding: 10px 14px;
   border-radius: 18px 18px 18px 6px;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--sand-pale);
+  border: 0;
   font-size: 16px;
   line-height: 1.5;
   animation: said-in var(--dur-step) var(--ease-step);
@@ -254,13 +262,13 @@ main {
   text-align: center;
 }
 #log li.empty {
-  justify-self: stretch;
-  max-width: 100%;
+  justify-self: start;
+  max-width: 34ch;
   background: transparent;
-  border: 1.5px dotted var(--line);
+  border: 0;
+  padding: 0;
   color: var(--soft);
-  font-size: 15px;
-  text-align: center;
+  font-size: 16px;
   animation: none;
 }
 #log .who {
