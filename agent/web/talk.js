@@ -137,20 +137,49 @@
     });
   }
 
-  function start() {
-    if (!window.ElevenLabsClient || !window.ElevenLabsClient.Conversation) {
-      say("The voice library did not load. Reload the page.");
-      return;
+  // The voice library (about 1 MB) is fetched only when the visitor reaches for the call button,
+  // so the page itself stays light on a phone on 4G.
+  var VOICE_LIBRARY = "/talk/vendor/elevenlabs-client-1.38.0/lib.iife.js";
+  var voiceLoad = null;
+  function loadVoice() {
+    if (window.ElevenLabsClient && window.ElevenLabsClient.Conversation) return Promise.resolve();
+    if (!voiceLoad) {
+      voiceLoad = new Promise(function (ok, no) {
+        var s = document.createElement("script");
+        s.src = VOICE_LIBRARY;
+        s.onload = ok;
+        s.onerror = function () {
+          voiceLoad = null;
+          no(new Error("voice library"));
+        };
+        document.head.appendChild(s);
+      });
     }
+    return voiceLoad;
+  }
+  ["pointerenter", "touchstart", "focus"].forEach(function (name) {
+    talk.addEventListener(name, function () {
+      loadVoice().catch(function () {});
+    }, { passive: true, once: true });
+  });
+
+  function start() {
     busy = true;
     setButton("busy");
     say("Asking for your microphone.");
+    var library = loadVoice().then(function () {
+      if (!window.ElevenLabsClient || !window.ElevenLabsClient.Conversation) throw new Error("voice library");
+    });
+    library.catch(function () {}); // reported below, after the microphone answer
     navigator.mediaDevices
       .getUserMedia({ audio: true })
       .then(function (stream) {
         stream.getTracks().forEach(function (t) {
           t.stop();
         });
+        return library;
+      })
+      .then(function () {
         say("Connecting to Saqi.");
         return connection();
       })
@@ -207,7 +236,9 @@
         say(
           err && err.name === "NotAllowedError"
             ? "Saqi needs the microphone to hear you. Allow it and try again."
-            : "Saqi could not start: " +
+            : err && err.message === "voice library"
+              ? "The voice library did not load. Reload the page."
+              : "Saqi could not start: " +
                 ((err && err.message) || "unknown error") +
                 ".",
         );

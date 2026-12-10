@@ -40,6 +40,16 @@ The Saqi lockup and symbol on `/talk` (`agent/web/brand/`) are the team's own, c
 | Noto Sans, Latin 400, 500, 700 | 5.1.1 | SIL Open Font License 1.1 | npm `@fontsource/noto-sans` |
 | Noto Sans Arabic, 400, 600, 700 | 5.1.1 | SIL Open Font License 1.1 | npm `@fontsource/noto-sans-arabic` |
 
+## Pictures and sounds (the team's own)
+
+| Files | What they are |
+| --- | --- |
+| `web/art/imran-valve-640.webp`, `-1200.webp` | Imran at the valve, a still from Team Visionary's own claymation film for Saqi (December 2026), cropped for the home page |
+| `agent/web/art/imran-listening-480.webp`, `-960.webp` | Imran listening on the phone, a still from the same film, for `/talk` |
+| `web/brand/sound/saqi-arrival.mp3`, `saqi-drop.mp3`, `saqi-drop-2.mp3`, `saqi-settle.mp3` | The symbol's three sounds from the Saqi brand guide, made with ElevenLabs (team subscription) to the brand brief; played on the home page only after a tap on "Play with sound" |
+
+Each picture is captioned on its page as a still from our clay film.
+
 ## Services and data (not libraries, listed so nothing is hidden)
 
 | Service | Used for | Terms |

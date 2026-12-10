@@ -12,137 +12,177 @@
     <div class="band" data-test="standin-band" id="band">
       STAND-IN DATA, NOT A RESULT
     </div>
-    <header>
+    <header class="top">
       <a class="home" href="/" aria-label="Saqi home"
         ><img
           class="lockup"
           src="/talk/brand/saqi-lockup-bilingual.svg"
           alt="Saqi, ساقي"
-          width="216"
-          height="66"
+          width="168"
+          height="51"
       /></a>
-      <p class="lede">
-        Ask Saqi, in your own language, how long to water today, when the next
-        flush is, or how the palms on your farm have done.
-      </p>
     </header>
 
     <main data-test="talk">
-      <section class="farm" aria-label="Farm">
-        <span class="farm-name" id="farm-name">Farm F-00</span>
-        <span class="tag" id="farm-tag">Stand-in farm</span>
-        <span class="farm-note" id="farm-note"
-          >Invented farm for the demonstration. Its numbers are not a
-          result.</span
-        >
-      </section>
+      <figure class="still">
+        <img
+          src="/talk/art/imran-listening-480.webp"
+          srcset="
+            /talk/art/imran-listening-480.webp 480w,
+            /talk/art/imran-listening-960.webp 960w
+          "
+          sizes="(min-width: 900px) 440px, calc(100vw - 32px)"
+          width="960"
+          height="960"
+          alt="A clay farm worker stands between the palms with a phone to his ear, listening."
+          decoding="async"
+        />
+        <figcaption>Imran listening: a still from our clay film.</figcaption>
+      </figure>
 
-      <section aria-label="Language">
-        <p class="label" id="lang-label">Language</p>
-        <div
-          class="chips"
-          role="radiogroup"
-          aria-labelledby="lang-label"
-          id="chips"
-        >
-          <button
-            type="button"
-            class="chip"
-            role="radio"
-            aria-checked="true"
-            data-lang=""
-          >
-            Any (Saqi listens)
-          </button>
-          <button
-            type="button"
-            class="chip"
-            role="radio"
-            aria-checked="false"
-            data-lang="ur"
-            lang="ur"
-            dir="rtl"
-          >
-            اردو
-          </button>
-          <button
-            type="button"
-            class="chip"
-            role="radio"
-            aria-checked="false"
-            data-lang="bn"
-            lang="bn"
-          >
-            বাংলা
-          </button>
-          <button
-            type="button"
-            class="chip"
-            role="radio"
-            aria-checked="false"
-            data-lang="ml"
-            lang="ml"
-          >
-            മലയാളം
-          </button>
-          <button
-            type="button"
-            class="chip"
-            role="radio"
-            aria-checked="false"
-            data-lang="ar"
-            lang="ar"
-            dir="rtl"
-          >
-            العربية
-          </button>
-          <button
-            type="button"
-            class="chip"
-            role="radio"
-            aria-checked="false"
-            data-lang="en"
-            lang="en"
-          >
-            English
-          </button>
-        </div>
-        <p class="hint">
-          Saqi also follows the language you speak. Urdu, Bengali, Malayalam and
-          Arabic greetings are machine translated, not yet checked by a native
-          speaker.
+      <div class="call">
+        <h1>Ask Saqi how long to water today.</h1>
+        <p class="h1-ar" lang="ar" dir="rtl">اسأل ساقي كم تسقي اليوم.</p>
+        <p class="lede">
+          In your own language: how long to water today, when the next flush
+          is, or how the palms on your farm have done.
         </p>
-      </section>
 
-      <button type="button" class="talk" id="talk" data-state="idle">
-        <img src="/talk/brand/saqi-symbol.svg" alt="" width="40" height="40" />
-        <span id="talk-label">Talk to Saqi</span>
-      </button>
-      <p class="status" id="status" role="status">
-        Saqi will ask to use your microphone.
-      </p>
+        <section class="farm" aria-label="Farm">
+          <span class="farm-name" id="farm-name">Farm F-00</span>
+          <span class="tag" id="farm-tag">Stand-in farm</span>
+          <span class="farm-note" id="farm-note"
+            >Invented farm for the demonstration. Its numbers are not a
+            result.</span
+          >
+        </section>
 
-      <section class="transcript" aria-label="What was said">
-        <p class="label">What was said</p>
-        <ol id="log" aria-live="polite"></ol>
-      </section>
-
-      <section class="rules" aria-label="About these answers">
-        <p>
-          Saqi is a machine voice. Every number it says comes from Saqi's own
-          calculator and map, never from the voice model.
+        <button type="button" class="talk" id="talk" data-state="idle">
+          <span class="disc" aria-hidden="true"
+            ><svg viewBox="110 120 800 880" width="48" height="48">
+              <g transform="translate(127 275) scale(4.4)">
+                <path
+                  fill="#F7F3EC"
+                  fill-rule="evenodd"
+                  d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
+                />
+                <path
+                  transform="translate(100 -12)"
+                  fill="#CA824B"
+                  d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
+                />
+                <path
+                  transform="translate(133 -16)"
+                  fill="#CA824B"
+                  d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
+                />
+              </g></svg></span
+          ><span class="talk-label" id="talk-label">Talk to Saqi</span>
+        </button>
+        <p class="status" id="status" role="status">
+          Saqi will ask to use your microphone.
         </p>
-        <p>Palm vigour from Landsat (satellite), not a salt measurement.</p>
-        <p><strong>Saqi advises. The owner decides.</strong></p>
-      </section>
+
+        <section class="language" aria-label="Language">
+          <p class="label" id="lang-label">Language</p>
+          <div
+            class="chips"
+            role="radiogroup"
+            aria-labelledby="lang-label"
+            id="chips"
+          >
+            <button
+              type="button"
+              class="chip any"
+              role="radio"
+              aria-checked="true"
+              data-lang=""
+            >
+              Any (Saqi listens)
+            </button>
+            <button
+              type="button"
+              class="chip"
+              role="radio"
+              aria-checked="false"
+              data-lang="ur"
+              lang="ur"
+              dir="rtl"
+            >
+              اردو
+            </button>
+            <button
+              type="button"
+              class="chip"
+              role="radio"
+              aria-checked="false"
+              data-lang="bn"
+              lang="bn"
+            >
+              বাংলা
+            </button>
+            <button
+              type="button"
+              class="chip"
+              role="radio"
+              aria-checked="false"
+              data-lang="ml"
+              lang="ml"
+            >
+              മലയാളം
+            </button>
+            <button
+              type="button"
+              class="chip"
+              role="radio"
+              aria-checked="false"
+              data-lang="ar"
+              lang="ar"
+              dir="rtl"
+            >
+              العربية
+            </button>
+            <button
+              type="button"
+              class="chip"
+              role="radio"
+              aria-checked="false"
+              data-lang="en"
+              lang="en"
+            >
+              English
+            </button>
+          </div>
+          <p class="hint">
+            Saqi also follows the language you speak. Urdu, Bengali, Malayalam
+            and Arabic greetings are machine translated, not yet checked by a
+            native speaker.
+          </p>
+        </section>
+
+        <section class="transcript" aria-label="What was said">
+          <p class="label">What was said</p>
+          <ol id="log" aria-live="polite"></ol>
+        </section>
+
+        <section class="rules" aria-label="About these answers">
+          <p>
+            Saqi is a machine voice. Every number it says comes from Saqi's own
+            calculator and map, never from the voice model.
+          </p>
+          <p>Palm vigour from Landsat (satellite), not a salt measurement.</p>
+          <p><strong>Saqi advises. The owner decides.</strong></p>
+        </section>
+      </div>
     </main>
 
     <footer>
       Student prototype for the Tatweer Hackathon, Edition 2. Not a service of
       any government body, the festival or the sponsor. Voice by ElevenLabs.
+      The picture is a still from our clay film. The Arabic line is machine
+      translated, not yet checked by a native speaker.
     </footer>
 
-    <script src="/talk/vendor/elevenlabs-client-1.38.0/lib.iife.js"></script>
     <script src="/talk/talk.js"></script>
   </body>
 </html>
