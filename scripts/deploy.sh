@@ -147,12 +147,21 @@ if not built or not commit.startswith(built):
 
 site = Path("dist/site")
 files = sorted(p for p in site.rglob("*") if p.is_file() and p.name != "version.json")
+shadowed = []
 for p in files:
     rel = p.relative_to(site).as_posix()
+    if rel.startswith("card/") and rel.count("/") == 1:
+        # /card/<farm> (server/card.py) answers every /card/<name>, so these built copies are never
+        # served at that path; the card page loads its assets from /card/assets/<name> instead.
+        shadowed.append(rel)
+        continue
     r = get("/" + quote(rel))
     if r.status_code != 200 or hashlib.sha256(r.content).hexdigest() != hashlib.sha256(p.read_bytes()).hexdigest():
         problems.append(f"/{rel}: {r.status_code}, not the built bytes")
-print(f"built files compared: {len(files)}")
+print(f"built files compared: {len(files) - len(shadowed)} (shadowed by /card/<farm>, not compared: {len(shadowed)})")
+r = get("/card/assets/card.css")
+if r.status_code != 200 or r.content != (site / "card" / "card.css").read_bytes():
+    problems.append(f"/card/assets/card.css: {r.status_code}, not the built bytes")
 
 pages = [
     ("/", 200, 'data-test="home"'),
@@ -160,6 +169,13 @@ pages = [
     ("/no-such-page", 404, ""),
     ("/private/", 404, ""),
     ("/.env", 404, ""),
+    ("/card/F-00?lang=en", 200, 'data-test="farm-card"'),
+    ("/card/F-00?lang=ar", 200, 'data-test="farm-card"'),
+    ("/card/F-01", 404, ""),  # a real farm id: never served without its owner's key or link
+    ("/api/morning-line?farm=F-00&lang=en", 200, '"run_minutes"'),
+    ("/api/morning-line?farm=F-01&lang=en", 404, ""),
+    ("/api/agent/token", 404, ""),  # development-only token route stays off on the cloud
+    ("/talk", 200, 'data-test="talk"'),
 ]
 for path, want, marker in pages:
     r = get(path)
@@ -185,7 +201,7 @@ from playwright.sync_api import sync_playwright
 chrome = os.environ.get("SAQI_CHROME") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=chrome if os.path.exists(chrome) else None)
-    for path in ("/", "/map/"):
+    for path in ("/", "/map/", "/card/F-00?lang=en", "/talk"):
         ctx = browser.new_context(viewport={"width": 390, "height": 844})
         page = ctx.new_page()
         errors = []
