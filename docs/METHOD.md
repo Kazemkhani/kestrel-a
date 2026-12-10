@@ -98,3 +98,47 @@ These parameters are the team's own choices, written down before computing and n
 <a id="backtest"></a>
 
 For every cell labelled lost, the state is recomputed for every year before its lost year with data up to that year only. **Caught:** the slipping flag fired in some year before the lost year; lead = lost year minus the first year it fired. **Missed:** it never fired before. **Not testable:** the year before the lost year was not steady or slipping (for example, too few values). For every cell steady in 2025: **false alarm** if the flag ever fired, otherwise **quiet and steady**. Cells slipping in 2025 are reported apart: nobody knows yet whether they will be lost. Two simple rules are scored by the same code: "vigour lower than the year before" and "no warning at all". The lead is reported as a median and a range, never a mean alone. Results: `docs/BACKTEST.md`.
+
+## The morning line
+
+<a id="morning"></a>
+
+Written on 10 December 2026 by an AI session (Claude Opus 5.5) for Amir, covering Lane 2's WP-08, to be re-checked by a person. Every coefficient below was copied from the page named, on that date; the machine-readable copy with table, equation and URL is `engine/constants.json`, and the calculator refuses to run if any entry there has no `checked_at_source`. Code: `engine/morning.py`. Worked by hand, step by step: `docs/MORNING-EXAMPLES.md`.
+
+### What was read, and where
+
+| What | Value as printed | Where (read 10 December 2026) |
+| --- | --- | --- |
+| Reference evapotranspiration | daily `et0_fao_evapotranspiration`, mm, "Daily sum of ET₀ Reference Evapotranspiration of a well watered grass field", FAO-56 Penman-Monteith | Open-Meteo docs, Daily Parameter Definition: https://open-meteo.com/en/docs |
+| Date palm crop factor | Table 12, "l. Tropical Fruits and Trees", Date Palms: Kc ini 0.90, Kc mid 0.95, Kc end 0.95, height 8 m | FAO-56 Chapter 6: https://www.fao.org/4/x0490e/x0490e0b.htm |
+| Climate adjustment | Equation 62: Kc mid = Kc mid (Tab) + [0.04 (u2 - 2) - 0.004 (RHmin - 45)] (h/3)^0.3, for 1 <= u2 <= 6 m/s, 20 <= RHmin <= 80 %, 0.1 < h < 10 m | same page |
+| Wind at 2 m | Equation 47: u2 = uz 4.87 / ln(67.8 z - 5.42) | FAO-56 Chapter 3: https://www.fao.org/4/x0490e/x0490e07.htm |
+| Leaching requirement | Equation (9): LR = ECw / (5 (ECe) - ECw), "with ordinary surface methods of irrigation" | FAO-29 section 2.4.2: https://www.fao.org/4/t0234e/t0234e03.htm |
+| Water to apply | Equation (7): AW = ET / (1 - LR) | same |
+| When to leach | "Leaching can be done at each irrigation, each alternate irrigation or less frequently, such as seasonally or at even longer intervals" | same, "ii. Timing of leachings" |
+| Date palm salt tolerance | Table 4, Date palm (phoenix dactylifera): ECe 4.0 / ECw 2.7 (100%), 6.8 / 4.5 (90%), 11 / 7.3 (75%), 18 / 12 (50%), 32 / 21 (0%, "maximum") | same, section 2.4.3 |
+| Which ECe | "For water in the moderate to high salinity range (>1.5 dS/m), it might be better to use the ECe value for maximum yield potential (100 percent)" | same, under equation (9) |
+| Drip efficiency | "Irrigation efficiency can be close to 100 percent during the cropping period" | same, 2.4.5 |
+| Water bands | Table 1, Salinity, ECw: None < 0.7; Slight to Moderate 0.7 - 3.0; Severe > 3.0 | FAO-29 section 1.4: https://www.fao.org/4/t0234e/t0234e01.htm |
+
+The HTML editions print no page numbers, so `page` is null and each entry names its table or equation.
+
+### The steps
+
+1. **Inputs, or no line.** The farm profile (`fixtures/farms/README.md`), the Open-Meteo forecast fetched on the line's day or the day before (`weather_max_age_days`), and the constants. Any input missing, stale or out of range gives `keep_usual` with the reason. There is no default for a missing input and no partial advice.
+2. **Crop factor.** Kc mid for date palms, 0.95 (Table 12), the larger printed value. Table 12 is for a subhumid climate, so equation 62 adjusts it with the mean of the daily wind (hourly 10 m wind, averaged, turned into 2 m wind by equation 47) and the mean of the daily lowest humidity, over the 14 days from 7 days before the line's day (at least `climate_window_min_days` complete days), each held inside the limits printed beside equation 62. FAO-56 asks for averages over the mid-season stage; a fortnight of forecast and recent days is our stand-in for that, recorded as a choice. **Team rule: the adjustment is used only when it adds water.**
+3. **Crop need.** Kc times today's ET0, in millimetres; times the area each palm draws from (palm spacing in the row times between rows), in litres per palm (1 mm over 1 m² is 1 litre). No drip wetting reduction (`drip_wetting_adjustment`: not applied, which gives more water, not less).
+4. **Efficiency.** From the farm's own bucket test, never a default: the mean flow of the lowest quarter of the emitters caught divided by the mean of all of them (at least 6 emitters, at least 3 per line). It is at most 1, so never above FAO-29's "close to 100 percent". Dividing the crop need by it means the weakest quarter of emitters still give the need. This is the gross need per palm.
+5. **Salt.** The latest well reading no older than 30 days, from a calibrated pen and not above its range. LR from equation (9) with ECe 4.0 dS/m (100% yield potential, as FAO-29 suggests for water above 1.5 dS/m; it gives more water than the 90% value). FAO-29 prints equation (9) for surface irrigation and no separate one for drip; we use it as printed. Each day's leaching water is AW minus the crop need, with AW from equation (7) applied to that day; the flush volume is the sum over the 7 days ending on the flush day, divided by the efficiency. A reading above 21 dS/m (the table's last date palm column), or one where equation (9) gives LR of 1 or more (ECw at or above 10 dS/m), gets no schedule: "the well reading needs an expert".
+6. **When.** FAO-29 allows leaching less often than every irrigation, so the week's leaching water is one long flush on the farm's agreed flush day (`leaching_delivery: weekly_flush`).
+7. **Flow per palm.** For each line, the mean of its own caught emitters (litres per minute) times emitters per palm. No line borrows another line's flow.
+8. **Minutes.** Gross need divided by flow per palm, **rounded up** to the next 5 minutes; flush minutes the same way from the flush volume. Never rounded down.
+9. **Compare.** Each line's minutes stand beside its current run time, marked timed or "reported by the farm worker, not timed".
+10. **The safety floor**, checked in code on every line before anything is said: today's run (plus the flush, on the flush day) delivers at least today's gross need; and the flush week's seven runs plus the flush deliver at least seven days of gross need plus the flush volume. If any check fails, `keep_usual`.
+11. **Words.** The calculator gives only numbers and day names (`line_slots`); `voice/lines.py` fills a template per language and discards a line whose digits differ from the slots.
+
+### Choices a person should look at
+
+- With ECe 4.0, the leaching need rises fast: at 3.4 dS/m it adds about a quarter to the crop need; at 6.1 dS/m it adds about 78%; at 10 dS/m and above there is no schedule at all. Liwa well water may often be above 6 dS/m, so many real farms may get "the well reading needs an expert". Using the 90% value (6.8) would halve the flush. Not changed after seeing numbers; a person (Lane 2, or an agronomist) should decide.
+- Kc 0.95 is for a full, well-managed orchard; sparse plantings need less. Saqi gives more, not less, by design.
+- Open-Meteo's grid point for the stand-in is about 2.7 km from the farm point (`weather.grid_point_used`).

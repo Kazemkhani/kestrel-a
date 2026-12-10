@@ -412,8 +412,8 @@ def advise(farm: dict, weather: dict | None, constants: dict, day: date) -> dict
     why = (first["reason"] if first else None)
     inputs = {
         "et0_mm": num(et0, "millimetres per day", "simulated",
-                      f"Open-Meteo forecast API, daily et0_fao_evapotranspiration for {day}, fetched {weather.get('fetched_at')} "
-                      f"for the point {weather.get('point_sent')}" if weather else "Open-Meteo forecast API",
+                      f"Open-Meteo forecast API, daily et0_fao_evapotranspiration for {day}, fetched {weather.get('fetched_at')}"
+                      if weather else "Open-Meteo forecast API",
                       "model forecast for the weather grid cell, not a measurement on the farm", why_missing=why),
         "crop_factor": num(kc, "no unit", "simulated", short_cite(c, "crop_factor_date_palm"),
                            "Kc mid for date palms from FAO-56 Table 12, raised by equation 62 for this week's wind and "
@@ -488,6 +488,10 @@ def advise(farm: dict, weather: dict | None, constants: dict, day: date) -> dict
                    "week": [d.isoformat() for d in flush_window], "delivery": c["leaching_delivery"]["value"]}
                   if (flush_day and status == "advice") else None),
         "working": working,
+        "weather": ({"fetched_at": weather.get("fetched_at"), "point_sent": weather.get("point_sent"),
+                     "grid_point_used": weather.get("grid_point_used"),
+                     "credit_line": weather.get("credit_line", "Weather data by Open-Meteo.com (CC BY 4.0)")}
+                    if weather else None),
         "safety": {
             "passed": status == "advice",
             "rule": "Saqi never advises less than the crop need plus the leaching need; any missing, stale or "

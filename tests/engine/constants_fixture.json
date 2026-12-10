@@ -1,0 +1,316 @@
+{
+  "invented_for_tests": true,
+  "note": "not FAO values: invented round numbers so hand-worked test answers are easy to check",
+  "constants": {
+    "et0_variable": {
+      "value": "et0_fao_evapotranspiration",
+      "unit": "mm",
+      "document": "INVENTED FOR TESTS: Open-Meteo Weather Forecast API documentation",
+      "locator": "Daily Parameter Definition table, row 'et0_fao_evapotranspiration', unit 'mm', described as 'Daily sum of ET0 Reference Evapotranspiration of a well watered grass field'; the hourly table says 'Based on FAO-56 Penman-Monteith equations'",
+      "page": null,
+      "url": "https://open-meteo.com/en/docs",
+      "note": "Read with timezone=Asia/Dubai so the daily sum is a UAE calendar day. 1 mm over 1 square metre is 1 litre (stated on the same page).",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "humidity_and_wind_variables": {
+      "value": "hourly relative_humidity_2m (%) and wind_speed_10m (m/s with wind_speed_unit=ms)",
+      "unit": "% and m/s",
+      "document": "INVENTED FOR TESTS: Open-Meteo Weather Forecast API documentation",
+      "locator": "Hourly Parameter Definition table, rows 'relative_humidity_2m' and 'wind_speed_10m'; 'wind_speed_unit' parameter",
+      "page": null,
+      "url": "https://open-meteo.com/en/docs",
+      "note": "Used only for the FAO-56 climate adjustment of the crop factor (equation 62): the daily minimum of hourly humidity and the daily mean of hourly wind, per UAE calendar day.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "crop_factor_date_palm": {
+      "value": 1.0,
+      "unit": "no unit",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 56, Crop evapotranspiration (Allen, Pereira, Raes, Smith, 1998), Chapter 6",
+      "locator": "Table 12, section 'l. Tropical Fruits and Trees', row 'Date Palms': Kc ini 0.90, Kc mid 0.95, Kc end 0.95, maximum crop height 8 m",
+      "page": null,
+      "url": "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "note": "Kc mid (0.95) is used for mature, evergreen palms: it is also the larger of the printed values, so it gives more water, not less. Table 12 is for a subhumid climate (RHmin about 45%, u2 about 2 m/s); equation 62 adjusts it (see crop_factor_climate_adjustment).",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "date_palm_height_m": {
+      "value": 3,
+      "unit": "m",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 56, Chapter 6",
+      "locator": "Table 12, row 'Date Palms', column 'Maximum Crop Height (h) (m)': 8",
+      "page": null,
+      "url": "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "note": "The h in equation 62 when the farm profile has no measured palm height.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "crop_factor_climate_adjustment": {
+      "value": "Kc mid = Kc mid (Tab) + [0.04 (u2 - 2) - 0.004 (RHmin - 45)] (h / 3) ^ 0.3",
+      "unit": "no unit",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 56, Chapter 6",
+      "locator": "Equation 62, section 'Determination of Kc mid'; limits printed beside it: 1 m/s <= u2 <= 6 m/s, 20% <= RHmin <= 80%, 0.1 m < h < 10 m; 'The limits expressed for parameters u2, RHmin and h should be observed.'",
+      "page": null,
+      "url": "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "note": "FAO-56 asks for u2 and RHmin as averages over the mid-season stage; Saqi uses the mean of the daily values over the days in the forecast window (the 7 days before the line's day and the days after it that the forecast holds), held inside the printed limits. Team rule: the adjusted value is used only when it is larger than Kc mid (Tab), so the adjustment can add water but never remove it.",
+      "limits": {
+        "u2_min": 1,
+        "u2_max": 6,
+        "rhmin_min": 20,
+        "rhmin_max": 80,
+        "h_min": 0.1,
+        "h_max": 10
+      },
+      "coefficients": {
+        "wind": 0.04,
+        "wind_ref": 2,
+        "humidity": 0.004,
+        "humidity_ref": 45,
+        "height_ref": 3,
+        "height_power": 0.3
+      },
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "wind_height_conversion": {
+      "value": "u2 = uz * 4.87 / ln(67.8 z - 5.42)",
+      "unit": "m/s",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 56, Chapter 3",
+      "locator": "Equation 47, section 'Wind profile relationship'",
+      "page": null,
+      "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
+      "note": "Open-Meteo gives wind at z = 10 m; equation 47 turns it into wind at 2 m for equation 62.",
+      "coefficients": {
+        "numerator": 4.87,
+        "a": 67.8,
+        "b": 5.42,
+        "z_m": 10
+      },
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "drip_wetting_adjustment": {
+      "value": "not_applied",
+      "unit": "no unit",
+      "document": "INVENTED FOR TESTS: Saqi safety rule, 03-PRODUCT-SAQI.md section 6 step 3",
+      "locator": "step 3: 'the default is no adjustment, which gives more water, not less'",
+      "page": null,
+      "url": null,
+      "note": "Not applied: gives more water, not less.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "application_efficiency_default": {
+      "value": null,
+      "unit": "fraction",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 29, Water quality for agriculture (Ayers and Westcot, 1985, revised 1994), section 2.4.5",
+      "locator": "2.4.5 Changing methods of irrigation, paragraph on localized irrigation: 'Irrigation efficiency can be close to 100 percent during the cropping period'",
+      "page": null,
+      "url": "https://www.fao.org/4/t0234e/t0234e03.htm",
+      "note": "No default is used. The farm's own bucket test gives the efficiency: the mean flow of the lowest quarter of the emitters caught, divided by the mean of all of them (at most 1, so never above the source's 'close to 100 percent'). A farm without a bucket test of at least min_bucket_emitters emitters gets no advice.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "soil_ec_threshold_date_palm": {
+      "value": 5.0,
+      "unit": "dS/m",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 29, section 2.4.3",
+      "locator": "Table 4 'Crop tolerance and yield potential of selected crops as influenced by irrigation water salinity (ECw) or soil salinity (ECe)', FRUIT CROPS (footnote 10), row 'Date palm (phoenix dactylifera)': 100% yield potential ECe 4.0, ECw 2.7; 90% ECe 6.8, ECw 4.5; 75% ECe 11, ECw 7.3; 50% ECe 18, ECw 12; 0% 'maximum' ECe 32, ECw 21",
+      "page": null,
+      "url": "https://www.fao.org/4/t0234e/t0234e03.htm",
+      "note": "The ECe for 100% yield potential. Section 2.4.2 says: 'For water in the moderate to high salinity range (>1.5 dS/m), it might be better to use the ECe value for maximum yield potential (100 percent) since salinity control is critical to obtaining good yields.' Liwa well water is expected above 1.5 dS/m, and the 100% value gives more leaching water than the 90% value.",
+      "table_row": {
+        "ece": [
+          4.0,
+          6.8,
+          11,
+          18,
+          32
+        ],
+        "ecw": [
+          2.7,
+          4.5,
+          7.3,
+          12,
+          21
+        ],
+        "yield_potential_percent": [
+          100,
+          90,
+          75,
+          50,
+          0
+        ]
+      },
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "soil_ec_table_max_date_palm": {
+      "value": 20,
+      "unit": "dS/m (water, ECw)",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 29, section 2.4.3",
+      "locator": "Table 4, row 'Date palm (phoenix dactylifera)', column 0% yield potential ('maximum'): ECw 21 (ECe 32); footnote 3: 'The zero yield potential or maximum ECe indicates the theoretical soil salinity (ECe) at which crop growth ceases.'",
+      "page": null,
+      "url": "https://www.fao.org/4/t0234e/t0234e03.htm",
+      "note": "A well reading above this water salinity is outside what the table covers for date palm: no schedule, 'the reading needs an expert'.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "leaching_equation": {
+      "value": "LR = ECw / (5 (ECe) - ECw)",
+      "unit": "fraction",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 29, section 2.4.2",
+      "locator": "Equation (9) (Rhoades 1974; Rhoades and Merrill 1976), with: 'LR = the minimum leaching requirement needed to control salts within the tolerance (ECe) of the crop with ordinary surface methods of irrigation'",
+      "page": null,
+      "url": "https://www.fao.org/4/t0234e/t0234e03.htm",
+      "note": "FAO-29 prints no separate equation for drip; its text in 2.4.5 says localized irrigation gives 'excellent short-term salinity control'. Saqi uses equation (9) for drip and bubblers as printed. When equation (9) gives LR of 1 or more (water at or above 5 x ECe / 2), the need cannot be met and Saqi gives no schedule.",
+      "coefficients": {
+        "ece_multiplier": 5
+      },
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "applied_water_equation": {
+      "value": "AW = ET / (1 - LR)",
+      "unit": "mm",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 29, section 2.4.2",
+      "locator": "Equation (7): 'AW = depth of applied water (mm/year); ET = total annual crop water demand (mm/year); LR = leaching requirement expressed as a fraction (leaching fraction)'",
+      "page": null,
+      "url": "https://www.fao.org/4/t0234e/t0234e03.htm",
+      "note": "Printed for a year's totals; Saqi applies it to each day's crop need and sums the extra over the week for the flush.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "leaching_delivery": {
+      "value": "weekly_flush",
+      "unit": "no unit",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 29, section 2.4.2",
+      "locator": "2.4.2 'ii. Timing of leachings': 'Leaching can be done at each irrigation, each alternate irrigation or less frequently, such as seasonally or at even longer intervals, as necessary to keep salinity below the threshold above which yields may be unacceptably reduced.'",
+      "page": null,
+      "url": "https://www.fao.org/4/t0234e/t0234e03.htm",
+      "note": "The week's leaching water is given as one long flush on the farm's flush day.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "water_quality_bands": {
+      "value": "None < 0.7; Slight to Moderate 0.7 - 3.0; Severe > 3.0",
+      "unit": "dS/m (ECw)",
+      "document": "INVENTED FOR TESTS: FAO Irrigation and Drainage Paper 29, section 1.4",
+      "locator": "Table 1 'Guidelines for interpretations of water quality for irrigation', row 'Salinity (affects crop water availability)', ECw dS/m, columns 'Degree of Restriction on Use'",
+      "page": null,
+      "url": "https://www.fao.org/4/t0234e/t0234e01.htm",
+      "note": "The farm card prints the band's words for the well reading.",
+      "bands": [
+        {
+          "upto": 0.7,
+          "words_en": "None",
+          "inclusive": false
+        },
+        {
+          "upto": 3.0,
+          "words_en": "Slight to Moderate",
+          "inclusive": true
+        },
+        {
+          "upto": null,
+          "words_en": "Severe",
+          "inclusive": false
+        }
+      ],
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "well_reading_max_age_days": {
+      "value": 30,
+      "unit": "days",
+      "document": "INVENTED FOR TESTS: Saqi safety rule, 03-PRODUCT-SAQI.md section 7",
+      "locator": "rule 3: 'The well reading is no older than 30 days and was taken with a calibrated pen.'",
+      "page": null,
+      "url": null,
+      "note": "Team policy.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "round_up_to_minutes": {
+      "value": 5,
+      "unit": "minutes",
+      "document": "INVENTED FOR TESTS: Saqi safety rule, 03-PRODUCT-SAQI.md section 6",
+      "locator": "step 8: 'rounded up to the next 5 minutes'",
+      "page": null,
+      "url": null,
+      "note": "Team policy. Never rounded down.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "min_bucket_emitters": {
+      "value": 6,
+      "unit": "emitters",
+      "document": "INVENTED FOR TESTS: Saqi evidence plan, 07-EVIDENCE-PLAN.md section 4",
+      "locator": "step 4: 'mark three emitters ... (six emitters in all; more is better)'; 03-PRODUCT-SAQI.md section 6 step 7: 'averaged over at least six emitters on two lines'",
+      "page": null,
+      "url": null,
+      "note": "Team policy. Each line needs its own caught emitters (at least min_bucket_emitters_per_line).",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "min_bucket_emitters_per_line": {
+      "value": 3,
+      "unit": "emitters",
+      "document": "INVENTED FOR TESTS: Saqi evidence plan, 07-EVIDENCE-PLAN.md section 4",
+      "locator": "step 4: 'On each, mark three emitters: near the start, the middle and the far end of the line'",
+      "page": null,
+      "url": null,
+      "note": "Team policy. A line without its own bucket test gets no advice: no line borrows another line's flow.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "bucket_test_max_age_days": {
+      "value": 90,
+      "unit": "days",
+      "document": "INVENTED FOR TESTS: Saqi safety rule (team policy, written 10 December 2026)",
+      "locator": "emitters clog and pumps change; a bucket test older than this is treated as missing",
+      "page": null,
+      "url": null,
+      "note": "Team policy, not an FAO value. A person may shorten it; never lengthen it without a new bucket test.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "weather_max_age_days": {
+      "value": 1,
+      "unit": "days",
+      "document": "INVENTED FOR TESTS: Saqi safety rule, 03-PRODUCT-SAQI.md section 7",
+      "locator": "rule 3: 'Every input is present, for today'",
+      "page": null,
+      "url": null,
+      "note": "Team policy: the forecast must have been fetched on the line's day or the day before. An older forecast is stale and gives no advice.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "irrigation_methods_advised": {
+      "value": [
+        "drip",
+        "bubbler"
+      ],
+      "unit": "no unit",
+      "document": "INVENTED FOR TESTS: Saqi evidence plan, 07-EVIDENCE-PLAN.md section 4",
+      "locator": "step 2: 'If the farm is not on drip or bubblers, record the method and stop here: Saqi version 1 advises drip and bubbler farms only.'",
+      "page": null,
+      "url": null,
+      "note": "Team policy.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    },
+    "climate_window_min_days": {
+      "value": 7,
+      "unit": "days",
+      "document": "INVENTED FOR TESTS: Saqi safety rule (team policy, written 10 December 2026)",
+      "locator": "FAO-56 asks for u2 and RHmin averaged over the mid-season stage (text beside equation 62); Saqi averages the forecast window and needs at least this many complete days in it",
+      "page": null,
+      "url": null,
+      "note": "Team policy, not an FAO value. Fewer complete days means no crop factor adjustment can be trusted, so no advice.",
+      "checked_at_source": "2026-12-10",
+      "checked_by_role": "test fixture"
+    }
+  }
+}
