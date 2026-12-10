@@ -46,6 +46,16 @@ def test_the_story_says_each_step_with_its_source():
         assert f">{minutes}<" in flat
     # (d) where the AI is, plainly
     assert "Where the AI is" in flat and "It never makes one up." in flat
+    # the opening: the leader's words, verbatim from story/STORY-BRIEF.md, text only, credited, with the source
+    assert ("The date palm legacy is fundamental to our identity and a duty inherited across generations. We are "
+            "dedicated to keeping its heritage and practices active among our youth.") in flat
+    assert "موروث النخلة جزء أصيل من هويتنا ومسؤولية تتوارثها الأجيال، ونحرص على أن تبقى معارفه وممارساته حاضرة في حياة أبنائنا." in flat
+    assert "hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed" in flat
+    quote = flat[flat.index('id="quote"'):flat.index('id="loss"')]
+    assert "<img" not in quote and "<video" not in quote, "a quote card, never a likeness"
+    # the goals Saqi serves, never one it is part of
+    assert "c2n1hu5-adafsa-outlines-agricultural-transformation" in flat and "not part of any government programme" in flat
+    assert "Agentic" not in flat and "AI-agent" not in flat
     # (e) the national goal, with its source
     assert "UAE Water Security Strategy 2036" in flat and "u.ae/en/about-the-uae" in flat
     # the honesty notes live in one About panel

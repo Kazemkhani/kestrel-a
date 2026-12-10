@@ -204,6 +204,20 @@
         padding-block: 48px;
       }
 
+      /* The opening: Al Dhafra's own leader, in his words, text only. */
+      .quote { background: var(--raised); }
+      .quote figure { margin: 0 auto; max-width: 760px; display: grid; gap: 22px; }
+      .quote-mark { width: 40px; height: 36px; }
+      .quote blockquote { margin: 0; display: grid; gap: 18px; }
+      .q-ar { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 6.6vw, 46px); line-height: 1.5; color: var(--deep); text-align: right; }
+      .q-en { font-family: var(--display); font-weight: 700; font-size: clamp(21px, 5vw, 32px); line-height: 1.25; color: var(--teal); text-align: left; }
+      .quote figcaption { display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 15px; line-height: 1.5; }
+      .quote figcaption b { font-size: 17px; }
+      .hope { margin-top: 18px; max-width: 40ch; font-size: 16px; line-height: 1.5; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-surface); padding: 14px 16px; }
+      .hope b { color: var(--teal); }
+      .age { font-size: 19px; line-height: 1.45; max-width: 34ch; }
+      .age b { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--deep); }
+      @media (min-width: 900px) { .pump .age { grid-column: 1; } }
       /* (b) The pain: forty years of the Mezaira'a squares. */
       .loss {
         height: 320svh;
@@ -1187,7 +1201,7 @@
             ><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a
           >
         </div>
-        <a class="scroll-cue" href="#loss">
+        <a class="scroll-cue" href="#quote">
           <svg viewBox="0 0 14 30" aria-hidden="true">
             <path
               class="drop"
@@ -1198,6 +1212,23 @@
           <span data-l="en">See what is being lost</span
           ><span data-l="ar" lang="ar">انظر ما الذي نخسره</span>
         </a>
+      </section>
+
+      <!-- The story opens with Al Dhafra's own leader: a quote card, text only, verbatim, credited (story/STORY-BRIEF.md).
+           Never a photograph or any drawn, animated or generated likeness of a leader. -->
+      <section class="screen quote" id="quote" aria-labelledby="quote-en">
+        <figure class="wrap">
+          <svg class="quote-mark" viewBox="-6 -26 34 30" aria-hidden="true"><path fill="#CA824B" d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z" /></svg>
+          <blockquote>
+            <p class="q-ar rv step" lang="ar" dir="rtl">«موروث النخلة جزء أصيل من هويتنا ومسؤولية تتوارثها الأجيال، ونحرص على أن تبقى معارفه وممارساته حاضرة في حياة أبنائنا.»</p>
+            <p class="q-en rv" id="quote-en" lang="en" dir="ltr" style="--d: 160ms">"The date palm legacy is fundamental to our identity and a duty inherited across generations. We are dedicated to keeping its heritage and practices active among our youth."</p>
+          </blockquote>
+          <figcaption class="rv" style="--d: 260ms">
+            <b><span data-l="en">H.H. Sheikh Hamdan bin Zayed Al Nahyan</span><span data-l="ar" lang="ar">سمو الشيخ حمدان بن زايد آل نهيان</span></b>
+            <span><span data-l="en">Ruler's Representative in Al Dhafra Region, visiting the 5th Al Dhafra Dates Festival, Madinat Zayed, 23 October 2026.</span><span data-l="ar" lang="ar">ممثل الحاكم في منطقة الظفرة، خلال زيارته مهرجان الظفرة للتمور الخامس، مدينة زايد، 23 أكتوبر 2026.</span></span>
+            <span class="src"><span data-l="en">Source: <a href="https://www.mediaoffice.abudhabi/en/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/">Abu Dhabi Media Office</a>.</span><span data-l="ar" lang="ar">المصدر: <a href="https://www.mediaoffice.abudhabi/ar/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/">المكتب الإعلامي لأبوظبي</a>.</span></span>
+          </figcaption>
+        </figure>
       </section>
 
       <!-- (b) The pain: forty years of the real Mezaira'a squares, scrubbed by scroll. -->
@@ -1279,14 +1310,12 @@
           >
         </h2>
         <p class="src rv" style="--d: 200ms">
-          <span data-l="en"
-            >From 927 Landsat satellite images, 1986 to 2025. Palm vigour from
-            Landsat (satellite), not a salt measurement.</span
-          >
-          <span data-l="ar" lang="ar"
-            >من 927 صورة من أقمار لاندسات، من 1986 إلى 2025. حيوية النخيل من
-            لاندسات (قمر صناعي)، وليست قياساً للملوحة.</span
-          >
+          <span data-l="en">Bare since 1993, from 927 Landsat satellite images, 1986 to 2025. Palm vigour from Landsat (satellite), not a salt measurement.</span>
+          <span data-l="ar" lang="ar">جرداء منذ 1993، من 927 صورة من أقمار لاندسات، من 1986 إلى 2025. حيوية النخيل من لاندسات (قمر صناعي)، وليست قياساً للملوحة.</span>
+        </p>
+        <p class="hope rv" style="--d: 260ms">
+          <span data-l="en">Saqi's slipping flag was already up before <b>57 of the 76</b> losses: a fall already under way, visible from space. It also flagged 44 of 115 squares that stayed steady.</span>
+          <span data-l="ar" lang="ar">كان تنبيه «تتراجع» في ساقي قائماً قبل <b>57 من الـ76</b> خسارة: تراجعٌ بدأ فعلاً ويُرى من الفضاء. ونبّه أيضاً على 44 من 115 مربعاً بقيت ثابتة.</span>
         </p>
         <a
           class="btn quiet rv"
@@ -1315,6 +1344,10 @@
               >تضخّ أبوظبي مياهها الجوفية أسرع بنحو 20 مرة مما يعيده المطر.</span
             >
           </h2>
+          <p class="age rv">
+            <span data-l="en">The water under Liwa was laid down as long as <b>10,000 years</b> ago. No lifetime can refill it.</span>
+            <span data-l="ar" lang="ar">تكوّن الماء تحت ليوا قبل ما يصل إلى <b>10,000 سنة</b>. لا يكفي عمرٌ واحد لإعادته.</span>
+          </p>
           <div class="tank" aria-hidden="true">
             <div class="lab out"><b>20</b><span data-l="en">pumped out</span><span data-l="ar" lang="ar">تُضخّ</span></div>
             <div class="drops" id="drops"></div>
@@ -1322,20 +1355,8 @@
             <div class="drops"><div class="refill" id="refill"></div></div>
           </div>
           <p class="src rv">
-            <span data-l="en"
-              >Source: Environment Agency Abu Dhabi,
-              <a
-                href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature"
-                >groundwater feature, 2021</a
-              >.</span
-            >
-            <span data-l="ar" lang="ar"
-              >المصدر: هيئة البيئة - أبوظبي،
-              <a
-                href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature"
-                >تقرير المياه الجوفية، 2021</a
-              >.</span
-            >
+            <span data-l="en">Sources: Environment Agency Abu Dhabi, <a href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature">groundwater feature, 2021</a>; EAD's Secretary General in <a href="https://gulfnews.com/uae/environment/low-recharge-of-groundwater-raises-concerns-on-water-resources-in-abu-dhabi-1.1214091">Gulf News, 2018</a>.</span>
+            <span data-l="ar" lang="ar">المصادر: هيئة البيئة - أبوظبي، <a href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature">تقرير المياه الجوفية، 2021</a>؛ الأمين العام للهيئة في <a href="https://gulfnews.com/uae/environment/low-recharge-of-groundwater-raises-concerns-on-water-resources-in-abu-dhabi-1.1214091">غلف نيوز، 2018</a>.</span>
           </p>
         </div>
       </section>
@@ -1372,6 +1393,10 @@
               >
             </h2>
             <div class="facts">
+              <div class="fact rv" style="--d: 60ms">
+                <p><span data-l="en"><b>15 to 20 years</b> for a new palm to reach full harvest. One lost palm is a generation of harvests.</span><span data-l="ar" lang="ar"><b>15 إلى 20 سنة</b> تحتاجها النخلة الجديدة لتبلغ كامل إنتاجها. النخلة المفقودة جيلٌ من المواسم.</span></p>
+                <p class="src"><a href="https://ucanr.edu/sites/UrbanHort/files/80074.pdf">Hodel and Pittenger, PALMS, 2003</a> <span data-l="en">(date palms in California, not a UAE figure)</span><span data-l="ar" lang="ar">(نخيل في كاليفورنيا، وليس رقماً إماراتياً)</span></p>
+              </div>
               <div class="fact rv" style="--d: 120ms">
                 <p>
                   <span data-l="en"
@@ -1679,8 +1704,8 @@
                 >
                 <p>
                   <span data-l="en"
-                    >It understands the question and says the answer.</span
-                  ><span data-l="ar" lang="ar">يفهم السؤال ويقول الجواب.</span>
+                    >It understands the question and says the answer. The morning message is an AI voice too.</span
+                  ><span data-l="ar" lang="ar">يفهم السؤال ويقول الجواب. ورسالة الصباح صوتٌ بالذكاء الاصطناعي أيضاً.</span>
                 </p>
                 <span class="is-ai"
                   ><span data-l="en">AI</span
@@ -1773,7 +1798,7 @@
         </div>
       </section>
 
-      <!-- (e) Why it matters. A leader quote from story/STORY-BRIEF.md goes here once it is verified; none is invented. -->
+      <!-- (e) Why it matters: the goals Saqi serves, worded as in story/STORY-BRIEF.md section 3. -->
       <section class="screen why" id="why">
         <div class="wrap">
           <p class="eyebrow rv">
@@ -1789,59 +1814,18 @@
           </h2>
           <div class="goals">
             <div class="goal rv">
-              <div class="g num">21%</div>
-              <p>
-                <span data-l="en"
-                  >less total water demand: the target of the UAE Water Security
-                  Strategy 2036.</span
-                ><span data-l="ar" lang="ar"
-                  >خفض إجمالي الطلب على المياه: هدف استراتيجية الأمن المائي
-                  لدولة الإمارات 2036.</span
-                >
-              </p>
-              <p class="src">
-                <a
-                  href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036"
-                  >u.ae</a
-                >
-              </p>
+              <div class="g num">49%</div>
+              <p><span data-l="en">less irrigation water per hectare, around half, from 24,700 to 12,700 cubic metres: the aim of ADAFSA's Agricultural Transformation Strategy, "Grow more with less". Saqi's daily watering time for one farm is a farm-level step toward it.</span><span data-l="ar" lang="ar">أقل في مياه الري لكل هكتار، نحو النصف، من 24,700 إلى 12,700 متر مكعب: هدف استراتيجية التحول الزراعي لجهاز أبوظبي للزراعة والسلامة الغذائية، «ازرع أكثر بموارد أقل». وقت الري اليومي الذي يقدّمه ساقي لمزرعة واحدة خطوة نحوه على مستوى المزرعة.</span></p>
+              <p class="src"><a href="https://www.wam.ae/en/article/c2n1hu5-adafsa-outlines-agricultural-transformation">WAM, October 2026</a></p>
             </div>
             <div class="goal rv" style="--d: 100ms">
-              <div class="g num">84%</div>
-              <p>
-                <span data-l="en"
-                  >of Abu Dhabi's groundwater goes to farms: 1,756 million cubic
-                  metres a year.</span
-                ><span data-l="ar" lang="ar"
-                  >من المياه الجوفية في أبوظبي تذهب إلى الزراعة: 1,756 مليون متر
-                  مكعب في السنة.</span
-                >
-              </p>
-              <p class="src">
-                <a
-                  href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature"
-                  ><span data-l="en">EAD, 2021</span
-                  ><span data-l="ar" lang="ar"
-                    >هيئة البيئة - أبوظبي، 2021</span
-                  ></a
-                >
-              </p>
+              <div class="g num">21%</div>
+              <p><span data-l="en">less total water demand: the target of the UAE Water Security Strategy 2036. Saqi works on one farm's demand; it does not measure the nation's.</span><span data-l="ar" lang="ar">خفض إجمالي الطلب على المياه: هدف استراتيجية الأمن المائي لدولة الإمارات 2036. يعمل ساقي على طلب مزرعة واحدة، ولا يقيس طلب الدولة.</span></p>
+              <p class="src"><a href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036">u.ae</a></p>
             </div>
             <div class="goal rv" style="--d: 200ms">
-              <div class="g small">
-                <span data-l="en">The last step</span
-                ><span data-l="ar" lang="ar">الخطوة الأخيرة</span>
-              </div>
-              <p>
-                <span data-l="en"
-                  >EAD and ADAFSA hold the data and a web calculator. Saqi
-                  carries the advice to the person at the valve.</span
-                ><span data-l="ar" lang="ar"
-                  >تملك هيئة البيئة وجهاز أبوظبي للزراعة والسلامة الغذائية
-                  البيانات وحاسبة على الإنترنت. يحمل ساقي النصيحة إلى الشخص عند
-                  الصمّام.</span
-                >
-              </p>
+              <div class="g small"><span data-l="en">The last step</span><span data-l="ar" lang="ar">الخطوة الأخيرة</span></div>
+              <p><span data-l="en">EAD and ADAFSA hold the data and a web calculator. Saqi carries the advice to the person at the valve, in his language. A student prototype that serves these goals; not part of any government programme.</span><span data-l="ar" lang="ar">تملك هيئة البيئة وجهاز أبوظبي للزراعة والسلامة الغذائية البيانات وحاسبة على الإنترنت. يحمل ساقي النصيحة إلى الشخص عند الصمّام، بلغته. نموذج طلابي يخدم هذه الأهداف، وليس جزءاً من أي برنامج حكومي.</span></p>
             </div>
           </div>
         </div>
@@ -2008,7 +1992,7 @@
             <a
               href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036"
               >UAE Water Security Strategy 2036</a
-            >.
+            >; <a href="https://www.wam.ae/en/article/c2n1hu5-adafsa-outlines-agricultural-transformation">ADAFSA Agricultural Transformation Strategy</a>. Saqi serves these goals; it is not part of them. Quote: <a href="https://www.mediaoffice.abudhabi/en/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/">Abu Dhabi Media Office, 23 October 2026</a>, copied verbatim. Water age: <a href="https://gulfnews.com/uae/environment/low-recharge-of-groundwater-raises-concerns-on-water-resources-in-abu-dhabi-1.1214091">EAD in Gulf News, 2018</a>. Palm years: <a href="https://ucanr.edu/sites/UrbanHort/files/80074.pdf">Hodel and Pittenger, 2003</a> (California).
           </p>
           <p>
             How the numbers are made:
