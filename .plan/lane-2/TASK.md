@@ -1,28 +1,25 @@
 # Lane 2 task
 
-## WP-05 Check-in 2 first work: one plot that went bare, one healthy neighbour
+## Liwa farm map for the Mezaira'a cluster (WP-06 cells and labels, WP-07 desk backtest first version), 10 December 2026
 
-Done by the Lane 1 session (Amir's account) on 9 December 2026, because Lane 2 had not started yet.
+Done by an AI session (Claude Opus 5.5) for Amir, covering Lane 2 and the small Lane 1 and Lane 3 edits the map page needed. Promised in the Check-in 2 plan for 15 December.
 
-Goal: a forty-year palm vigour chart and before and after images for one plot near Mezaira'a that was green and went bare, and one healthy neighbour, with a plain-words page at `docs/checkin2/README.md`.
+Goal: cells for a few square kilometres around Mezaira'a, a forty-year vigour series and a steady / slipping / lost label for each, a contract-style summary, a map page at /map/, and a first desk backtest.
 
-Route: Earth Engine needs a registered Cloud project; none of the account's projects has the Earth Engine API on, and this session may not register or create one. So the brief's fallback applies, through an open archive that needs no account: Landsat Collection 2 Level 2 read from the Microsoft Planetary Computer's public STAC catalogue (anonymous access). The Earth Engine version waits for a registered project.
+Acceptance checks:
 
-Acceptance checks (from the brief):
-
-- `uv run pytest -q tests/engine`: n passed
-- `uv run python -m engine.checkin2_pair`: PAIR OK: P-901 <n> years, P-902 <n> years
-- `pair.json` fixture False
-- `ls docs/checkin2/*.png | wc -l`: 4
-- "not a salt measurement" in the README: 1 or more
-- no "abandon", "salinity map", "we know why" in the README
+- `uv run python -m engine.cluster_scenes`: SCENES OK
+- `uv run python -m engine.cluster`: CLUSTER OK; a second run changes nothing in cluster/
+- `uv run python contract/check.py cluster/`: CONTRACT OK, fixture=false
+- `uv run pytest -q`: all passed (label rule on invented series, summary schema, page build)
+- the map page opened in a browser and read by eye at 1280 and 390 wide
 - `bash scripts/gates.sh`: ALL GATES PASS
-- `git status --porcelain`: empty
+- docs/METHOD.md#cluster and #labels committed before any cell label was computed
 
 Steps:
 
-- [ ] Read the sources (collection metadata, USGS product and data policy pages); write `docs/METHOD.md#vigour` with the composite rule before computing; commit
-- [ ] Tests first in `tests/engine/test_vigour.py`; `engine/vigour.py` until green; commit (unit 1)
-- [ ] Pick the pair from imagery; `engine/plots_checkin2.geojson`
-- [ ] `engine/checkin2_pair.py`: series, `pair.json`, chart, four images
-- [ ] README, credits, gates green; commit (unit 2)
+- [x] Cache every Landsat scene over the box (engine/cluster_scenes.py)
+- [x] Reference sand; label rule written in METHOD and tested on invented series; commit before labelling
+- [x] Cells, series, labels, WorldCover check, bundle (engine/cluster.py)
+- [x] Map page, tests, gates
+- [x] docs/BACKTEST.md, closeout, push to dev

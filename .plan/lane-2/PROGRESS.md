@@ -57,3 +57,40 @@ Open:
 Commits: 9ffe0be..c5dadbf (Lane 2 files: 9ffe0be, 6b862c7, c5dadbf)
 Hand-off: 2026-12-09 07:44 TO LANE 1: WP-05 done at c5dadbf. Track 1 first-work link: https://github.com/Kazemkhani/saqi/blob/main/docs/checkin2/README.md (opens once main is on GitHub and the repository is public). engine/vigour.py is ready for WP-06. Credit lines: read (USGS); Planetary Computer terms UNVERIFIED.
 For Amir: make the repository public and send main to GitHub before submitting; then open the link on a phone in a private window.
+
+## Liwa farm map, Mezaira'a cluster (WP-06 cells and labels, WP-07 desk backtest v1), 2026-12-10 06:58 UAE, Claude Code (Claude Opus 5.5) for Amir, covering Lane 2
+
+Route: Landsat Collection 2 Level-2 from the Planetary Computer catalogue, anonymously, as in WP-05. Box 53.705 to 53.745 E, 23.086 to 23.119 N (about 4.1 by 3.7 km, 3 km west of Mezaira'a). Plot outlines were not drawn: 90 m cells on the Landsat pixel grid over a Landsat "once had palm cover" mask (docs/METHOD.md#cluster), stated as cells on the map. ESA WorldCover 2021 used as a check only. OpenStreetMap: the public Overpass service refused the query (address banned); not worked around.
+
+Verified (with proof):
+
+- `uv run python -m engine.cluster_scenes` -> SCENES OK: 927 cached, 891 new, 9 unreadable (the 9 are path 160 scenes on another grid, EPSG:32640, refused by design; 2 min 56 s)
+- rule written and committed before any cell was labelled: `git log --format="%h %cI %s" -- engine/labels.py` -> 5921cd8 2026-12-10T06:49:08+04:00 (cluster.py first committed at 78c99a8, after it)
+- label tests written with the code, not watched failing first: `uv run pytest -q tests/engine/test_labels.py` -> 14 passed
+- `uv run python -m engine.cluster` -> CLUSTER OK: 263 cells, 1984 to 2025, labels v1-desk, lost 76, slipping 53; a second run: `git status --porcelain cluster/` -> empty
+- `uv run python contract/check.py cluster/` -> CONTRACT OK: 6 files, fixture=false
+- the two Check-in 2 plots agree: cells over P-901 lost (C-255 since 2010, C-256 since 2013); cells over P-902 steady (C-261 to C-263)
+- `uv run pytest -q` -> 70 passed (includes tests/engine/test_cluster.py summary schema and tests/web/test_map_page.py page build)
+- map page opened in Chromium through the local server at 1280x900 and 390x844 with cell C-255 selected, no console error; screenshots var/screens/map/map-desktop.png and map-phone.png read by eye
+- `bash scripts/gates.sh` -> ALL GATES PASS (exit 0; G6 SMOKE: 3 routes at 2 sizes including /map/)
+
+Rejected:
+
+- WorldCover as the cell mask: a 2021 snapshot cannot show plots lost before 2021; kept as a check (61 of 62 cells lost by 2021 are mostly bare in it)
+- "bare" as at or below bare sand's 95th percentile alone: lost plots sit a little above dune sand; bare is within one sand step (written in METHOD before labelling)
+- other Overpass servers after the refusal (fence 8)
+
+Open:
+
+- no hand check of any cell in imagery and no ground check; no split-half pre-registration (WP-07 still to do)
+- contract and glossary say steady, slipping, failing, bare; the Check-in 2 plan and this map say steady, slipping, lost. Lane 1 to decide; the checker does not check state words
+- Arabic labels not on the map: the glossary has no Arabic word for "lost", and nothing was checked by a native speaker
+- cells are about 7 px wide on a 390 px phone: hard to tap; a zoom is needed before field use
+- the map is not in the offline file (web/offline-manifest.json belongs to Lane 3)
+- Lane 1 files edited for the map: scripts/gates.sh (G2 also checks cluster/), scripts/build.py (copies cluster/), scripts/smoke.py (a page may name its bundle), scripts/routes.txt (/map/), docs/SOURCES.md (WorldCover and OpenStreetMap rows), docs/LANES.md (cluster/ and docs/BACKTEST.md under Lane 2)
+- the Planetary Computer terms page is still UNVERIFIED (JavaScript only)
+- at the start of the session main had three uncommitted table-padding changes (prettier); stashed on main as "prettier table padding noise found at start of lane-2 map session", not dropped
+
+Commits: 5921cd8..0c1bdbe (and this closeout)
+Hand-off: 2026-12-10 TO LANE 1 AND LANE 3: cluster/ is a real bundle (fixture=false), 263 cells, labels v1-desk; map at /map/ after `uv run python scripts/build.py`. Desk backtest in docs/BACKTEST.md: caught 57 of 76 lost, median lead 5 years (stricter 3), 19 missed, 44 false alarms of 115 steady.
+For Amir: decide "lost" versus the contract's "bare"/"failing" words; the tripwire reading is in docs/BACKTEST.md (stricter median lead 3 years, one loss in four missed: present the card as history plus "a fall under way", not early warning).
