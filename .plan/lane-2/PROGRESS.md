@@ -94,3 +94,24 @@ Open:
 Commits: 5921cd8..0c1bdbe (and this closeout)
 Hand-off: 2026-12-10 TO LANE 1 AND LANE 3: cluster/ is a real bundle (fixture=false), 263 cells, labels v1-desk; map at /map/ after `uv run python scripts/build.py`. Desk backtest in docs/BACKTEST.md: caught 57 of 76 lost, median lead 5 years (stricter 3), 19 missed, 44 false alarms of 115 steady.
 For Amir: decide "lost" versus the contract's "bare"/"failing" words; the tripwire reading is in docs/BACKTEST.md (stricter median lead 3 years, one loss in four missed: present the card as history plus "a fall under way", not early warning).
+
+## The morning line, farm profiles, voice and farm card (WP-08, with WP-09 and WP-10 parts), 2026-12-10 08:30 UAE, Claude Code (Claude Opus 5.5) for Amir, covering Lane 2 with Lane 1 and Lane 3 files
+
+Worked in its own git worktree (`../saqi-morning-line`, branch `wp/morning-line`) because the main checkout was in use by the voice-agent session.
+
+Verified (with proof):
+
+- constants read at source on 10 Dec: FAO-56 Table 12 (date palms Kc mid 0.95, height 8 m), equations 47 and 62; FAO-29 Table 1, Table 4 (date palm ECe 4.0, ECw 2.7 at 100%; ECw 21 at 0%), equations (7) and (9), timing of leachings; Open-Meteo daily `et0_fao_evapotranspiration` (mm). `python -m engine.morning --check-constants` -> CONSTANTS: 22 checked at source, 0 null
+- `OFFLINE=1 python -m engine.morning --farm F-00 --date 2026-12-10` -> MORNING F-00 2026-12-10 status=advice run=L1:185,L2:180 flush=friday:L1:290,L2:280 (worked by hand in docs/MORNING-EXAMPLES.md)
+- `GET /api/morning-line?farm=F-00&lang=ur` answers 200 with minutes per line, flush day, inputs, working, safety, sources and the spoken line; first committed at b67a3c4 for the voice-agent session
+- access: stand-ins public; real farms by header token or owner session cookie from a single-use link; same 404 for unknown and unauthorised; tests in tests/console/test_farm_access.py
+- ElevenLabs eleven_v4: five clips for F-00 on 10 Dec, 1,075 characters; Scribe read every number back correctly in all five; Bengali "flush" heard as "flash" (known from VOICES.md)
+- farm card opened and read by eye: var/screens/card/card-{en,ar}-{phone,desktop}.png, no sideways scroll at 390 px, no console error; printed PDFs are one A4 page each
+- `bash scripts/gates.sh` -> ALL GATES PASS (153 tests)
+
+Open:
+
+- every non-English template and the Arabic card strings are machine translated: a native speaker of Urdu, Bengali, Malayalam and Arabic must check them before any worker or owner hears or reads them
+- the ECe choice (100% yield, 4.0 dS/m) makes the flush large and refuses water at 10 dS/m or above; a person should decide whether that stays (METHOD#morning, "Choices a person should look at")
+- the spoken line with two lines of different minutes runs about 25 seconds, longer than the 15 seconds planned
+- no real farm yet: the private registry folder `private/farms/` is empty on this machine
