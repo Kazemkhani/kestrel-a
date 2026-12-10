@@ -1,0 +1,16 @@
+{
+ "fixture": false,
+ "images": {
+  "2000": {
+   "credit_line": "Landsat 5 image courtesy of the U.S. Geological Survey",
+   "date": "2000-01-27",
+   "scene_id": "LT05_L2SP_161044_20000127_02_T1"
+  },
+  "2025": {
+   "credit_line": "Landsat 8 image courtesy of the U.S. Geological Survey",
+   "date": "2025-03-20",
+   "scene_id": "LC08_L2SP_161044_20250320_02_T1"
+  }
+ },
+ "stretch": "reflectance 0 to 0.4 mapped to 0 to 255, display only"
+}
