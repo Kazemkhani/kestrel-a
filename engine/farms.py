@@ -23,7 +23,7 @@ STANDIN_DIR = ROOT / "fixtures" / "farms"
 PRIVATE_DIR = ROOT / "private" / "farms"
 FORMAT = "saqi-farm-profile-1"
 FARM_ID = re.compile(r"^F-\d{2}$")
-LANGS = ("ur", "bn", "ml", "ar", "en")
+LANGS = ("ur", "hi", "bn", "ml", "ar", "en")
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
 

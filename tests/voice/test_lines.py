@@ -26,10 +26,10 @@ def test_every_language_renders_with_its_numbers(lang):
 def test_direction_and_machine_label():
     for lang in ("ar", "ur"):
         assert render(ADVICE, lang)["dir"] == "rtl"
-    for lang in ("en", "bn", "ml"):
+    for lang in ("en", "hi", "bn", "ml"):
         assert render(ADVICE, lang)["dir"] == "ltr"
     assert render(ADVICE, "en")["machine_translated"] is False
-    for lang in ("ar", "ur", "bn", "ml"):
+    for lang in ("ar", "ur", "hi", "bn", "ml"):
         r = render(ADVICE, lang)
         assert r["machine_translated"] is True and r["not_for_a_real_worker"] is True
         assert r["machine_label"] == "Machine translated, not yet checked by a native speaker"
@@ -77,3 +77,12 @@ def test_templates_have_the_same_parts_and_no_dashes():
         assert set(t["parts"]) == parts and len(t["day_names"]) == 7
         for text in t["parts"].values():
             assert "—" not in text and "–" not in text
+
+
+def test_hindi_words_and_digits():
+    r = render(SAME, "hi")
+    assert r["numbers_match"] is True and r["template_version"] == "hi-1"
+    assert r["text"].startswith("सुप्रभात। आज, गुरुवार, हर लाइन 40 मिनट चलाएँ, 90 नहीं।")
+    assert "शुक्रवार को एक लंबा फ्लश भी करें" in r["text"]
+    # Devanagari digits are read back like any other script's
+    assert digits_in("लाइन १, १८५ मिनट") == [1, 185]

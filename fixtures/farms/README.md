@@ -13,7 +13,7 @@ The morning line and the farm card read one small JSON file per farm. **Only the
 | `palm_spacing_m` | `in_row`, `between_rows`, `how` | paced or taped |
 | `palm_height_m` | optional; else FAO-56 Table 12's 8 m | |
 | `flush_weekday` | the day the owner agreed for the long flush | asked |
-| `languages` | `owner` and `worker`: `ur`, `bn`, `ml`, `ar` or `en` | asked; never nationality |
+| `languages` | `owner` and `worker`: `ur`, `hi`, `bn`, `ml`, `ar` or `en` | asked; never nationality |
 | `cells` | the map squares (cluster cell ids) over the farm, for the card's chart | owner points at the map |
 | `lines[]` | `line_id`, `palms`, `emitters_per_palm`, `current_run_minutes`, `current_run_how` (`timed` or `reported`), `bucket_test` (`date`, `by_role`, `catches`: litres caught and seconds, per emitter) | bucket test: 07-EVIDENCE-PLAN.md section 4 |
 | `well_readings[]` | `date`, `ec_ds_per_m`, `pen_calibrated`, `above_pen_range`, `water_temp_c`, `by_role` | calibrated pen: section 5 |

@@ -625,7 +625,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m engine.morning")
     ap.add_argument("--farm")
     ap.add_argument("--date")
-    ap.add_argument("--lang", default=None, choices=["ur", "bn", "ml", "ar", "en"])
+    ap.add_argument("--lang", default=None, choices=["ur", "hi", "bn", "ml", "ar", "en"])
     ap.add_argument("--json", action="store_true", help="print the full morning structure")
     ap.add_argument("--write", action="store_true",
                     help="write data/morning/<farm>/<date>.json (stand-in) or private/morning/ (real farm)")

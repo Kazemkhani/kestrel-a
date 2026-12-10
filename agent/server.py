@@ -49,7 +49,7 @@ WEB = HERE / "web"
 AGENT_ID_FILE = HERE / "spec" / "agent-id.json"
 MORNING_LINE_PATH = "/api/morning-line"
 STAND_IN_FARM = "F-00"
-LANGS = ["ur", "bn", "ml", "ar", "en"]
+LANGS = ["ur", "hi", "bn", "ml", "ar", "en"]
 FARM_RE = re.compile(r"^[A-Z]-\d{2}$")
 TOKEN_ROUTE_FLAG = "SAQI_AGENT_TOKEN_ROUTE"
 # Token rate limits, per client and for the whole server, over one window. The client is

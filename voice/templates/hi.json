@@ -1,0 +1,32 @@
+{
+  "lang": "hi",
+  "dir": "ltr",
+  "template_version": "hi-1",
+  "digits": "ascii",
+  "machine_translated": true,
+  "note": "Machine translated by an AI session (Claude) on 10 December 2026 from en.json. Not yet checked by a native speaker: never send to a real worker until voice/templates/CHECKS.md records a check. Check that workers use the loanwords लाइन and फ्लश, as in ur.json.",
+  "day_names": [
+    "सोमवार",
+    "मंगलवार",
+    "बुधवार",
+    "गुरुवार",
+    "शुक्रवार",
+    "शनिवार",
+    "रविवार"
+  ],
+  "parts": {
+    "greet": "सुप्रभात।",
+    "run_all": "आज, {day}, हर लाइन {run} मिनट चलाएँ।",
+    "run_all_vs": "आज, {day}, हर लाइन {run} मिनट चलाएँ, {current} नहीं।",
+    "run_intro": "आज, {day}:",
+    "run_item": "लाइन {n}, {run} मिनट।",
+    "flush_all_later": "{flush_day} को एक लंबा फ्लश भी करें: हर लाइन पर {flush} मिनट और, ताकि नमक जड़ों से नीचे चला जाए।",
+    "flush_all_today": "आज एक लंबा फ्लश भी करें: हर लाइन पर {flush} मिनट और, ताकि नमक जड़ों से नीचे चला जाए।",
+    "flush_intro_later": "{flush_day} को एक लंबा फ्लश भी करें, ताकि नमक जड़ों से नीचे चला जाए:",
+    "flush_intro_today": "आज एक लंबा फ्लश भी करें, ताकि नमक जड़ों से नीचे चला जाए:",
+    "flush_item": "लाइन {n}, {flush} मिनट और।",
+    "close": "यह सलाह है। फ़ैसला मालिक करेंगे।",
+    "keep_usual": "सुप्रभात। आज अपना रोज़ का समय ही रखें। आज साक़ी के पास कोई नई सलाह नहीं है।",
+    "expert_needed": "सुप्रभात। आज अपना रोज़ का समय ही रखें। कुएँ की रीडिंग किसी जानकार को दिखानी है। मालिक को बता दिया जाएगा।"
+  }
+}

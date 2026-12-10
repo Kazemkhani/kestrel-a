@@ -29,6 +29,8 @@ URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
 SETTINGS = {"stability": 0.6, "similarity_boost": 0.75, "style": 0, "use_speaker_boost": True, "speed": 0.95}
 VOICES = {
     "ur": {"voice_id": "UT6USLtoAlXHj5k4sOLY", "voice_name": "Reva - Warm Urdu Narration"},
+    # Hindi: no voice chosen by ear yet; the Urdu winner reads it through the multilingual model.
+    "hi": {"voice_id": "UT6USLtoAlXHj5k4sOLY", "voice_name": "Reva - Warm Urdu Narration (reading Hindi)"},
     "bn": {"voice_id": "eM84FpDatw6DWP4RF1iB", "voice_name": "Aslam Hasib - Warm, Trust & Professional"},
     "ml": {"voice_id": "ZDJM0nlhLoAeknyir3H0", "voice_name": "Manikandan - Calm Customer Care"},
     "ar": {"voice_id": "cWKuRwIA5GW57OPMLC3A", "voice_name": "Mohammed - Emirati"},

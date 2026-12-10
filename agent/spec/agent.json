@@ -9,6 +9,10 @@
       "voice_id": "UT6USLtoAlXHj5k4sOLY",
       "voice": "Reva - Warm Urdu Narration (winner in brand/saqi-sound/VOICES.md)"
     },
+    "hi": {
+      "voice_id": "UT6USLtoAlXHj5k4sOLY",
+      "voice": "Reva - Warm Urdu Narration, reading Hindi: no Hindi voice chosen by ear yet (10 Dec 2026)"
+    },
     "bn": {
       "voice_id": "eM84FpDatw6DWP4RF1iB",
       "voice": "Aslam Hasib - Warm, Trust & Professional (winner in VOICES.md)"
@@ -22,7 +26,7 @@
       "voice": "Maryam Essa - Kuwaiti Calm & Warm (runner-up in VOICES.md). The winner, Mohammed - Emirati (cWKuRwIA5GW57OPMLC3A), has live moderation, which ElevenLabs refuses for agents (checked 10 Dec 2026)."
     }
   },
-  "_translations": "The first messages in ur, bn, ml and ar are machine translated by Claude on 10 Dec 2026 and not yet checked by a native speaker. Check them before any farm worker hears them.",
+  "_translations": "The first messages in ur, hi, bn, ml and ar are machine translated by Claude on 10 Dec 2026 and not yet checked by a native speaker. Check them before any farm worker hears them.",
   "_models": "LLM claude-haiku-5-5 (fast, multilingual, not Gemini) with low reasoning effort (with none, its planning leaked into speech in a test), backups claude-sonnet-5-5 then gpt-6-luna; TTS eleven_v4_turbo, the v4 model the ElevenLabs docs give for real-time voice agents (10 Dec 2026).",
   "name": "Talk to Saqi",
   "tags": [
@@ -54,7 +58,7 @@
           "language_detection": {
             "type": "system",
             "name": "language_detection",
-            "description": "Call this silently, with no words of your own around it, when the person speaks Urdu, Bengali, Malayalam, Arabic or English and it is not the current language, or asks for one of them.",
+            "description": "Call this silently, with no words of your own around it, when the person speaks Urdu, Hindi, Bengali, Malayalam, Arabic or English and it is not the current language, or asks for one of them.",
             "params": {
               "system_tool_type": "language_detection"
             },
@@ -98,6 +102,16 @@
         "overrides": {
           "agent": {
             "first_message": "السلام علیکم، میں ساقی ہوں، ایک مشینی آواز۔ مجھ سے پوچھیں کہ آج کتنی دیر پانی دینا ہے، اگلا فلش کب ہے، یا آپ کے فارم پر کھجور کے درخت کیسے رہے ہیں۔"
+          },
+          "tts": {
+            "voice_id": "UT6USLtoAlXHj5k4sOLY"
+          }
+        }
+      },
+      "hi": {
+        "overrides": {
+          "agent": {
+            "first_message": "नमस्ते, मैं साक़ी हूँ, एक मशीनी आवाज़। मुझसे पूछिए कि आज कितनी देर पानी देना है, अगला फ्लश कब है, या आपके फ़ार्म पर खजूर के पेड़ कैसे रहे हैं।"
           },
           "tts": {
             "voice_id": "UT6USLtoAlXHj5k4sOLY"

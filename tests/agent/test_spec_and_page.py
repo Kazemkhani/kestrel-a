@@ -65,10 +65,10 @@ def test_the_spec_keeps_the_choices_and_the_rules():
     assert limits == {"agent_concurrency_limit": 2, "daily_limit": 150, "bursting_enabled": False}
     assert not cc["agent"]["prompt"]["llm"].startswith("gemini")
     assert cc["tts"]["model_id"].startswith("eleven_v4")
-    assert set(cc["language_presets"]) == {"ur", "bn", "ml", "ar"}
+    assert set(cc["language_presets"]) == {"ur", "hi", "bn", "ml", "ar"}
     voices = {lang: p["overrides"]["tts"]["voice_id"] for lang, p in cc["language_presets"].items()}
     assert voices["ur"] == "UT6USLtoAlXHj5k4sOLY" and voices["bn"] == "eM84FpDatw6DWP4RF1iB"
-    assert voices["ml"] == "ZDJM0nlhLoAeknyir3H0"
+    assert voices["ml"] == "ZDJM0nlhLoAeknyir3H0" and voices["hi"] == "UT6USLtoAlXHj5k4sOLY"
     assert cc["agent"]["prompt"]["built_in_tools"]["language_detection"]["params"]["system_tool_type"] == \
         "language_detection"
     prompt = (SPEC / "prompt.md").read_text(encoding="utf-8")

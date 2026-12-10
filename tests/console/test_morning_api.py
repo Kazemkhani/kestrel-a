@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from server.app import app
 
-LANGS = ("ur", "bn", "ml", "ar", "en")
+LANGS = ("ur", "hi", "bn", "ml", "ar", "en")
 
 
 def get(monkeypatch, **params):
