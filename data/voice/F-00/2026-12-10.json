@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-10",
+  "farm_code": "F-00",
+  "fixture": true,
+  "lines": {
+    "ar": {
+      "audio": "data/audio/F-00/2026-12-10-ar.mp3",
+      "machine_translated": true,
+      "numbers_match": true,
+      "provider": "ElevenLabs eleven_v4, voice Mohammed - Emirati (machine voice)",
+      "template_checked_by_role": null,
+      "template_version": "ar-1",
+      "text": "صباح الخير. اليوم، الخميس: الخط 1، 185 دقيقة. الخط 2، 180 دقيقة. يوم الجمعة، زيد غسلة وحدة طويلة عشان الملح ينزل تحت الجذور: الخط 1، 290 دقيقة زيادة. الخط 2، 280 دقيقة زيادة. هذي نصيحة. والقرار لصاحب المزرعة.",
+      "text_hash": "3547bc07c4b847f7855e9f2081da9226"
+    },
+    "bn": {
+      "audio": "data/audio/F-00/2026-12-10-bn.mp3",
+      "machine_translated": true,
+      "numbers_match": true,
+      "provider": "ElevenLabs eleven_v4, voice Aslam Hasib - Warm, Trust & Professional (machine voice)",
+      "template_checked_by_role": null,
+      "template_version": "bn-1",
+      "text": "শুভ সকাল। আজ, বৃহস্পতিবার: লাইন 1, 185 মিনিট। লাইন 2, 180 মিনিট। শুক্রবার একবার লম্বা ফ্লাশও দিন, যাতে লবণ শিকড়ের নিচে নেমে যায়: লাইন 1, আরও 290 মিনিট। লাইন 2, আরও 280 মিনিট। এটা পরামর্শ। মালিক সিদ্ধান্ত নেবেন।",
+      "text_hash": "6bc3bca3951e2cd6f1238b05fbcf5999"
+    },
+    "en": {
+      "audio": "data/audio/F-00/2026-12-10-en.mp3",
+      "machine_translated": false,
+      "numbers_match": true,
+      "provider": "ElevenLabs eleven_v4, voice Mohammed - Emirati (reading English) (machine voice)",
+      "template_checked_by_role": "written in English by the team",
+      "template_version": "en-1",
+      "text": "Good morning. Today, Thursday: Line 1, 185 minutes. Line 2, 180 minutes. On Friday, add one long flush to wash the salt below the roots: Line 1, 290 more minutes. Line 2, 280 more minutes. This is advice. The owner decides.",
+      "text_hash": "c66f0b727f0abb881e4ec3409878e066"
+    },
+    "ml": {
+      "audio": "data/audio/F-00/2026-12-10-ml.mp3",
+      "machine_translated": true,
+      "numbers_match": true,
+      "provider": "ElevenLabs eleven_v4, voice Manikandan - Calm Customer Care (machine voice)",
+      "template_checked_by_role": null,
+      "template_version": "ml-1",
+      "text": "സുപ്രഭാതം. ഇന്ന്, വ്യാഴാഴ്ച: ലൈൻ 1, 185 മിനിറ്റ്. ലൈൻ 2, 180 മിനിറ്റ്. വെള്ളിയാഴ്ച ഉപ്പ് വേരുകൾക്ക് താഴേക്ക് പോകാൻ ഒരു നീണ്ട ഫ്ലഷ് കൂടി ചെയ്യുക: ലൈൻ 1, 290 മിനിറ്റ് കൂടി. ലൈൻ 2, 280 മിനിറ്റ് കൂടി. ഇത് ഉപദേശമാണ്. ഉടമയാണ് തീരുമാനിക്കുന്നത്.",
+      "text_hash": "be7ce2a17e5dcf94fcdf9797deeab8c2"
+    },
+    "ur": {
+      "audio": "data/audio/F-00/2026-12-10-ur.mp3",
+      "machine_translated": true,
+      "numbers_match": true,
+      "provider": "ElevenLabs eleven_v4, voice Reva - Warm Urdu Narration (machine voice)",
+      "template_checked_by_role": null,
+      "template_version": "ur-1",
+      "text": "صبح بخیر۔ آج، جمعرات: لائن 1، 185 منٹ۔ لائن 2، 180 منٹ۔ جمعہ کو ایک لمبا فلش بھی کریں، تاکہ نمک جڑوں سے نیچے چلا جائے: لائن 1، 290 منٹ مزید۔ لائن 2، 280 منٹ مزید۔ یہ مشورہ ہے۔ فیصلہ مالک کرے گا۔",
+      "text_hash": "c52ed7efca0c0cf756e63496a1ac4e08"
+    }
+  },
+  "machine_voice": true,
+  "status": "advice"
+}
