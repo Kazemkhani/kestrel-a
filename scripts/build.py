@@ -1,6 +1,6 @@
 """G5 build: the site folder and the single network-off file.
 
-Copies web/ (as the site root), data/, vendor/, console/ and room/ into a fresh dist/site/, writes
+Copies web/ (as the site root), data/, cluster/ (the real Mezaira'a cluster bundle), vendor/, console/ and room/ into a fresh dist/site/, writes
 dist/site/version.json (commit, built_at in UAE time, fixture from data/meta.json), and
 writes the single offline file dist/saqi-offline.html.
 
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITE = DIST / "site"
 OFFLINE = DIST / "saqi-offline.html"
-COPY = ("web", "data", "vendor", "console", "room")
+COPY = ("web", "data", "cluster", "vendor", "console", "room")
 UAE = timezone(timedelta(hours=4))
 BAND = "STAND-IN DATA, NOT A RESULT"
 FOOTER = ("Student prototype for the Tatweer Hackathon, Edition 2. "

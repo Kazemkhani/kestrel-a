@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="saqi-bundle" content="cluster/meta.json" />
+    <link rel="icon" href="data:," />
+    <title>Saqi: Liwa farm map, Mezaira'a cluster</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans";
+        src: url("../vendor/noto-sans-5.1.1/noto-sans-latin-400-normal.woff2")
+          format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Noto Sans";
+        src: url("../vendor/noto-sans-5.1.1/noto-sans-latin-500-normal.woff2")
+          format("woff2");
+        font-weight: 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Noto Sans";
+        src: url("../vendor/noto-sans-5.1.1/noto-sans-latin-700-normal.woff2")
+          format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+      :root {
+        --paper: #f7f3ec;
+        --deep: #193f38;
+        --steady: #486e4e;
+        --slipping: #9c5e2e;
+        --lost: #193f38;
+        --teal: #146d69;
+        --line: #d9d1c3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--deep);
+        font:
+          400 17px/1.6 "Noto Sans",
+          sans-serif;
+      }
+      .band {
+        background: #7a1f1f;
+        color: #fff;
+        font:
+          700 16px/1.4 "Noto Sans",
+          sans-serif;
+        padding: 8px 12px;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.2;
+        margin: 20px 0 4px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0 0 8px;
+      }
+      .caption {
+        font:
+          500 14px/1.5 "Noto Sans",
+          sans-serif;
+      }
+      .vigour-line {
+        font-weight: 700;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 20px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+      }
+      #map svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 4px;
+      }
+      #map image {
+        image-rendering: pixelated;
+      }
+      .cell {
+        cursor: pointer;
+        stroke: var(--paper);
+        stroke-width: 0.25;
+      }
+      .cell:hover,
+      .cell:focus {
+        stroke: #fff;
+        stroke-width: 0.9;
+        outline: none;
+      }
+      .cell.selected {
+        stroke: #fff;
+        stroke-width: 1.1;
+      }
+      .cell.not_enough_data {
+        fill: transparent;
+        stroke: var(--paper);
+        stroke-width: 0.4;
+        stroke-dasharray: 0.8 0.6;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        margin: 10px 0;
+      }
+      .controls button {
+        font:
+          500 14px "Noto Sans",
+          sans-serif;
+        color: var(--deep);
+        background: var(--paper);
+        border: 1px solid var(--deep);
+        border-radius: 16px;
+        padding: 4px 12px;
+        cursor: pointer;
+      }
+      .controls button[aria-pressed="true"] {
+        background: var(--deep);
+        color: var(--paper);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        list-style: none;
+        padding: 0;
+        margin: 8px 0;
+        font:
+          500 14px "Noto Sans",
+          sans-serif;
+      }
+      .chip {
+        display: inline-block;
+        padding: 1px 10px;
+        border-radius: 12px;
+        color: var(--paper);
+        font-weight: 700;
+      }
+      .chip.steady {
+        background: var(--steady);
+      }
+      .chip.slipping {
+        background: var(--slipping);
+      }
+      .chip.lost {
+        background: var(--lost);
+      }
+      .chip.not_enough_data {
+        background: transparent;
+        color: var(--deep);
+        border: 1px dashed var(--deep);
+      }
+      .counts {
+        font-size: 17px;
+        margin: 8px 0 2px;
+      }
+      #chart svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .credits {
+        font:
+          400 14px/1.5 "Noto Sans",
+          sans-serif;
+        margin-top: 8px;
+      }
+      footer {
+        font-size: 14px;
+        padding-top: 20px;
+        padding-bottom: 24px;
+      }
+      table.lost-years {
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      table.lost-years td {
+        padding: 1px 6px 1px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="band"></div>
+    <header>
+      <h1>Liwa farm map: the Mezaira'a cluster</h1>
+      <p class="caption">
+        About 3 km west of Mezaira'a, Liwa. Every square is a 90 m cell where
+        Landsat once saw palm cover, with its palm vigour every year since 1986.
+        Tap a cell to see its forty years.
+      </p>
+      <p class="caption vigour-line">
+        Palm vigour from Landsat (satellite), not a salt measurement.
+      </p>
+    </header>
+    <main data-test="cluster-map">
+      <div class="layout">
+        <section class="panel" id="map-panel">
+          <div class="controls" role="group" aria-label="Background image year">
+            <span class="caption">Background:</span>
+            <button type="button" data-year="2025" aria-pressed="true">
+              2025
+            </button>
+            <button type="button" data-year="2000" aria-pressed="false">
+              2000
+            </button>
+          </div>
+          <div
+            id="map"
+            aria-label="Map of the Mezaira'a cluster, cells coloured by their 2025 label"
+          ></div>
+          <ul class="legend" id="legend"></ul>
+          <p class="counts" id="counts"></p>
+          <p class="caption" id="counts-note"></p>
+          <p class="credits" id="credits"></p>
+        </section>
+        <section class="panel" id="cell-panel" aria-live="polite">
+          <h2 id="cell-title">Tap a cell</h2>
+          <p id="cell-label" class="caption">
+            Its forty-year palm vigour appears here, with the bare-sand level of
+            each year for comparison.
+          </p>
+          <div id="chart"></div>
+          <p id="cell-note" class="caption"></p>
+          <h2 style="margin-top: 16px">Cells lost, by year</h2>
+          <p class="caption">
+            The lost year is the first year of the run of bare years that lasts
+            to 2025. A cell can hold one plot's palms or parts of two.
+          </p>
+          <table class="lost-years" id="lost-years"></table>
+          <h2 style="margin-top: 16px">Desk backtest, first version</h2>
+          <p id="backtest" class="caption"></p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      Student prototype for the Tatweer Hackathon, Edition 2. Not a service of
+      any government body, the festival or the sponsor. A label describes palm
+      vigour on a cell, never why it changed: the owner knows why. Cells are
+      anonymous and are not farm boundaries.
+    </footer>
+    <script>
+      (function () {
+        "use strict";
+        var STATE_WORDS = {
+          steady: "Steady",
+          slipping: "Slipping",
+          lost: "Lost",
+          not_enough_data: "No label",
+        };
+        var STATE_COLOURS = {
+          steady: "#486E4E",
+          slipping: "#9C5E2E",
+          lost: "#193F38",
+          not_enough_data: "#F7F3EC",
+        };
+        var BASE = "../cluster/";
+        var NS = "http://www.w3.org/2000/svg";
+
+        function get(name) {
+          var assets = window.SAQI_ASSETS || {};
+          var url = assets["cluster/" + name] || BASE + name;
+          return fetch(url).then(function (r) {
+            if (!r.ok) throw new Error(name + ": HTTP " + r.status);
+            return r.json();
+          });
+        }
+        function el(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          Object.keys(attrs || {}).forEach(function (k) {
+            e.setAttribute(k, attrs[k]);
+          });
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function text(id, value) {
+          document.getElementById(id).textContent = value;
+        }
+
+        Promise.all(
+          [
+            "meta.json",
+            "place.json",
+            "vigour.json",
+            "summary.json",
+            "evidence.json",
+            "backgrounds.json",
+          ].map(get),
+        )
+          .then(function (d) {
+            draw(d[0], d[1], d[2], d[3], d[4], d[5]);
+          })
+          .catch(function (err) {
+            text("cell-title", "The map data could not be read");
+            text("cell-label", String(err));
+          });
+
+        function draw(meta, place, vigour, summary, evidence, backgrounds) {
+          if (meta.fixture) {
+            var band = document.getElementById("band");
+            band.className = "band";
+            band.setAttribute("data-test", "standin-band");
+            band.textContent = "STAND-IN DATA, NOT A RESULT";
+          }
+          var g = place.grid;
+          var w = g.cols * 3,
+            h = g.rows * 3;
+          var svg = el(
+            "svg",
+            { viewBox: "0 0 " + w + " " + h, role: "img" },
+            document.getElementById("map"),
+          );
+          var bg = el(
+            "image",
+            {
+              x: 0,
+              y: 0,
+              width: w,
+              height: h,
+              href: BASE + "background-2025.png",
+              preserveAspectRatio: "none",
+            },
+            svg,
+          );
+          var byId = {};
+          vigour.plots.forEach(function (p) {
+            byId[p.plot_id] = p;
+          });
+          var selected = null;
+          place.plots.forEach(function (c) {
+            var v = byId[c.plot_id];
+            var state = v.label.state;
+            var r = el(
+              "rect",
+              {
+                x: c.col * 3,
+                y: c.row * 3,
+                width: 3,
+                height: 3,
+                class: "cell " + state,
+                fill: STATE_COLOURS[state],
+                "fill-opacity": state === "not_enough_data" ? 0 : 0.85,
+                tabindex: 0,
+                role: "button",
+                "data-cell": c.plot_id,
+                "aria-label": c.plot_id + ": " + STATE_WORDS[state],
+              },
+              svg,
+            );
+            function pick() {
+              if (selected) selected.classList.remove("selected");
+              selected = r;
+              r.classList.add("selected");
+              showCell(v, vigour);
+            }
+            r.addEventListener("click", pick);
+            r.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                pick();
+              }
+            });
+          });
+
+          // Background year buttons.
+          var buttons = document.querySelectorAll(".controls button");
+          function credits(year) {
+            var b = backgrounds.images[year];
+            var lines = meta.sources.map(function (s) {
+              return s.credit_line;
+            });
+            text(
+              "credits",
+              "Background: " +
+                b.credit_line +
+                ", " +
+                b.date +
+                " (true colour, display stretch). Data: " +
+                lines.join(". ") +
+                ".",
+            );
+          }
+          buttons.forEach(function (b) {
+            b.addEventListener("click", function () {
+              buttons.forEach(function (o) {
+                o.setAttribute("aria-pressed", o === b ? "true" : "false");
+              });
+              bg.setAttribute(
+                "href",
+                BASE + "background-" + b.dataset.year + ".png",
+              );
+              credits(b.dataset.year);
+            });
+          });
+          credits("2025");
+
+          // Legend and counts.
+          var heads = {};
+          summary.headlines.forEach(function (x) {
+            heads[x.id] = x;
+          });
+          var legend = document.getElementById("legend");
+          [
+            ["steady", "steady_2025"],
+            ["slipping", "slipping_2025"],
+            ["lost", "lost_2025"],
+            ["not_enough_data", "no_label_2025"],
+          ].forEach(function (pair) {
+            var li = document.createElement("li");
+            var chip = document.createElement("span");
+            chip.className = "chip " + pair[0];
+            chip.textContent = STATE_WORDS[pair[0]];
+            li.appendChild(chip);
+            li.appendChild(
+              document.createTextNode(" " + heads[pair[1]].value + " cells"),
+            );
+            legend.appendChild(li);
+          });
+          text(
+            "counts",
+            heads.cells.value +
+              " cells of 90 m (" +
+              heads.cells_area_km2.value +
+              " square kilometres). Labels for 2025: " +
+              heads.steady_2025.value +
+              " steady, " +
+              heads.slipping_2025.value +
+              " slipping, " +
+              heads.lost_2025.value +
+              " lost, " +
+              heads.no_label_2025.value +
+              " with no label.",
+          );
+          text("counts-note", "estimate: " + heads.cells.assumption + ".");
+
+          // Lost by year.
+          var lb = summary.lost_by_year;
+          var table = document.getElementById("lost-years");
+          var max = Math.max.apply(null, lb.values);
+          lb.years.forEach(function (y, i) {
+            if (!lb.values[i]) return;
+            var tr = table.insertRow();
+            tr.insertCell().textContent = y;
+            tr.insertCell().textContent = lb.values[i];
+            var bar = tr.insertCell();
+            var s = el(
+              "svg",
+              { width: 160, height: 12, "aria-hidden": "true" },
+              bar,
+            );
+            el(
+              "rect",
+              {
+                x: 0,
+                y: 2,
+                height: 9,
+                width: (lb.values[i] / max) * 156,
+                fill: "#193F38",
+              },
+              s,
+            );
+          });
+
+          // Backtest in words, from the numbers in evidence.json.
+          var bt = evidence.backtest.rules.slipping_v1;
+          var simple = evidence.backtest.rules.lower_than_last_year;
+          var lost = bt.caught.value + bt.missed.value + bt.not_testable.value;
+          var steadyNow = bt.false_alarm.value + bt.quiet_and_steady.value;
+          text(
+            "backtest",
+            "Of " +
+              lost +
+              " cells lost by 2025, the slipping flag fired before the loss on " +
+              bt.caught.value +
+              " (first flag a median of " +
+              bt.lead_years_median.value +
+              " years before the loss, range " +
+              bt.lead_years_range.join(" to ") +
+              "; counted from the start of the last unbroken run of flags, a median of " +
+              bt.lead_years_final_run_median.value +
+              " years, range " +
+              bt.lead_years_final_run_range.join(" to ") +
+              ") and never fired on " +
+              bt.missed.value +
+              ". Of " +
+              steadyNow +
+              " cells steady in 2025, " +
+              bt.false_alarm.value +
+              " were flagged slipping at some time (false alarms). " +
+              bt.still_slipping.value +
+              " cells are slipping now; nobody knows yet whether they will be lost. The simpler rule “vigour lower than the year before” fires on " +
+              simple.false_alarm.value +
+              " of the " +
+              steadyNow +
+              " steady cells. estimate: " +
+              bt.caught.assumption +
+              ". " +
+              evidence.cautions[0],
+          );
+        }
+
+        function showCell(v, vigour) {
+          var s = v.series;
+          var lab = v.label;
+          text(
+            "cell-title",
+            v.plot_id +
+              ": " +
+              STATE_WORDS[lab.state] +
+              (lab.since_year ? " since " + lab.since_year : ""),
+          );
+          text(
+            "cell-label",
+            "Rule " + lab.rule_version + ": " + lab.reason + ".",
+          );
+          var nulls = s.values.filter(function (x) {
+            return x === null;
+          }).length;
+          text(
+            "cell-note",
+            "Each point: the median of that year's clear Landsat views of the cell (measured, NDVI, no unit). " +
+              "Dashed line: the bare-sand level of that year. " +
+              (nulls
+                ? nulls + " years with too few clear views have no point. "
+                : "") +
+              vigour.screen_line +
+              ".",
+          );
+          var box = document.getElementById("chart");
+          box.innerHTML = "";
+          var W = 520,
+            H = 300,
+            L = 46,
+            R = 12,
+            T = 14,
+            B = 34;
+          var svg = el(
+            "svg",
+            {
+              viewBox: "0 0 " + W + " " + H,
+              role: "img",
+              "aria-label": "Palm vigour of " + v.plot_id + " by year",
+            },
+            box,
+          );
+          var years = s.years,
+            bare = vigour.bare_sand_level.values;
+          var vals = s.values.concat(bare).filter(function (x) {
+            return x !== null;
+          });
+          var y1 = Math.ceil((Math.max.apply(null, vals) + 0.02) * 10) / 10,
+            y0 = 0;
+          var x0 = 1985,
+            x1 = years[years.length - 1];
+          function px(y) {
+            return L + ((y - x0) / (x1 - x0)) * (W - L - R);
+          }
+          function py(v) {
+            return T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+          }
+          for (var t = 0; t <= y1 + 1e-9; t += 0.1) {
+            el(
+              "line",
+              { x1: L, x2: W - R, y1: py(t), y2: py(t), stroke: "#e6dfd2" },
+              svg,
+            );
+            el(
+              "text",
+              {
+                x: L - 6,
+                y: py(t) + 4,
+                "font-size": 12,
+                "text-anchor": "end",
+                fill: "#193F38",
+              },
+              svg,
+            ).textContent = t.toFixed(1);
+          }
+          [1990, 2000, 2010, 2020].forEach(function (yr) {
+            el(
+              "text",
+              {
+                x: px(yr),
+                y: H - 12,
+                "font-size": 12,
+                "text-anchor": "middle",
+                fill: "#193F38",
+              },
+              svg,
+            ).textContent = yr;
+          });
+          function path(series, attrs) {
+            var d = "",
+              pen = false;
+            series.forEach(function (val, i) {
+              if (val === null || years[i] < x0) {
+                pen = false;
+                return;
+              }
+              d +=
+                (pen ? "L" : "M") +
+                px(years[i]).toFixed(1) +
+                " " +
+                py(val).toFixed(1);
+              pen = true;
+            });
+            attrs.d = d;
+            attrs.fill = "none";
+            return el("path", attrs, svg);
+          }
+          path(bare, {
+            stroke: "#CA824B",
+            "stroke-width": 2,
+            "stroke-dasharray": "5 4",
+          });
+          var colour =
+            lab.state === "not_enough_data"
+              ? "#146D69"
+              : STATE_COLOURS[lab.state];
+          path(s.values, { stroke: colour, "stroke-width": 2.5 });
+          s.values.forEach(function (val, i) {
+            if (val !== null && years[i] >= x0)
+              el(
+                "circle",
+                { cx: px(years[i]), cy: py(val), r: 2.6, fill: colour },
+                svg,
+              );
+          });
+          if (lab.since_year && lab.state !== "steady") {
+            var x = px(lab.since_year);
+            el(
+              "line",
+              {
+                x1: x,
+                x2: x,
+                y1: T,
+                y2: H - B,
+                stroke: colour,
+                "stroke-dasharray": "2 3",
+              },
+              svg,
+            );
+            el(
+              "text",
+              { x: x + 4, y: T + 12, "font-size": 12, fill: colour },
+              svg,
+            ).textContent =
+              (lab.state === "lost" ? "lost " : "slipping since ") +
+              lab.since_year;
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

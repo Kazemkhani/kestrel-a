@@ -3,7 +3,8 @@
 Starts the server with OFFLINE=1 on a free port, opens every route in scripts/routes.txt at
 1280x720 and 390x844, and fails on any console error, any failed request or any request to
 an outside address (which is blocked). On HTML pages it checks that "STAND-IN DATA, NOT A
-RESULT" is visible when data/meta.json says "fixture": true and absent when it says false.
+RESULT" is visible when data/meta.json says "fixture": true and absent when it says false
+(or, for a page with <meta name="saqi-bundle">, when the bundle it names says so).
 Screenshots go to var/screens/ (gitignored) for a person to open.
 
 Prints "SMOKE OK: <routes> routes at 2 sizes" or "SMOKE FAIL: ..." lines and exits 1.
@@ -46,6 +47,16 @@ def wait_up(base: str, proc: subprocess.Popen) -> bool:
     return False
 
 
+def bundle_fixture(page, default: bool) -> bool:
+    """A page that reads another bundle than data/ names its meta.json in <meta name="saqi-bundle">;
+    the band rule then follows that bundle's fixture flag (for example /map/ reads cluster/, fixture false)."""
+    ref = page.locator('meta[name="saqi-bundle"]')
+    if ref.count() == 0:
+        return default
+    path = ROOT / ref.first.get_attribute("content").lstrip("/").replace("/", os.sep)
+    return json.loads(path.read_text(encoding="utf-8")).get("fixture") is True
+
+
 def main() -> int:
     routes = [r.strip() for r in (ROOT / "scripts" / "routes.txt").read_text().splitlines()
               if r.strip() and not r.startswith("#")]
@@ -83,9 +94,10 @@ def main() -> int:
                     ctype = (resp.headers.get("content-type", "") if resp else "")
                     if "text/html" in ctype:
                         band = page.get_by_text(BAND, exact=False)
-                        if fixture and not (band.count() > 0 and band.first.is_visible()):
+                        page_fixture = bundle_fixture(page, fixture)
+                        if page_fixture and not (band.count() > 0 and band.first.is_visible()):
                             problems.append("stand-in band not visible on a fixture bundle")
-                        if not fixture and band.count() > 0:
+                        if not page_fixture and band.count() > 0:
                             problems.append("stand-in band shown on a real bundle")
                     name = (route.strip("/").replace("/", "_") or "root") + f"-{w}x{h}.png"
                     # Screenshots are for a person to look at, not a pass condition. Chromium on this Mac

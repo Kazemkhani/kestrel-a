@@ -41,7 +41,8 @@ g1_guard() { need scripts/guard.py && "${PY[@]}" scripts/guard.py; }
 g2_contract() {
   need contract/check.py &&
     "${PY[@]}" contract/check.py data/ &&
-    "${PY[@]}" contract/check.py fixtures/bundle/
+    "${PY[@]}" contract/check.py fixtures/bundle/ &&
+    "${PY[@]}" contract/check.py cluster/
 }
 
 g3_units() {
