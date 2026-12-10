@@ -4,7 +4,7 @@
 
 Verified (with proof):
 
-- the saqi clone: `pwd` -> /Users/amirclaw/work/tatweer-build/saqi
+- the saqi clone: `pwd` -> ~/work/tatweer-build/saqi
 - tests: `uv run pytest -q` -> 21 passed in 0.37s (14 contract checker tests, 1 server health test, 6 stand-in tests)
 - contract tests watched failing first against an empty checker: `uv run pytest -q tests/contract` -> 13 failed, 1 passed; then 14 passed with the real checker
 - `uv run python contract/check.py fixtures/bundle/` -> CONTRACT OK: 8 files, fixture=true
