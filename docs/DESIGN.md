@@ -1,50 +1,86 @@
 # Saqi design
 
-A calm, grown-up product with a handmade clay world as its pictures. Written first, before the design pass of 10 December 2026; Silah follows the same rules (its `docs/DESIGN.md`).
+A calm, confident product with a handmade clay world as its pictures, told as a story you scroll. This file is how the doctrine (`docs/DESIGN-DOCTRINE.md`) is applied in this repository. Rewritten on 10 December 2026 for the immersive pass; Silah follows the same rules (its `docs/DESIGN.md`).
 
 ## Principles
 
-1. **One main action per screen.** Home: Talk to Saqi. Card: read it, or print it. Talk: the call button. Map: tap a cell.
-2. **Arabic and English are equal.** Same size, same weight class, same place on the page; Arabic gets one step more size and line height (18 px, 1.8). Right to left is set on the element (`lang="ar" dir="rtl"`), never faked with alignment.
-3. **Big, quiet, readable.** Body 17 px, line height 1.6, measure under 68 characters. Tap targets 48 px (44 px at the very least).
-4. **Never alarm, never guess.** Every honesty line stays where it was: the stand-in band, "not a salt measurement", machine-translated notes, estimate lines, the student-prototype footer.
+1. **One idea per screen, one main action.** Home: Talk to Saqi (a dock under the thumb on a phone, a pill in the header on a laptop, one big button at the end). Card: read it, or print it. Talk: the call button. Map: tap a square.
+2. **Show, don't write.** A number, a moving grid, a voice message that plays: never a paragraph that could be one of those.
+3. **Arabic and English are equal.** Every string is written in both (`data-l="en"`, `data-l="ar"`); the header switches language and remembers it (`?lang=`, then the last choice). Right to left is set on `<html>` with `dir="rtl"`; layouts use logical properties. The farm card renders its language on the server.
+4. **Honesty in one calm place.** The stand-in band stays on whatever shows invented data. Every other honesty note (machine translation, "not a salt measurement", "Saqi advises. The owner decides.", machine voice, sources) lives in the page's About panel, a bottom sheet on a phone. Estimate labels stay beside their numbers on the card.
 
 ## Colour (the kit, exactly)
 
-| Token        | Hex              | Use                                                    |
-| ------------ | ---------------- | ------------------------------------------------------ |
-| Paper        | #F7F3EC          | Every background                                       |
-| Paper raised | #FCFAF6          | Surfaces that sit on Paper (Paper with a little white) |
-| Deep Palm    | #193F38          | Text; the stand-in band                                |
-| Saqi Teal    | #146D69          | The one accent: links, the main button, the symbol     |
-| Frond Green  | #486E4E          | Steady (data only)                                     |
-| Liwa Sand    | #CA824B          | The symbol's dots and shapes; never text               |
-| Sand Ink     | #9C5E2E          | Slipping (data only), and sand that carries words      |
-| Soft text    | Deep Palm at 74% | Captions and notes (6:1 on Paper)                      |
-| Hairline     | Deep Palm at 12% | Dividers and frames                                    |
-
-One accent per screen: Saqi Teal. The state colours on the map and the card are data, not accents, and always come with their word.
+| Token        | Hex     | Use                                                                    |
+| ------------ | ------- | ---------------------------------------------------------------------- |
+| Paper        | #F7F3EC | Every background                                                       |
+| Paper raised | #FCFAF6 | Surfaces on Paper                                                      |
+| Sand pale    | #ECE1CF | One quiet section background (the water)                               |
+| Deep Palm    | #193F38 | Text; the stand-in band; the AI section                                |
+| Saqi Teal    | #146D69 | The one accent: buttons, links, the symbol, the call to action section |
+| Frond Green  | #486E4E | Steady, and palms on the forty-year grid (data only)                   |
+| Liwa Sand    | #CA824B | The symbol's dots, the drops; never text                               |
+| Sand Ink     | #9C5E2E | Slipping, lost counts, sand that carries words                         |
 
 ## Type
 
-Noto Sans and Noto Sans Arabic, served from this site. Display 40 px (32 px on a phone), heading 22 to 24 px, body 17 px, caption 14 px; Arabic one step larger. The names Saqi and ساقي are always the drawn lockup from the brand kit (`web/brand/`), never typed in a font.
+| Role    | Face                                 | Size (phone to laptop)         |
+| ------- | ------------------------------------ | ------------------------------ |
+| Hero    | Baloo Bhaijaan 2, 800                | 40 to 88 px                    |
+| Display | Baloo Bhaijaan 2, 800                | 34 to 64 px                    |
+| Title   | Baloo Bhaijaan 2, 800                | 26 to 40 px                    |
+| Body    | Noto Sans 400 / Noto Sans Arabic 400 | 17 px (Arabic line height 1.8) |
+| Caption | Noto Sans 500                        | 13 to 14 px                    |
 
-## Shape and depth
-
-Corners: 12 px on controls, 16 px on surfaces, 20 px on pictures. One soft shadow, used only on raised surfaces: `0 12px 32px -16px rgba(25, 63, 56, 0.28)`. No gradients, no gloss, no dashed boxes, no pill badges, no numbered circles, no emoji, no icon sets.
-
-## Pictures
-
-The stills from our claymation films are the illustration language: Imran at the valve (home), Imran on the phone listening (/talk). At most one picture a screen, cropped to its subject, with a short caption saying it is a still from our clay film. WebP, two widths in `srcset`, `width` and `height` set, lazy-loaded when below the first screen. The card and the map carry no picture: the chart and the map are the pictures there.
+**Why Baloo Bhaijaan 2.** We set six candidates that cover Latin and Arabic on Google Fonts (Readex Pro, Rubik, Alexandria, Baloo Bhaijaan 2, El Messiri, Cairo, with Lemonada and Marhey as outliers) beside the drawn lockup at phone size and chose by eye. Baloo Bhaijaan 2 is the only one whose Latin has the wordmark's heavy, rounded strokes and curled terminals (its a and t echo the drawn a and i), and whose Arabic is a soft rounded naskh that sits beside the drawn ساقي without fighting it. Rubik was close but reads technical; Readex Pro and Alexandria are geometric and cold beside the brush; Lemonada and Marhey are louder than the mark. Licence: SIL Open Font License 1.1, files in `vendor/baloo-bhaijaan-2-5.3.1/`, served at `/card/assets/display-*.woff2`. The names Saqi and ساقي are still always the drawn lockup, never set in a font.
 
 ## Motion
 
-On twos, at 12 frames a second, as in the brand guide: each pose held, then stepped. Only for the symbol's arrival on the home page (2.4 s, once, never looping) and the live call on /talk. The arrival is silent; its ElevenLabs sounds load and play only after a tap on "Play with sound". With `prefers-reduced-motion`, everything appears complete and still.
+One small token set in `web/s/saqi.css`, used everywhere:
+
+| Token          | Value                            | Use                                                                       |
+| -------------- | -------------------------------- | ------------------------------------------------------------------------- |
+| `--frame`      | 83.333 ms                        | The brand's beat: twelve frames a second, animated on twos                |
+| `--ease-step`  | `steps(5, end)`                  | Key moments arrive in five held poses (headlines, the minutes, the drops) |
+| `--ease-out`   | `cubic-bezier(0.22, 1, 0.36, 1)` | Everything else settles                                                   |
+| `--dur-press`  | 140 ms                           | Touch feedback (every button scales to 0.97)                              |
+| `--dur-ui`     | 280 ms                           | Controls, the page leaving                                                |
+| `--dur-step`   | 416 ms                           | Five frames on twos                                                       |
+| `--dur-reveal` | 720 ms                           | Content arriving, the page arriving, the About sheet                      |
+
+- **The symbol** arrives on twos as in the brand guide (2.4 s, once). Its ElevenLabs sounds load and play only after a tap on the qaf.
+- **Scroll scenes** pin with CSS `position: sticky`, so a phone scrolls natively; GSAP ScrollTrigger turns scroll into progress (the forty-year grid, the phone and its minutes, the farm card sliding in). No scroll hijacking, no smooth-scroll library.
+- **Page transitions** are cross-document View Transitions: the header stays, the page fades and rises. Browsers without them simply navigate.
+- **Reduced motion**: every scene shows its final state, nothing pins, nothing moves, transitions are off.
+
+## The home page, screen by screen
+
+| Screen     | One idea                                                                               | What moves                                                                                                                                               |
+| ---------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| a. Hero    | How long to water today, in your own language                                          | The qaf assembles; a tap plays it with sound                                                                                                             |
+| b. Loss    | Forty years of the 263 real squares near Mezaira'a                                     | Scroll scrubs 1986 to 2025: squares green, then sand; the lost count climbs to 76; C-143 is ringed                                                       |
+| Verdict    | 76 of 263 palm squares are gone                                                        | The number counts up on twos                                                                                                                             |
+| Water      | Pumped about 20 times faster than rain refills it (EAD)                                | Twenty drops fall, one returns                                                                                                                           |
+| Salt       | Salt builds slowly; 50% yield cut; 8,000 farms across the emirate (EAD)                | A still from the film                                                                                                                                    |
+| c. Product | One voice message, line by line                                                        | The phone rises, the minutes arrive; press play and the recorded morning line (five languages) lights each minute as it is said; the farm card slides in |
+| d. AI      | Where the AI is: the voice agent listens and speaks; the calculator gives every number | The five language names cycle                                                                                                                            |
+| e. Why     | UAE Water Security Strategy 2036: 21% less demand; 84% of groundwater to farms         | Cards arrive                                                                                                                                             |
+| f. Call    | Ask Saqi how long to water today                                                       | One big qaf button with a breathing ring                                                                                                                 |
+
+The grid's data is `web/story/cells.json`, rebuilt from `cluster/` by `scripts/story_data.py` (a test fails if it is stale). The voice clips in `web/story/voice/` are the recorded ElevenLabs morning lines from `data/audio/F-00/`, re-encoded at 48 kbit/s mono for the web; the minute cues come from the pauses in each clip.
+
+## Shape and depth
+
+Corners: 12 px on controls, 16 px on surfaces, 20 px on pictures, 32 px on the phone. One soft shadow and one lifted shadow. No gradients except the dock's fade to Paper, no gloss, no emoji, no icon sets (the few glyphs are drawn inline).
+
+## Pictures
+
+Stills from our clay films, one a screen at most, captioned as stills: Imran listening (the AI section and /talk), the salt-crusted palm (the salt screen), Abu Saeed with his card (the farm card preview). WebP, two widths, sizes set, lazy below the first screen. The map and the card's chart are their own pictures.
 
 ## Weight
 
-Under 600 KB a page on first load, map tiles aside, for a cheap Android phone on 4G. The voice library on /talk (about 1 MB) loads only when the visitor reaches for the call button.
+Under 600 KB a page on first load, map tiles aside. The home page loads GSAP and ScrollTrigger (about 46 KB compressed); the voice clips (about 130 KB each) load only when a visitor presses play; the /talk voice library only when the visitor reaches for the call button.
 
 ## Checks
 
-`tests/web/test_design.py` opens every page at 390 x 844 and 1440 x 900, saves the screenshots to `var/screens/design/`, checks no sideways scroll, tap targets, picture sizes and page weight, and on macOS compares each screenshot with the reference in `tests/web/screens/`.
+`tests/web/test_design.py` opens every page at 390 x 844 and 1440 x 900, saves screenshots to `var/screens/design/`, checks no sideways scroll, tap targets of 44 px, picture sizes, page weight and the honesty lines, and on macOS compares with the references in `tests/web/screens/` (`SAQI_UPDATE_SCREENS=1` after a deliberate change). `tests/web/test_home.py` and `tests/web/test_shared.py` hold the story's words, sources, data and the shared layer.

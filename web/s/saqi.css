@@ -1,0 +1,645 @@
+/* Saqi: the shared design layer for every page (docs/DESIGN.md, docs/DESIGN-DOCTRINE.md).
+   Tokens from the brand kit, the display face, the header, the About panel, buttons, motion and page transitions.
+   One accent per screen: Saqi Teal. State colours are data and always come with their word. */
+
+/* ---------------------------------------------------------------- fonts (served from this site) */
+@font-face {
+  font-family: "Noto Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-arabic-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/card/assets/noto-sans-arabic-600.woff2") format("woff2");
+}
+/* The display face: Baloo Bhaijaan 2, chosen to echo the drawn wordmark (rounded, heavy, a little handmade). */
+@font-face {
+  font-family: "Saqi Display";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/card/assets/display-latin-700.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Saqi Display";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/card/assets/display-latin-800.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Saqi Display";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/card/assets/display-arabic-700.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF,
+    U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Saqi Display";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/card/assets/display-arabic-800.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF,
+    U+FE70-FE74, U+FE76-FEFC;
+}
+
+/* ---------------------------------------------------------------- tokens */
+:root {
+  --paper: #f7f3ec;
+  --raised: #fcfaf6;
+  --sand-pale: #ece1cf;
+  --deep: #193f38;
+  --teal: #146d69;
+  --teal-press: #0f5753;
+  --frond: #486e4e;
+  --sand: #ca824b;
+  --sand-ink: #9c5e2e;
+  --soft: rgba(25, 63, 56, 0.74);
+  --line: rgba(25, 63, 56, 0.12);
+  --on-deep-soft: rgba(247, 243, 236, 0.8);
+  --shadow: 0 12px 32px -16px rgba(25, 63, 56, 0.28);
+  --shadow-lift: 0 24px 48px -24px rgba(25, 63, 56, 0.45);
+
+  --display:
+    "Saqi Display", "Noto Sans", "Noto Sans Arabic", system-ui, sans-serif;
+  --body: "Noto Sans", "Noto Sans Arabic", system-ui, sans-serif;
+  --body-ar: "Noto Sans Arabic", "Noto Sans", system-ui, sans-serif;
+
+  /* Type: phone first, the desktop is the enlargement. */
+  --t-hero: clamp(40px, 10.5vw, 88px);
+  --t-display: clamp(34px, 8.4vw, 64px);
+  --t-title: clamp(26px, 5.6vw, 40px);
+  --t-sub: 21px;
+  --t-body: 17px;
+  --t-caption: 14px;
+
+  /* Motion: one small set, used everywhere. The brand's own rhythm is on twos (12 frames a second). */
+  --frame: 83.333ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-press: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --ease-step: steps(
+    5,
+    end
+  ); /* five held poses: the handmade arrival of a key moment */
+  --dur-press: 140ms;
+  --dur-ui: 280ms;
+  --dur-step: 416ms; /* five frames on twos */
+  --dur-reveal: 720ms;
+
+  --r-control: 12px;
+  --r-surface: 16px;
+  --r-picture: 20px;
+  --head-h: 60px;
+  --gutter: 16px;
+}
+
+/* ---------------------------------------------------------------- base */
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--head-h);
+}
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--deep);
+}
+body {
+  font: 400 var(--t-body) / 1.6 var(--body);
+  -webkit-tap-highlight-color: transparent;
+}
+:lang(ar) {
+  font-family: var(--body-ar);
+  line-height: 1.8;
+}
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1:lang(ar),
+h2:lang(ar),
+h3:lang(ar),
+.display:lang(ar),
+:lang(ar) > .display,
+[lang="ar"] h1,
+[lang="ar"] h2,
+[lang="ar"] h3 {
+  font-family: var(--display);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+p {
+  margin: 0;
+}
+a {
+  color: var(--teal);
+}
+img {
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.caption,
+.src {
+  font: 500 var(--t-caption) / 1.5 var(--body);
+  color: var(--soft);
+}
+.src a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.eyebrow {
+  font: 700 13px / 1.4 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+:lang(ar) .eyebrow,
+.eyebrow:lang(ar) {
+  letter-spacing: 0;
+  font-family: var(--body-ar);
+  font-size: 15px;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* English and Arabic: each string is written in both; the page shows the visitor's language. */
+html:not([lang="ar"]) [data-l="ar"],
+html[lang="ar"] [data-l="en"] {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------- the stand-in band */
+.band {
+  background: var(--deep);
+  color: var(--paper);
+  font: 700 13px / 1.4 var(--body);
+  letter-spacing: 0.06em;
+  padding: 7px var(--gutter);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- the header, the same on every page */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--head-h);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 max(var(--gutter), calc((100vw - 1120px) / 2));
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-ui) var(--ease-out);
+  view-transition-name: site-head;
+}
+.site-head.scrolled {
+  border-bottom-color: var(--line);
+}
+.site-head .home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 0;
+  margin-inline-end: auto;
+}
+.site-head .home img {
+  display: block;
+  width: 118px;
+  height: auto;
+}
+.site-head nav {
+  display: none;
+  gap: 4px;
+  margin-inline-end: 8px;
+}
+.site-head nav a {
+  font: 500 15px / 1 var(--body);
+  color: var(--deep);
+  text-decoration: none;
+  padding: 14px 12px;
+  border-radius: var(--r-control);
+}
+.site-head nav a:hover {
+  background: var(--raised);
+}
+.site-head nav a[aria-current="page"] {
+  color: var(--teal);
+}
+@media (min-width: 900px) {
+  .site-head nav {
+    display: flex;
+  }
+  .site-head .home img {
+    width: 136px;
+  }
+}
+.chip-btn {
+  font: 600 14px / 1 var(--body);
+  color: var(--deep);
+  background: transparent;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-control);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.chip-btn:lang(ar),
+.chip-btn [lang="ar"] {
+  font-family: var(--body-ar);
+  font-size: 15px;
+}
+.chip-btn:hover {
+  border-color: var(--teal);
+}
+.site-head .talk-pill {
+  display: none;
+}
+@media (min-width: 900px) {
+  .site-head .talk-pill {
+    display: inline-flex;
+  }
+}
+
+/* ---------------------------------------------------------------- buttons, with touch feedback */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 24px;
+  font: 700 18px / 1 var(--body);
+  color: var(--paper);
+  background: var(--teal);
+  border: 0;
+  border-radius: var(--r-surface);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition:
+    transform var(--dur-press) var(--ease-press),
+    background-color var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+.btn:lang(ar),
+.btn [lang="ar"] {
+  font-family: var(--body-ar);
+  font-weight: 600;
+}
+.btn:hover {
+  background: var(--teal-press);
+  box-shadow: var(--shadow-lift);
+}
+.btn.quiet {
+  background: var(--raised);
+  color: var(--teal);
+  box-shadow: none;
+  border: 1.5px solid var(--line);
+}
+.btn.quiet:hover {
+  border-color: var(--teal);
+  background: var(--raised);
+}
+.btn .arrow {
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+[dir="rtl"] .btn .arrow {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .btn:hover .arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+.btn:active,
+.chip-btn:active,
+.press:active {
+  transform: scale(0.97);
+}
+.chip-btn,
+.press {
+  transition:
+    transform var(--dur-press) var(--ease-press),
+    border-color var(--dur-ui) var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out);
+}
+
+/* The qaf disc: the symbol on teal, the button that starts a call everywhere on the site. */
+.disc {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper);
+  flex: none;
+}
+.btn .disc {
+  background: rgba(247, 243, 236, 0.16);
+}
+.disc svg {
+  width: 70%;
+  height: 70%;
+  display: block;
+  overflow: visible;
+}
+
+/* ---------------------------------------------------------------- the dock: the main action under the thumb on a phone */
+.dock {
+  position: fixed;
+  z-index: 30;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(
+    to top,
+    var(--paper) 62%,
+    color-mix(in srgb, var(--paper) 0%, transparent)
+  );
+  transform: translateY(110%);
+  transition: transform var(--dur-reveal) var(--ease-out);
+  pointer-events: none;
+}
+.dock.on {
+  transform: none;
+  pointer-events: auto;
+}
+.dock .btn {
+  width: 100%;
+  min-height: 56px;
+}
+@media (min-width: 900px) {
+  .dock {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- About this prototype: every honesty note, in one calm place */
+dialog.about {
+  width: min(560px, 100vw);
+  max-width: 100vw;
+  max-height: min(84vh, 760px);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--raised);
+  color: var(--deep);
+  box-shadow: var(--shadow-lift);
+  overflow: auto;
+}
+@media (min-width: 700px) {
+  dialog.about {
+    margin: auto;
+    border-radius: 24px;
+  }
+}
+dialog.about::backdrop {
+  background: rgba(25, 63, 56, 0.42);
+}
+dialog.about[open] {
+  animation: sheet-in var(--dur-reveal) var(--ease-out);
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+.about-in {
+  padding: 24px 22px 28px;
+}
+.about-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.about-head h2 {
+  font-size: 26px;
+  margin-inline-end: auto;
+}
+.about ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.about li {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.about li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--sand);
+  transform: translateY(-1px) rotate(-45deg);
+}
+.about li b {
+  font-weight: 700;
+}
+.about .sources {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--soft);
+}
+.about .sources p + p {
+  margin-top: 6px;
+}
+
+/* ---------------------------------------------------------------- the footer, the same on every page */
+.site-foot {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding: 24px var(--gutter) calc(32px + env(safe-area-inset-bottom));
+}
+.site-foot .wrap {
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-foot p [lang="en"] {
+  display: block;
+}
+html[lang="ar"] .site-foot p [lang="en"] {
+  font-size: 12px;
+}
+.site-foot p {
+  font-size: 14px;
+  color: var(--soft);
+  max-width: 60ch;
+}
+.site-foot .links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+body.has-dock .site-foot {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+@media (min-width: 900px) {
+  body.has-dock .site-foot {
+    padding-bottom: 32px;
+  }
+}
+
+/* ---------------------------------------------------------------- reveals: motion that shows what arrives */
+html.js .rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.js .rv.step {
+  transform: translateY(18px);
+  transition-timing-function: var(--ease-step), var(--ease-step);
+  transition-duration: var(--dur-step);
+}
+html.js .rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- page transitions (cross-document view transitions) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-out var(--dur-ui) var(--ease-in-out) both;
+}
+::view-transition-new(root) {
+  animation: vt-in var(--dur-reveal) var(--ease-out) both;
+}
+::view-transition-group(site-head) {
+  animation-duration: var(--dur-ui);
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  html.js .rv,
+  html.js .rv.step {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn,
+  .chip-btn,
+  .press,
+  .dock,
+  .site-head {
+    transition: none;
+  }
+  .btn:active,
+  .chip-btn:active,
+  .press:active {
+    transform: none;
+  }
+  dialog.about[open] {
+    animation: none;
+  }
+}
+
+@media print {
+  .site-head,
+  .dock,
+  .site-foot,
+  dialog.about {
+    display: none !important;
+  }
+}

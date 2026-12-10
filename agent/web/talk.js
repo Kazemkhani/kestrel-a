@@ -15,10 +15,48 @@
     what_to_do:
       "Data not available: say that you cannot give these numbers right now and that the farm card has them. Do not guess a number.",
   };
-  var TOOL_WORDS = {
-    get_morning_line: "Saqi read today's morning line",
-    get_farm_history: "Saqi read the farm's palm history",
+  // Every word this script writes, in English and Arabic (the Arabic is machine translated, see About).
+  var WORDS = {
+    en: {
+      get_morning_line: "Saqi read today's morning line",
+      get_farm_history: "Saqi read the farm's palm history",
+      farm: "farm", farmName: "Farm ", standIn: "Stand-in farm", private: "Private link",
+      standInNote: "Invented farm for the demonstration. Its numbers are not a result.",
+      privateNote: "This farm's numbers open only with its private link. Without it, Saqi says they are not available here.",
+      data: "Saqi's data", you: "You", saqi: "Saqi",
+      end: "End the call", connecting: "Connecting", talk: "Talk to Saqi",
+      mic: "Saqi will ask to use your microphone.", asking: "Asking for your microphone.",
+      connectingTo: "Connecting to Saqi.", speaking: "Saqi is speaking.", listening: "Listening. Ask your question.",
+      wrong: "Something went wrong: ", ended: "The call has ended.",
+      needMic: "Saqi needs the microphone to hear you. Allow it and try again.",
+      noLib: "The voice library did not load. Reload the page.", couldNot: "Saqi could not start: ",
+      unknown: "unknown error", nextCall: "The new language applies from the next call. Saqi also follows the language you speak.",
+      empty: "Press Talk to Saqi and ask your question. What you and Saqi say appears here.",
+      notReady: "The voice is not set up on this server yet.", noServer: "Saqi's server did not answer. Reload the page.",
+    },
+    ar: {
+      get_morning_line: "قرأ ساقي رسالة صباح اليوم",
+      get_farm_history: "قرأ ساقي تاريخ نخيل المزرعة",
+      farm: "المزرعة", farmName: "المزرعة ", standIn: "مزرعة تجريبية", private: "رابط خاص",
+      standInNote: "مزرعة مُتخيَّلة للعرض، وأرقامها ليست نتيجة.",
+      privateNote: "أرقام هذه المزرعة لا تُفتح إلا برابطها الخاص. من دونه يقول ساقي إنها غير متاحة هنا.",
+      data: "بيانات ساقي", you: "أنت", saqi: "ساقي",
+      end: "أنهِ المكالمة", connecting: "جارٍ الاتصال", talk: "تحدّث مع ساقي",
+      mic: "سيطلب ساقي استخدام الميكروفون.", asking: "نطلب إذن الميكروفون.",
+      connectingTo: "نتصل بساقي.", speaking: "ساقي يتكلّم.", listening: "أستمع. اطرح سؤالك.",
+      wrong: "حدث خطأ: ", ended: "انتهت المكالمة.",
+      needMic: "يحتاج ساقي إلى الميكروفون ليسمعك. اسمح به وحاول مجدداً.",
+      noLib: "لم تُحمَّل مكتبة الصوت. أعد تحميل الصفحة.", couldNot: "تعذّر بدء ساقي: ",
+      unknown: "خطأ غير معروف", nextCall: "تُطبَّق اللغة الجديدة من المكالمة التالية. ويتبع ساقي اللغة التي تتحدث بها.",
+      empty: "اضغط «تحدّث مع ساقي» واطرح سؤالك. يظهر هنا ما تقوله أنت وساقي.",
+      notReady: "الصوت غير مُعدّ على هذا الخادم بعد.", noServer: "لم يُجب خادم ساقي. أعد تحميل الصفحة.",
+    },
   };
+  function w(key) {
+    var lang = document.documentElement.lang === "ar" ? "ar" : "en";
+    return WORDS[lang][key];
+  }
+  var lastSay = ["mic"];
 
   var el = function (id) {
     return document.getElementById(id);
@@ -55,14 +93,17 @@
     var standIn = standIns.indexOf(asked) !== -1;
     farm = asked;
     farmKey = standIn ? null : link.key || null;
-    el("farm-name").textContent = "Farm " + farm;
     el("band").hidden = !standIn;
+    paintFarm();
+  }
+  function paintFarm() {
+    if (!farm) return;
+    var standIn = !farmKey && (config.stand_in_farms || [config.farm]).indexOf(farm) !== -1;
+    el("farm-name").textContent = w("farmName") + farm;
     var tag = el("farm-tag");
-    tag.textContent = standIn ? "Stand-in farm" : "Private link";
+    tag.textContent = standIn ? w("standIn") : w("private");
     tag.className = standIn ? "tag" : "tag private";
-    el("farm-note").textContent = standIn
-      ? "Invented farm for the demonstration. Its numbers are not a result."
-      : "This farm's numbers open only with its private link. Without it, Saqi says they are not available here.";
+    el("farm-note").textContent = standIn ? w("standInNote") : w("privateNote");
   }
 
   function addLine(kind, who, text) {
@@ -82,18 +123,15 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  function say(text) {
-    statusLine.textContent = text;
+  // say("key") writes a known line in the page's language; say("key", extra) appends a detail.
+  function say(key, extra) {
+    lastSay = [key, extra];
+    statusLine.textContent = (WORDS.en[key] !== undefined ? w(key) : key) + (extra || "");
   }
 
   function setButton(state) {
     talk.dataset.state = state;
-    label.textContent =
-      state === "live"
-        ? "End the call"
-        : state === "busy"
-          ? "Connecting"
-          : "Talk to Saqi";
+    label.textContent = w(state === "live" ? "end" : state === "busy" ? "connecting" : "talk");
   }
 
   function callTool(name, params) {
@@ -104,11 +142,7 @@
       q.set("lang", String((params && params.lang) || language || "en"));
     var headers = {};
     if (farmKey && q.get("farm") === farm) headers["X-Saqi-Farm-Key"] = farmKey;
-    addLine(
-      "tool",
-      "Saqi's data",
-      TOOL_WORDS[name] + " (farm " + q.get("farm") + ").",
-    );
+    addLine("tool", w("data"), w(name) + " (" + w("farm") + " " + q.get("farm") + ").");
     return fetch("/api/agent/tools/" + name + "?" + q.toString(), {
       headers: headers,
       cache: "no-store",
@@ -166,7 +200,7 @@
   function start() {
     busy = true;
     setButton("busy");
-    say("Asking for your microphone.");
+    say("asking");
     var library = loadVoice().then(function () {
       if (!window.ElevenLabsClient || !window.ElevenLabsClient.Conversation) throw new Error("voice library");
     });
@@ -180,7 +214,7 @@
         return library;
       })
       .then(function () {
-        say("Connecting to Saqi.");
+        say("connectingTo");
         return connection();
       })
       .then(function (connect) {
@@ -200,23 +234,19 @@
           },
           onMessage: function (m) {
             var mine = m.role === "user" || m.source === "user";
-            addLine(mine ? "you" : "saqi", mine ? "You" : "Saqi", m.message);
+            addLine(mine ? "you" : "saqi", w(mine ? "you" : "saqi"), m.message);
           },
           onModeChange: function (m) {
-            say(
-              m.mode === "speaking"
-                ? "Saqi is speaking."
-                : "Listening. Ask your question.",
-            );
+            say(m.mode === "speaking" ? "speaking" : "listening");
           },
           onError: function (message) {
-            say("Something went wrong: " + message);
+            say("wrong", message);
           },
           onDisconnect: function () {
             conversation = null;
             busy = false;
             setButton("idle");
-            say("The call has ended.");
+            say("ended");
           },
         };
         if (connect.signedUrl) options.signedUrl = connect.signedUrl;
@@ -228,20 +258,14 @@
         conversation = c;
         busy = false;
         setButton("live");
-        say("Listening. Ask your question.");
+        say("listening");
       })
       .catch(function (err) {
         busy = false;
         setButton("idle");
-        say(
-          err && err.name === "NotAllowedError"
-            ? "Saqi needs the microphone to hear you. Allow it and try again."
-            : err && err.message === "voice library"
-              ? "The voice library did not load. Reload the page."
-              : "Saqi could not start: " +
-                ((err && err.message) || "unknown error") +
-                ".",
-        );
+        if (err && err.name === "NotAllowedError") say("needMic");
+        else if (err && err.message === "voice library") say("noLib");
+        else say("couldNot", ((err && err.message) || w("unknown")) + ".");
       });
   }
 
@@ -266,18 +290,26 @@
           },
         );
         if (conversation)
-          say(
-            "The new language applies from the next call. Saqi also follows the language you speak.",
-          );
+          say("nextCall");
       });
     },
   );
 
   var empty = document.createElement("li");
   empty.className = "empty";
-  empty.textContent =
-    "Press Talk to Saqi and ask your question. What you and Saqi say appears here.";
+  empty.textContent = w("empty");
   log.appendChild(empty);
+  setButton("idle");
+  say("mic");
+
+  // The page's language can change at any time (the header button): rewrite what this script wrote.
+  document.addEventListener("saqi:lang", function () {
+    setButton(talk.dataset.state || "idle");
+    if (config) paintFarm();
+    var e = log.querySelector(".empty");
+    if (e) e.textContent = w("empty");
+    say(lastSay[0], lastSay[1]);
+  });
 
   fetch("/api/agent/config", { cache: "no-store" })
     .then(function (r) {
@@ -286,9 +318,9 @@
     .then(function (c) {
       config = c;
       setFarm();
-      if (!c.voice_ready) say("The voice is not set up on this server yet.");
+      if (!c.voice_ready) say("notReady");
     })
     .catch(function () {
-      say("Saqi's server did not answer. Reload the page.");
+      say("noServer");
     });
 })();

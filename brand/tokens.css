@@ -1,0 +1,23 @@
+:root {
+  /* Saqi brand tokens: a copy of the kit's web/tokens.css (10 December 2026), used by web/s/saqi.css */
+  --saqi-teal: #146D69;   /* water, the symbol */
+  --saqi-deep: #193F38;   /* text and lettering, 10.5:1 on paper */
+  --saqi-frond: #486E4E;  /* steady */
+  --saqi-sand: #CA824B;   /* the dots, surfaces only, never text */
+  --saqi-sand-ink: #9C5E2E; /* sand that carries words, 4.7:1 */
+  --saqi-paper: #F7F3EC;  /* every background */
+  --saqi-state-steady: var(--saqi-frond);
+  --saqi-state-slipping: var(--saqi-sand-ink);
+  --saqi-state-lost: var(--saqi-deep);
+  --saqi-font-display: "Baloo Bhaijaan 2", "Noto Sans", "Noto Sans Arabic", system-ui, sans-serif; /* headlines, Latin and Arabic */
+  --saqi-font-latin: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  --saqi-font-arabic: "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
+  --saqi-motion-frame: 83.333ms; /* animated on twos, 12 fps */
+  --saqi-motion-arrival: 2400ms;
+  --saqi-ease-step: steps(5, end); /* key moments: five held poses */
+  --saqi-ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* everything else settles */
+  --saqi-dur-press: 140ms;
+  --saqi-dur-ui: 280ms;
+  --saqi-dur-step: 416ms;
+  --saqi-dur-reveal: 720ms;
+}

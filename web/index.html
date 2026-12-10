@@ -1,689 +1,2095 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html
+  lang="en"
+  dir="ltr"
+  data-title-en="Saqi: how long to water today, in your own language"
+  data-title-ar="ساقي: كم تسقي اليوم، بلغتك"
+>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta
       name="description"
-      content="Saqi: this morning's watering for a Liwa date farm, and its palms since 1986."
+      content="Saqi tells a Liwa date farm how long to water each morning, by voice, in the worker's own language. Forty years of palms near Mezaira'a, from satellite."
     />
     <meta name="theme-color" content="#f7f3ec" />
     <link rel="icon" href="brand/saqi-favicon.svg" type="image/svg+xml" />
-    <title>Saqi, ساقي</title>
+    <title>Saqi: how long to water today, in your own language</title>
+    <script>
+      // The visitor's language before the first paint: ?lang=, then the last choice, then English.
+      (function () {
+        var r = document.documentElement,
+          l = null;
+        r.className += " js";
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) r.className += " still";
+        try {
+          l =
+            new URLSearchParams(location.search).get("lang") ||
+            localStorage.getItem("saqi-lang");
+        } catch (e) {}
+        if (l === "ar") {
+          r.lang = "ar";
+          r.dir = "rtl";
+        }
+      })();
+    </script>
+    <link
+      rel="preload"
+      href="/card/assets/display-latin-800.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/s/saqi.css" />
     <style>
-      @font-face {
-        font-family: "Noto Sans";
-        font-weight: 400;
-        font-display: swap;
-        src: url("/card/assets/noto-sans-400.woff2") format("woff2");
+      /* The home page: a scroll story, one idea a screen (docs/DESIGN.md). */
+      .screen {
+        min-height: calc(100svh - var(--head-h));
+        padding: 56px var(--gutter);
+        display: grid;
+        align-content: center;
       }
-      @font-face {
-        font-family: "Noto Sans";
-        font-weight: 500;
-        font-display: swap;
-        src: url("/card/assets/noto-sans-500.woff2") format("woff2");
+      .screen > .wrap {
+        width: 100%;
+        padding: 0;
       }
-      @font-face {
-        font-family: "Noto Sans";
-        font-weight: 700;
-        font-display: swap;
-        src: url("/card/assets/noto-sans-700.woff2") format("woff2");
+      .lede {
+        font-size: var(--t-sub);
+        line-height: 1.45;
+        color: var(--soft);
+        max-width: 34ch;
       }
-      @font-face {
-        font-family: "Noto Sans Arabic";
-        font-weight: 400;
-        font-display: swap;
-        src: url("/card/assets/noto-sans-arabic-400.woff2") format("woff2");
+      .lede:lang(ar),
+      [lang="ar"] .lede {
+        line-height: 1.7;
       }
-      @font-face {
-        font-family: "Noto Sans Arabic";
-        font-weight: 600;
-        font-display: swap;
-        src: url("/card/assets/noto-sans-arabic-600.woff2") format("woff2");
+
+      /* (a) The symbol arrives; the promise in one line. */
+      .hero {
+        text-align: center;
+        justify-items: center;
+        gap: 0;
+        padding-top: 24px;
+        padding-bottom: 32px;
+        position: relative;
       }
-      /* Saqi brand kit tokens (docs/DESIGN.md). One accent on this page: Saqi Teal. */
-      :root {
-        --paper: #f7f3ec;
-        --raised: #fcfaf6;
-        --deep: #193f38;
-        --teal: #146d69;
-        --soft: rgba(25, 63, 56, 0.74);
-        --line: rgba(25, 63, 56, 0.12);
-        --shadow: 0 12px 32px -16px rgba(25, 63, 56, 0.28);
-        --latin: "Noto Sans", system-ui, sans-serif;
-        --arabic: "Noto Sans Arabic", "Noto Sans", sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--deep);
-      }
-      body {
-        font: 400 17px/1.6 var(--latin);
-        -webkit-text-size-adjust: 100%;
-      }
-      [lang="ar"] {
-        font-family: var(--arabic);
-        font-size: 18px;
-        line-height: 1.8;
-      }
-      a {
+      .qaf {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        background: none;
+        border: 0;
+        padding: 8px 16px;
+        cursor: pointer;
         color: var(--teal);
+        border-radius: 28px;
+        transition:
+          transform var(--dur-press) var(--ease-press),
+          background-color var(--dur-ui) var(--ease-out);
       }
-      :focus-visible {
-        outline: 3px solid var(--teal);
-        outline-offset: 3px;
+      .qaf:hover {
+        background: var(--raised);
       }
-      .band {
-        background: var(--deep);
-        color: var(--paper);
-        font: 700 16px/1.4 var(--latin);
-        padding: 9px 16px;
-        letter-spacing: 0.02em;
+      .qaf:active {
+        transform: scale(0.97);
       }
-      .wrap {
+      .qaf svg {
+        width: clamp(132px, 38vw, 200px);
+        height: auto;
+        overflow: visible;
+        display: block;
+      }
+      .qaf .hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        font: 600 15px / 1 var(--body);
+      }
+      .qaf .hint [lang="ar"] {
+        font-family: var(--body-ar);
+      }
+      .qaf .speaker {
+        width: 18px;
+        height: 18px;
+      }
+      .qaf.playing .speaker .wave {
+        animation: wave calc(var(--frame) * 6) steps(3, end) infinite;
+      }
+      @keyframes wave {
+        50% {
+          opacity: 0.2;
+        }
+      }
+      .hero h1 {
+        font-size: var(--t-hero);
+        max-width: 15ch;
+        margin-top: 20px;
+      }
+      .hero h1:lang(ar),
+      [lang="ar"].hero-h1 {
+        max-width: 14ch;
+      }
+      .hero .lede {
+        margin: 18px auto 0;
+        text-align: center;
+      }
+      .hero .go {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+      .scroll-cue {
+        margin-top: 40px;
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        font: 600 13px / 1 var(--body);
+        color: var(--soft);
+        text-decoration: none;
+        min-height: 44px;
+      }
+      .scroll-cue svg {
+        width: 14px;
+        height: 30px;
+        overflow: visible;
+      }
+      html.js:not(.still) .scroll-cue .drop {
+        animation: drip calc(var(--frame) * 18) steps(9, end) infinite;
+      }
+      @keyframes drip {
+        0% {
+          transform: translateY(0);
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(18px);
+          opacity: 0;
+        }
+      }
+
+      /* Scenes pin with CSS sticky; the script turns scroll into progress. Reduced motion: no pin, final state. */
+      .scene {
+        position: relative;
+      }
+      .scene .pin {
+        position: sticky;
+        top: var(--head-h);
+        height: calc(100svh - var(--head-h));
+        padding: 20px var(--gutter);
+        display: grid;
+        overflow: hidden;
+      }
+      @media (max-width: 899px) {
+        .scene .pin { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+      }
+      html.still .scene {
+        height: auto !important;
+      }
+      html.still .scene .pin {
+        position: static;
+        height: auto;
+        min-height: calc(100svh - var(--head-h));
+        padding-block: 48px;
+      }
+
+      /* (b) The pain: forty years of the Mezaira'a squares. */
+      .loss {
+        height: 320svh;
+      }
+      .loss .pin {
+        grid-template-rows: auto 1fr auto;
+        gap: 12px;
         max-width: 1120px;
         margin: 0 auto;
-        padding: 0 16px;
       }
-      .top {
-        padding: 20px 0 4px;
-      }
-      .top a {
-        display: inline-block;
-        padding: 6px 0;
-      }
-      .lockup {
-        display: block;
-        width: 168px;
-        height: auto;
-      }
-
-      /* The hero: the symbol, the promise in both languages, the three routes; one still beside it. */
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
-        padding: 24px 0 8px;
-      }
-      @media (min-width: 900px) {
-        .hero {
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-          gap: 64px;
-          padding: 40px 0 16px;
-          align-items: start;
-        }
-        .hero figure {
-          position: sticky;
-          top: 24px;
-          margin-top: 8px;
-        }
-      }
-      .symbol-row {
+      .loss .top {
         display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 24px;
-      }
-      .symbol {
-        display: block;
-        width: 80px;
-        height: 80px;
-        overflow: visible;
-        flex: none;
-      }
-      .replay {
-        display: inline-flex;
-        flex-wrap: wrap;
-        gap: 0 8px;
-        align-items: baseline;
-        font: 500 15px/1.4 var(--latin);
-        color: var(--teal);
-        background: transparent;
-        border: 0;
-        border-radius: 12px;
-        min-height: 48px;
-        padding: 10px 12px;
-        cursor: pointer;
-      }
-      .replay:hover {
-        background: var(--raised);
-      }
-      .replay [lang="ar"] {
-        font-size: 15px;
-        line-height: 1.4;
-      }
-      h1 {
-        font: 700 40px/1.15 var(--latin);
-        letter-spacing: -0.01em;
-        margin: 0 0 8px;
-        text-wrap: balance;
-      }
-      .promise-ar {
-        font: 600 32px/1.55 var(--arabic);
-        margin: 0;
-        text-wrap: balance;
-      }
-      @media (max-width: 600px) {
-        h1 {
-          font-size: 31px;
-        }
-        .promise-ar {
-          font-size: 26px;
-        }
-      }
-      /* An English line and its Arabic twin on one row; the Arabic keeps to the right, also when it wraps. */
-      .pair {
-        display: flex;
-        flex-wrap: wrap;
+        align-items: flex-end;
         justify-content: space-between;
-        gap: 2px 20px;
+        gap: 16px;
       }
-      .advises {
-        font-weight: 700;
-        margin: 20px 0 0;
-      }
-      .advises [lang="ar"] {
-        font-weight: 600;
-        margin-left: auto;
-      }
-
-      /* Three routes: Talk to Saqi first and filled, the card and the map quiet. */
-      .routes {
-        list-style: none;
-        margin: 32px 0 0;
-        padding: 0;
-        display: grid;
-        gap: 12px;
-      }
-      .routes a {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding: 18px 20px;
-        border-radius: 16px;
-        background: var(--raised);
-        border: 1px solid var(--line);
+      .year {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(64px, 19vw, 128px);
+        line-height: 0.9;
         color: var(--deep);
-        text-decoration: none;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
       }
-      .routes a:hover {
-        border-color: var(--teal);
+      .lost-count {
+        text-align: end;
+        padding-bottom: 6px;
       }
-      .routes a.main {
-        background: var(--teal);
-        border-color: var(--teal);
-        color: var(--paper);
-        box-shadow: var(--shadow);
-        padding-block: 22px;
+      .lost-count b {
+        display: block;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(40px, 11vw, 64px);
+        line-height: 1;
+        color: var(--sand-ink);
+        font-variant-numeric: tabular-nums;
       }
-      .routes a.main:hover {
-        background: #115c58;
-      }
-      .route-title {
-        font: 700 20px/1.35 var(--latin);
-        align-items: baseline;
-      }
-      .route-title [lang="ar"] {
-        font: 600 20px/1.5 var(--arabic);
-        margin-left: auto;
-      }
-      .routes a:not(.main) .route-title .en {
-        color: var(--teal);
-      }
-      .route-title .en::after {
-        content: "\00a0\2192";
-      }
-      .route-what {
-        font-size: 15px;
-        line-height: 1.5;
+      .lost-count span {
+        font: 600 14px / 1.3 var(--body);
         color: var(--soft);
       }
-      .route-what [lang="ar"] {
-        font-size: 16px;
-        line-height: 1.6;
-        margin-left: auto;
+      .grid-box {
+        position: relative;
+        min-height: 0;
+        display: grid;
+        place-items: center;
       }
-      .routes a.main .route-what {
-        color: rgba(247, 243, 236, 0.88);
+      .grid-box svg {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        display: block;
+      }
+      .grid-box rect {
+        transition: fill calc(var(--frame) * 2) steps(1, end);
+      }
+      .grid-box .tag {
+        font: 700 4px var(--body);
+        fill: var(--deep);
+      }
+      .loss-lines {
+        position: relative;
+        min-height: 5.2em;
+      }
+      .loss-lines p {
+        position: absolute;
+        inset: 0 0 auto 0;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(24px, 6.4vw, 40px);
+        line-height: 1.12;
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity var(--dur-step) var(--ease-step),
+          transform var(--dur-step) var(--ease-step);
+      }
+      .loss-lines p:lang(ar),
+      [lang="ar"] .loss-lines p {
+        line-height: 1.45;
+      }
+      .loss-lines p.on {
+        opacity: 1;
+        transform: none;
+      }
+      .loss-lines .src {
+        position: static;
+        font-family: var(--body);
+        font-weight: 500;
+        font-size: 13px;
+        opacity: 1;
+        transform: none;
+        margin-top: 4px;
+      }
+      html.still .loss-lines p {
+        position: static;
+        opacity: 1;
+        transform: none;
+        margin-bottom: 8px;
+      }
+      html.still .loss-lines p:not(:last-of-type):not(.src) {
+        display: none;
+      }
+      .key {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font: 500 13px / 1.3 var(--body);
+        color: var(--soft);
+      }
+      .key i {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        vertical-align: -1px;
+        margin-inline-end: 6px;
       }
 
-      figure {
+      @media (min-width: 900px) {
+        .loss .pin { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); grid-template-rows: auto 1fr; grid-template-areas: "top grid" "lines grid"; column-gap: 56px; align-items: start; padding-block: 48px; }
+        .loss .top { grid-area: top; flex-direction: column; align-items: flex-start; }
+        .loss .lost-count { text-align: start; }
+        .loss .grid-box { grid-area: grid; height: 100%; }
+        .loss .pin > div:last-child { grid-area: lines; }
+        .loss-lines { min-height: 8.4em; }
+      }
+      /* The verdict, then the water, then the salt. */
+      .stat {
+        text-align: center;
+        justify-items: center;
+      }
+      .big-num {
+        font-family: var(--display);
+        font-weight: 800;
+        line-height: 0.85;
+        color: var(--sand-ink);
+        font-size: clamp(132px, 44vw, 260px);
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+      }
+      .big-num small {
+        font-size: 0.24em;
+        color: var(--deep);
+        letter-spacing: 0;
+        margin-inline-start: 0.2em;
+      }
+      .stat h2 {
+        font-size: var(--t-display);
+        max-width: 14ch;
+        margin-top: 12px;
+      }
+      .stat .src {
+        margin-top: 18px;
+        max-width: 38ch;
+      }
+      .stat .btn {
+        margin-top: 24px;
+      }
+
+      .pump {
+        background: var(--sand-pale);
+      }
+      .pump .wrap {
+        display: grid;
+        gap: 28px;
+      }
+      .pump h2 {
+        font-size: var(--t-display);
+        max-width: 15ch;
+      }
+      .tank { display: grid; grid-template-columns: 92px 1fr; gap: 20px 16px; align-items: center; max-width: 460px; }
+      .drops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px 10px; direction: ltr; }
+      .drops svg,
+      .refill svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        overflow: visible;
+      }
+      .refill { width: 100%; }
+      .tank .lab {
+        font: 600 14px / 1.35 var(--body);
+        color: var(--deep);
+      }
+      .tank .lab b {
+        font-family: var(--display);
+        font-size: 44px;
+        font-weight: 800;
+        display: block;
+        line-height: 1;
+      }
+      .tank .lab.in b {
+        color: var(--teal);
+      }
+      .tank .lab.out b {
+        color: var(--sand-ink);
+      }
+
+      @media (min-width: 900px) {
+        .pump .wrap { grid-template-columns: 1.2fr 1fr; align-items: center; column-gap: 72px; }
+        .pump .eyebrow, .pump h2, .pump .src { grid-column: 1; }
+        .pump .tank { grid-column: 2; grid-row: 1 / span 3; }
+      }
+      .salt .wrap {
+        display: grid;
+        gap: 24px;
+        align-items: center;
+      }
+      @media (min-width: 900px) {
+        .salt .wrap {
+          grid-template-columns: 1fr 1fr;
+          gap: 64px;
+        }
+      }
+      .salt figure {
         margin: 0;
       }
-      figure img {
+      .salt img,
+      .ai img,
+      .peek img {
         display: block;
         width: 100%;
         height: auto;
-        aspect-ratio: 4 / 3;
-        border-radius: 20px;
-        background: #e9dccb;
+        border-radius: var(--r-picture);
+        background: var(--sand-pale);
       }
-      figcaption {
-        font-size: 14px;
-        line-height: 1.5;
+      .salt figcaption {
+        margin-top: 8px;
+      }
+      .salt h2 {
+        font-size: var(--t-title);
+      }
+      .salt .facts {
+        display: grid;
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .salt .fact {
+        border-inline-start: 4px solid var(--sand);
+        padding-inline-start: 14px;
+      }
+      .salt .fact p {
+        font-size: 18px;
+        line-height: 1.45;
+      }
+      .salt .fact b {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 26px;
+        color: var(--deep);
+      }
+
+      /* (c) The product, shown: the morning voice message plays, the minutes arrive, the farm card slides in. */
+      .product {
+        height: 300svh;
+        background: var(--raised);
+      }
+      .product .pin {
+        max-width: 1120px;
+        margin: 0 auto;
+        grid-template-rows: auto 1fr;
+        gap: 16px;
+      }
+      .product .intro h2 {
+        font-size: var(--t-title);
+      }
+      .product .intro .lede {
+        font-size: 17px;
+        margin-top: 6px;
+      }
+      .stage {
+        position: relative;
+        min-height: 0;
+        display: grid;
+        justify-items: center;
+        align-items: start;
+      }
+      .phone {
+        width: min(100%, 380px);
+        background: var(--paper);
+        border-radius: 32px;
+        padding: 0 0 18px;
+        box-shadow: var(--shadow-lift);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        align-self: start;
+      }
+      .phone .band {
+        font-size: 11px;
+        padding: 6px 12px;
+        border-radius: 0;
+      }
+      .phone .from {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px 8px;
+      }
+      .phone .from .disc {
+        width: 36px;
+        height: 36px;
+        background: var(--teal);
+      }
+      .phone .from b {
+        display: block;
+        font-size: 15px;
+        line-height: 1.2;
+      }
+      .phone .from span {
+        font-size: 12px;
         color: var(--soft);
+      }
+      .bubble {
+        margin: 4px 16px 0;
+        background: var(--teal);
+        color: var(--paper);
+        border-radius: 20px 20px 20px 6px;
+        padding: 10px 14px 10px 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      [dir="rtl"] .bubble {
+        border-radius: 20px 20px 6px 20px;
+      }
+      .play {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--paper);
+        color: var(--teal);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        flex: none;
+        transition: transform var(--dur-press) var(--ease-press);
+      }
+      .play:active {
+        transform: scale(0.94);
+      }
+      .play svg {
+        width: 18px;
+        height: 18px;
+      }
+      .play .pause {
+        display: none;
+      }
+      .playing .play .pause {
+        display: block;
+      }
+      .playing .play .tri {
+        display: none;
+      }
+      .wavebar {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        height: 30px;
+        direction: ltr;
+      }
+      .wavebar i {
+        flex: 1;
+        background: rgba(247, 243, 236, 0.45);
+        border-radius: 2px;
+        min-height: 3px;
+      }
+      .wavebar i.done {
+        background: var(--paper);
+      }
+      .bubble .time {
+        font: 600 12px / 1 var(--body);
+        font-variant-numeric: tabular-nums;
+        min-width: 32px;
+        text-align: end;
+      }
+      .voices {
+        display: flex;
+        gap: 6px;
+        padding: 12px 16px 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        flex-wrap: wrap;
+      }
+      .voices button {
+        font: 600 13px / 1 var(--body);
+        min-height: 44px;
+        padding: 0 10px;
+        border-radius: var(--r-control);
+        border: 1.5px solid var(--line);
+        background: var(--raised);
+        color: var(--deep);
+        cursor: pointer;
+        white-space: nowrap;
+        flex: none;
+      }
+      .voices button[aria-checked="true"] {
+        border-color: var(--teal);
+        color: var(--teal);
+        box-shadow: inset 0 0 0 1px var(--teal);
+      }
+      .minutes {
+        list-style: none;
+        margin: 10px 16px 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .minutes .when {
+        grid-column: 1 / -1;
+        font: 700 12px / 1.3 var(--body);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--soft);
+        margin-top: 4px;
+      }
+      .minutes .when:lang(ar),
+      [lang="ar"] .minutes .when {
+        letter-spacing: 0;
+        font-size: 13px;
+      }
+      .minutes .m {
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 12px;
+        transition:
+          background-color var(--dur-ui) var(--ease-out),
+          border-color var(--dur-ui) var(--ease-out);
+      }
+      .minutes .m span {
+        display: block;
+        font: 600 12px / 1.3 var(--body);
+        color: var(--soft);
+      }
+      .minutes .m b {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 30px;
+        line-height: 1.05;
+        font-variant-numeric: tabular-nums;
+      }
+      .minutes .m b small {
+        font-size: 15px;
+        font-family: var(--body);
+        font-weight: 600;
+        margin-inline-start: 4px;
+      }
+      .minutes .m.flush b {
+        color: var(--sand-ink);
+      }
+      .minutes .m.lit {
+        border-color: var(--teal);
+        background: #e8f0ee;
+      }
+      .said {
+        margin: 10px 16px 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--soft);
+      }
+      .said:lang(ar),
+      .said:lang(ur) {
+        line-height: 1.9;
+      }
+      .peek {
+        position: absolute;
+        z-index: 2;
+        bottom: 4%;
+        inset-inline-end: 0;
+        width: min(78%, 300px);
+        display: grid;
+        grid-template-columns: 76px 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 12px;
+        text-decoration: none;
+        color: var(--deep);
+        background: var(--paper);
+        border-radius: var(--r-surface);
+        box-shadow: var(--shadow-lift);
+        border: 1px solid var(--line);
+      }
+      .peek img {
+        border-radius: 12px;
+      }
+      .peek b {
+        display: block;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 19px;
+        line-height: 1.15;
+      }
+      .peek span {
+        font: 600 14px / 1.3 var(--body);
+        color: var(--teal);
+      }
+      @media (min-width: 900px) {
+        .product .pin {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 1fr;
+          align-items: center;
+          gap: 48px;
+        }
+        .product .intro h2 {
+          font-size: var(--t-display);
+        }
+        .product .intro .lede {
+          font-size: var(--t-sub);
+        }
+        .stage {
+          align-items: center;
+          height: 100%;
+        }
+        .phone {
+          align-self: center;
+        }
+        .peek {
+          inset-inline-end: -40px;
+          bottom: 10%;
+        }
+      }
+      html.still .peek {
+        position: relative;
+        inset: auto;
+        margin-top: 16px;
+        width: 100%;
+        max-width: 360px;
+      }
+      html.still .stage {
+        display: grid;
+        justify-items: center;
+      }
+
+      /* (d) Where the AI is: plainly, on Deep Palm. */
+      .ai {
+        background: var(--deep);
+        color: var(--paper);
+      }
+      .ai .wrap {
+        display: grid;
+        gap: 28px;
+      }
+      .ai .eyebrow {
+        color: var(--sand);
+      }
+      .ai h2 {
+        font-size: var(--t-display);
+      }
+      .ai .lede {
+        color: var(--on-deep-soft);
+        max-width: 36ch;
+      }
+      .langs-cycle {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: var(--t-title);
+        color: var(--sand);
+        min-height: 1.5em;
+      }
+      .flow {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0;
+        max-width: 520px;
+      }
+      .flow li {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 14px;
+        align-items: start;
+        position: relative;
+        padding-bottom: 26px;
+      }
+      .flow li:last-child {
+        padding-bottom: 0;
+      }
+      .flow li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        inset-inline-start: 25px;
+        top: 52px;
+        bottom: 0;
+        width: 2px;
+        background: rgba(247, 243, 236, 0.2);
+      }
+      .flow .node {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(247, 243, 236, 0.1);
+      }
+      .flow .node svg {
+        width: 26px;
+        height: 26px;
+      }
+      .flow .node.ai-node {
+        background: var(--teal);
+      }
+      .flow .node.calc {
+        background: var(--paper);
+      }
+      .flow b {
+        display: block;
+        font-size: 18px;
+        line-height: 1.3;
+      }
+      .flow p {
+        color: var(--on-deep-soft);
+        font-size: 15px;
+        line-height: 1.5;
+        margin-top: 2px;
+      }
+      .flow .is-ai {
+        display: inline-block;
+        margin-top: 6px;
+        font: 700 12px / 1 var(--body);
+        letter-spacing: 0.06em;
+        padding: 5px 8px;
+        border-radius: 6px;
+        background: var(--teal);
+        color: var(--paper);
+      }
+      .flow .is-ai.no {
+        background: transparent;
+        border: 1px solid rgba(247, 243, 236, 0.4);
+      }
+      .flow .travel {
+        position: absolute;
+        inset-inline-start: 21px;
+        top: 56px;
+        width: 10px;
+        height: 12px;
+        opacity: 0;
+      }
+      .ai .promise {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(22px, 5.4vw, 30px);
+        line-height: 1.2;
+        max-width: 22ch;
+      }
+      .ai .btn {
+        background: var(--paper);
+        color: var(--teal);
+        justify-self: start;
+      }
+      .ai .btn .disc {
+        background: var(--teal);
+      }
+      .ai figure {
+        margin: 0;
+      }
+      .ai figcaption {
+        color: var(--on-deep-soft);
+        margin-top: 8px;
+      }
+      @media (min-width: 900px) {
+        .ai .wrap {
+          grid-template-columns: 1.1fr 0.9fr;
+          align-items: center;
+          column-gap: 72px;
+        }
+        .ai figure {
+          grid-row: 1 / span 6;
+          grid-column: 2;
+        }
+      }
+
+      /* (e) Why it matters. */
+      .why .wrap {
+        display: grid;
+        gap: 28px;
+      }
+      .why h2 {
+        font-size: var(--t-display);
+        max-width: 16ch;
+      }
+      .goals {
+        display: grid;
+        gap: 14px;
+      }
+      @media (min-width: 900px) {
+        .goals {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+      }
+      .goal {
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: var(--r-surface);
+        padding: 20px;
+      }
+      .goal .g {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 56px;
+        line-height: 1;
+        color: var(--teal);
+        font-variant-numeric: tabular-nums;
+      }
+      .goal .g.small {
+        font-size: 30px;
+        line-height: 1.15;
+        padding-top: 10px;
+      }
+      .goal p {
+        margin-top: 10px;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .goal .src {
         margin-top: 10px;
       }
-      figcaption [lang="ar"] {
-        font-size: 14px;
-        line-height: 1.6;
-        margin-left: auto;
-      }
 
-      /* What Saqi does: English and Arabic side by side, at the same size. */
-      .about {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 8px 64px;
-        margin-top: 48px;
-        padding-top: 32px;
-        border-top: 1px solid var(--line);
+      /* (f) One big call to action. */
+      .cta {
+        text-align: center;
+        justify-items: center;
+        background: var(--teal);
+        color: var(--paper);
       }
-      @media (min-width: 900px) {
-        .about {
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      .cta h2 {
+        font-size: var(--t-display);
+        max-width: 14ch;
+      }
+      .call {
+        margin-top: 32px;
+        width: 168px;
+        height: 168px;
+        border-radius: 50%;
+        background: var(--paper);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
+        text-decoration: none;
+        color: var(--teal);
+        position: relative;
+        transition: transform var(--dur-press) var(--ease-press);
+      }
+      .call:active {
+        transform: scale(0.96);
+      }
+      .call svg {
+        width: 92px;
+        height: 92px;
+        overflow: visible;
+      }
+      .call::after {
+        content: "";
+        position: absolute;
+        inset: -12px;
+        border-radius: 50%;
+        border: 2px solid rgba(247, 243, 236, 0.5);
+      }
+      html.js:not(.still) .call::after {
+        animation: ring calc(var(--frame) * 30) steps(10, end) infinite;
+      }
+      @keyframes ring {
+        from {
+          transform: scale(0.9);
+          opacity: 1;
+        }
+        to {
+          transform: scale(1.35);
+          opacity: 0;
         }
       }
-      .about h2 {
-        font: 700 22px/1.3 var(--latin);
-        margin: 0 0 8px;
+      .call-label {
+        display: block;
+        margin-top: 18px;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 30px;
+        color: var(--paper);
+        text-decoration: none;
+        min-height: 44px;
       }
-      .about h2[lang="ar"] {
-        font: 600 22px/1.6 var(--arabic);
+      .cta .sub {
+        color: var(--paper);
+        margin-top: 4px;
       }
-      .about p {
-        margin: 0 0 16px;
+      .routes {
+        list-style: none;
+        padding: 0;
+        margin: 36px 0 0;
+        display: grid;
+        gap: 10px;
+        width: min(100%, 420px);
+      }
+      .routes a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 56px;
+        padding: 0 20px;
+        border-radius: var(--r-surface);
+        background: rgba(247, 243, 236, 0.1);
+        color: var(--paper);
+        text-decoration: none;
+        font-weight: 600;
+        border: 1px solid rgba(247, 243, 236, 0.25);
+        transition:
+          background-color var(--dur-ui) var(--ease-out),
+          transform var(--dur-press) var(--ease-press);
+      }
+      .routes a:hover {
+        background: rgba(247, 243, 236, 0.18);
+      }
+      .routes a:active {
+        transform: scale(0.98);
+      }
+      [dir="rtl"] .routes .arrow {
+        transform: scaleX(-1);
       }
 
-      footer {
-        margin-top: 40px;
-        border-top: 1px solid var(--line);
-        padding: 24px 0 40px;
-        font-size: 14px;
-        color: var(--soft);
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 4px 64px;
-      }
       @media (min-width: 900px) {
-        footer {
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        .screen {
+          padding-block: 96px;
         }
-      }
-      footer p {
-        margin: 0 0 6px;
-      }
-      footer [lang="ar"] {
-        font-size: 15px;
+        .hero {
+          min-height: calc(100svh - var(--head-h));
+        }
       }
     </style>
   </head>
   <body>
-    <div class="band" data-test="standin-band">STAND-IN DATA, NOT A RESULT</div>
-    <div class="wrap">
-      <header class="top">
-        <a href="/" aria-label="Saqi home"
-          ><img
-            class="lockup"
-            src="brand/saqi-lockup-bilingual.svg"
-            alt="Saqi, ساقي"
-            width="168"
-            height="51"
-        /></a>
-      </header>
+    <header class="site-head">
+      <a class="home" href="/" aria-label="Saqi home"
+        ><img
+          src="brand/saqi-lockup-bilingual.svg"
+          alt="Saqi, ساقي"
+          width="168"
+          height="51"
+      /></a>
+      <nav aria-label="Saqi">
+        <a href="/map/" data-keep-lang
+          ><span data-l="en">Farm map</span
+          ><span data-l="ar" lang="ar">خريطة المزارع</span></a
+        >
+        <a href="/card/F-00" data-keep-lang
+          ><span data-l="en">Farm card</span
+          ><span data-l="ar" lang="ar">بطاقة المزرعة</span></a
+        >
+      </nav>
+      <button type="button" class="chip-btn" data-lang-toggle>
+        <span data-l="en" lang="ar">العربية</span
+        ><span data-l="ar" lang="en">English</span>
+      </button>
+      <button type="button" class="chip-btn" data-about>
+        <span data-l="en">About</span
+        ><span data-l="ar" lang="ar">عن النموذج</span>
+      </button>
+      <a
+        class="btn talk-pill"
+        href="/talk"
+        data-keep-lang
+        style="min-height: 44px; font-size: 15px; padding: 0 16px"
+        ><span data-l="en">Talk to Saqi</span
+        ><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a
+      >
+    </header>
 
-      <main data-test="home">
-        <section class="hero">
-          <div>
-            <div class="symbol-row">
-              <svg
-                class="symbol"
-                id="symbol"
-                viewBox="110 120 800 880"
-                role="img"
-                aria-label="The Saqi symbol, the letter qaf"
-              >
-                <g id="all" transform="translate(127 275) scale(4.4)">
-                  <ellipse
-                    id="soak"
-                    cx="88"
-                    cy="158"
-                    rx="0"
-                    ry="0"
-                    fill="none"
-                    stroke="#146D69"
-                    stroke-width="1.2"
-                    opacity="0"
+    <main data-test="home">
+      <!-- (a) The symbol assembles; a tap plays it with its sounds. The promise in one line. -->
+      <section class="screen hero" id="top" data-dock-after>
+        <button
+          type="button"
+          class="qaf"
+          id="replay"
+          data-test="logo-sound"
+          aria-describedby="qaf-hint"
+        >
+          <svg
+            id="symbol"
+            viewBox="110 120 800 880"
+            role="img"
+            aria-label="The Saqi symbol, the letter qaf"
+          >
+            <g id="all" transform="translate(127 275) scale(4.4)">
+              <ellipse
+                id="soak"
+                cx="88"
+                cy="158"
+                rx="0"
+                ry="0"
+                fill="none"
+                stroke="#146D69"
+                stroke-width="1.2"
+                opacity="0"
+              />
+              <g id="p1-bowl">
+                <path
+                  id="bowl-fill"
+                  fill="#146D69"
+                  fill-rule="evenodd"
+                  d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
+                />
+                <path
+                  id="bowl-line"
+                  fill="none"
+                  stroke="#146D69"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                  pathLength="1000"
+                  stroke-dasharray="1000"
+                  stroke-dashoffset="0"
+                  opacity="0"
+                  d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
+                />
+              </g>
+              <g id="p2-first-dot" transform="translate(100 -12)">
+                <g id="d1">
+                  <path
+                    fill="#CA824B"
+                    d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
                   />
-                  <g id="p1-bowl">
-                    <path
-                      id="bowl-fill"
-                      fill="#146D69"
-                      fill-rule="evenodd"
-                      d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
-                    />
-                    <path
-                      id="bowl-line"
-                      fill="none"
-                      stroke="#146D69"
-                      stroke-width="2.2"
-                      stroke-linejoin="round"
-                      pathLength="1000"
-                      stroke-dasharray="1000"
-                      stroke-dashoffset="0"
-                      opacity="0"
-                      d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
-                    />
-                  </g>
-                  <g id="p2-first-dot" transform="translate(100 -12)">
-                    <g id="d1">
-                      <path
-                        fill="#CA824B"
-                        d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
-                      />
-                    </g>
-                  </g>
-                  <g id="p3-last-dot" transform="translate(133 -16)">
-                    <g id="d2">
-                      <path
-                        fill="#CA824B"
-                        d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
-                      />
-                    </g>
-                  </g>
                 </g>
-              </svg>
-              <button
-                type="button"
-                class="replay"
-                id="replay"
-                data-test="logo-sound"
-              >
-                <span>Play with sound</span
-                ><span lang="ar" dir="rtl">شغّل مع الصوت</span>
-              </button>
-            </div>
-            <h1>This morning's watering for a Liwa date farm.</h1>
-            <p class="promise-ar" lang="ar" dir="rtl">
-              ريّ هذا الصباح لمزرعة نخيل في ليوا.
-            </p>
-            <p class="advises pair">
-              <span>Saqi advises. The owner decides.</span
-              ><span lang="ar" dir="rtl">ساقي ينصح، والمالك يقرّر.</span>
-            </p>
+              </g>
+              <g id="p3-last-dot" transform="translate(133 -16)">
+                <g id="d2">
+                  <path
+                    fill="#CA824B"
+                    d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
+                  />
+                </g>
+              </g>
+            </g>
+          </svg>
+          <span class="hint" id="qaf-hint">
+            <svg class="speaker" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill="currentColor" d="M3 7h3l5-4v14l-5-4H3z" />
+              <path
+                class="wave"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                d="M14 7c1.2 1.6 1.2 4.4 0 6M16.5 4.5c2.6 3 2.6 8 0 11"
+              />
+            </svg>
+            <span data-l="en">Tap the qaf to hear it</span
+            ><span data-l="ar" lang="ar">اضغط على القاف لتسمعه</span>
+          </span>
+        </button>
+        <h1 class="rv step">
+          <span data-l="en"
+            >How long to water today, in your own language.</span
+          >
+          <span data-l="ar" lang="ar">كم تسقي اليوم، بلغتك أنت.</span>
+        </h1>
+        <p class="lede rv" style="--d: 120ms">
+          <span data-l="en"
+            >Saqi tells the date farms of Liwa each morning, by voice. Saqi
+            advises. The owner decides.</span
+          >
+          <span data-l="ar" lang="ar"
+            >يخبر ساقي مزارع النخيل في ليوا كل صباح، بالصوت. ساقي ينصح، والمالك
+            يقرّر.</span
+          >
+        </p>
+        <div class="go rv" style="--d: 220ms">
+          <a class="btn" href="/talk" data-keep-lang data-test="hero-talk"
+            ><span class="disc" aria-hidden="true"
+              ><svg viewBox="110 120 800 880">
+                <use href="#qaf-shape" /></svg></span
+            ><span data-l="en">Talk to Saqi</span
+            ><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a
+          >
+        </div>
+        <a class="scroll-cue" href="#loss">
+          <svg viewBox="0 0 14 30" aria-hidden="true">
+            <path
+              class="drop"
+              fill="#CA824B"
+              d="M7 0C9 4 12 7 12 10a5 5 0 0 1-10 0C2 7 5 4 7 0Z"
+            />
+          </svg>
+          <span data-l="en">See what is being lost</span
+          ><span data-l="ar" lang="ar">انظر ما الذي نخسره</span>
+        </a>
+      </section>
 
-            <nav aria-label="Saqi">
-              <ul class="routes">
-                <li>
-                  <a class="main" href="/talk" data-test="home-talk"
-                    ><span class="route-title pair"
-                      ><span class="en">Talk to Saqi</span
-                      ><span lang="ar" dir="rtl">تحدّث مع ساقي</span></span
-                    ><span class="route-what pair"
-                      ><span>Ask by voice in Urdu, Bengali, Malayalam, Arabic or
-                        English.</span
-                      ><span lang="ar" dir="rtl">اسأل بصوتك وبلغتك.</span></span
-                    ></a
+      <!-- (b) The pain: forty years of the real Mezaira'a squares, scrubbed by scroll. -->
+      <section class="scene loss" id="loss" aria-labelledby="loss-title">
+        <div class="pin">
+          <div class="top">
+            <div>
+              <p class="eyebrow" id="loss-title">
+                <span data-l="en">Near Mezaira'a, Liwa</span
+                ><span data-l="ar" lang="ar">قرب مزيرعة، ليوا</span>
+              </p>
+              <div class="year num" id="loss-year" aria-live="off">2025</div>
+            </div>
+            <div class="lost-count">
+              <b class="num" id="loss-n">76</b
+              ><span data-l="en">squares lost</span
+              ><span data-l="ar" lang="ar">مربعاً فُقد</span>
+            </div>
+          </div>
+          <div class="grid-box" dir="ltr">
+            <svg
+              id="grid"
+              role="img"
+              aria-label="The 263 squares of the Mezaira'a cluster, coloured by palm vigour each year"
+            ></svg>
+          </div>
+          <div>
+            <div class="loss-lines">
+              <p data-stage="0">
+                <span data-l="en">1986. Sand, and a few palms.</span
+                ><span data-l="ar" lang="ar">1986. رمل، وبعض النخيل.</span>
+              </p>
+              <p data-stage="1">
+                <span data-l="en"
+                  >Farms were planted. The squares turned green.</span
+                ><span data-l="ar" lang="ar"
+                  >زُرعت المزارع، فاخضرّت المربعات.</span
+                >
+              </p>
+              <p data-stage="2">
+                <span data-l="en"
+                  >Then, square by square, the sand came back.</span
+                ><span data-l="ar" lang="ar"
+                  >ثم عاد الرمل، مربعاً بعد مربع.</span
+                >
+              </p>
+            </div>
+            <p class="key">
+              <span
+                ><i style="background: #486e4e"></i
+                ><span data-l="en">palms</span
+                ><span data-l="ar" lang="ar">نخيل</span></span
+              ><span
+                ><i style="background: #e3cfae"></i
+                ><span data-l="en">bare sand</span
+                ><span data-l="ar" lang="ar">رمل جرداء</span></span
+              ><span
+                ><span data-l="en"
+                  >Each square is 90 m. Ringed: square C-143.</span
+                ><span data-l="ar" lang="ar"
+                  >كل مربع 90 متراً. المحاط بدائرة: المربع C-143.</span
+                ></span
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen stat" id="gone">
+        <p class="big-num rv step" aria-hidden="true">
+          <span class="num" id="gone-n">76</span><small class="num">/263</small>
+        </p>
+        <h2 class="rv" style="--d: 100ms">
+          <span data-l="en"
+            >76 of 263 palm squares near Mezaira'a are gone.</span
+          >
+          <span data-l="ar" lang="ar"
+            >76 من 263 مربعاً من النخيل قرب مزيرعة اختفت.</span
+          >
+        </h2>
+        <p class="src rv" style="--d: 200ms">
+          <span data-l="en"
+            >From 927 Landsat satellite images, 1986 to 2025. Palm vigour from
+            Landsat (satellite), not a salt measurement.</span
+          >
+          <span data-l="ar" lang="ar"
+            >من 927 صورة من أقمار لاندسات، من 1986 إلى 2025. حيوية النخيل من
+            لاندسات (قمر صناعي)، وليست قياساً للملوحة.</span
+          >
+        </p>
+        <a
+          class="btn quiet rv"
+          style="--d: 280ms"
+          href="/map/#C-143"
+          data-keep-lang
+          data-test="home-map-cell"
+          ><span data-l="en">Find every square on the map</span
+          ><span data-l="ar" lang="ar">جد كل مربع على الخريطة</span
+          ><span class="arrow" aria-hidden="true">&rarr;</span></a
+        >
+      </section>
+
+      <section class="screen pump" id="pump">
+        <div class="wrap">
+          <p class="eyebrow rv">
+            <span data-l="en">The water under Liwa</span
+            ><span data-l="ar" lang="ar">الماء تحت ليوا</span>
+          </p>
+          <h2 class="rv step">
+            <span data-l="en"
+              >Abu Dhabi pumps its groundwater about 20 times faster than rain
+              refills it.</span
+            >
+            <span data-l="ar" lang="ar"
+              >تضخّ أبوظبي مياهها الجوفية أسرع بنحو 20 مرة مما يعيده المطر.</span
+            >
+          </h2>
+          <div class="tank" aria-hidden="true">
+            <div class="lab out"><b>20</b><span data-l="en">pumped out</span><span data-l="ar" lang="ar">تُضخّ</span></div>
+            <div class="drops" id="drops"></div>
+            <div class="lab in"><b>1</b><span data-l="en">refilled by rain</span><span data-l="ar" lang="ar">يعيدها المطر</span></div>
+            <div class="drops"><div class="refill" id="refill"></div></div>
+          </div>
+          <p class="src rv">
+            <span data-l="en"
+              >Source: Environment Agency Abu Dhabi,
+              <a
+                href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature"
+                >groundwater feature, 2021</a
+              >.</span
+            >
+            <span data-l="ar" lang="ar"
+              >المصدر: هيئة البيئة - أبوظبي،
+              <a
+                href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature"
+                >تقرير المياه الجوفية، 2021</a
+              >.</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="screen salt" id="salt">
+        <div class="wrap">
+          <figure class="rv">
+            <img
+              src="art/palm-salt-560.webp"
+              srcset="
+                art/palm-salt-560.webp   560w,
+                art/palm-salt-1080.webp 1080w
+              "
+              sizes="(min-width: 900px) 528px, calc(100vw - 32px)"
+              width="1080"
+              height="1080"
+              alt="Clay date palms on sand; the one at the end has dried, with white salt crust around its foot."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="caption">
+              <span data-l="en">A still from our clay film.</span
+              ><span data-l="ar" lang="ar">لقطة من فيلمنا بالصلصال.</span>
+            </figcaption>
+          </figure>
+          <div>
+            <h2 class="rv step">
+              <span data-l="en"
+                >Salt builds slowly. The owner sees nothing until the palms
+                fail.</span
+              >
+              <span data-l="ar" lang="ar"
+                >يتراكم الملح ببطء. لا يرى المالك شيئاً حتى يذبل النخيل.</span
+              >
+            </h2>
+            <div class="facts">
+              <div class="fact rv" style="--d: 120ms">
+                <p>
+                  <span data-l="en"
+                    ><b>Half</b> the yield: even the date palm, which tolerates
+                    salt, faces a 50% cut in yield.</span
+                  ><span data-l="ar" lang="ar"
+                    ><b>النصف</b>: حتى النخيل، وهو يتحمّل الملوحة، يواجه انخفاضاً
+                    في المحصول بنسبة 50%.</span
+                  >
+                </p>
+              </div>
+              <div class="fact rv" style="--d: 220ms">
+                <p>
+                  <span data-l="en"
+                    ><b>8,000</b> farms: around 8,000 farms across the emirate
+                    were abandoned due to high salinity, according to EAD.</span
+                  ><span data-l="ar" lang="ar"
+                    ><b>8,000</b> مزرعة: هُجرت نحو 8,000 مزرعة في أنحاء الإمارة
+                    بسبب الملوحة العالية، بحسب هيئة البيئة - أبوظبي.</span
+                  >
+                </p>
+              </div>
+              <p class="src rv" style="--d: 300ms">
+                <span data-l="en"
+                  >Source: EAD at the FAO Global Symposium on Salt-affected
+                  Soils,
+                  <a
+                    href="http://www.fao.org/fileadmin/user_upload/GSP/GSOWA23/GSOWA23_Presentations/DAY_2/Theme2-03-_Bayan_Athamneh-GSOWA23-_Abu_Dhabi_s_Integrated_Approach.pdf"
+                    >2023 presentation</a
+                  >.</span
+                ><span data-l="ar" lang="ar"
+                  >المصدر: عرض هيئة البيئة - أبوظبي في ندوة الفاو العالمية عن
+                  التربة المتأثرة بالملوحة،
+                  <a
+                    href="http://www.fao.org/fileadmin/user_upload/GSP/GSOWA23/GSOWA23_Presentations/DAY_2/Theme2-03-_Bayan_Athamneh-GSOWA23-_Abu_Dhabi_s_Integrated_Approach.pdf"
+                    >2023</a
+                  >.</span
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- (c) The product, shown: the morning voice message, the minutes, the farm card. -->
+      <section
+        class="scene product"
+        id="product"
+        aria-labelledby="product-title"
+      >
+        <div class="pin">
+          <div class="intro">
+            <p class="eyebrow">
+              <span data-l="en">Every morning at the valve</span
+              ><span data-l="ar" lang="ar">كل صباح عند الصمّام</span>
+            </p>
+            <h2 id="product-title">
+              <span data-l="en"
+                >One voice message. How long to water, line by line.</span
+              ><span data-l="ar" lang="ar"
+                >رسالة صوتية واحدة. كم تسقي، خطاً بخط.</span
+              >
+            </h2>
+            <p class="lede">
+              <span data-l="en"
+                >In the worker's own language, from today's weather, FAO crop
+                guidance and the farm's own flow. Press play.</span
+              ><span data-l="ar" lang="ar"
+                >بلغة العامل نفسه، من طقس اليوم وإرشادات الفاو للمحاصيل وتدفّق
+                ماء المزرعة نفسها. اضغط تشغيل.</span
+              >
+            </p>
+          </div>
+          <div class="stage">
+            <div class="phone" id="phone">
+              <!-- prettier-ignore -->
+    <div class="band" data-test="standin-band"><span data-l="ar" lang="ar">بيانات تجريبية، ليست نتيجة · </span>STAND-IN DATA, NOT A RESULT</div>
+              <div class="from">
+                <span class="disc" aria-hidden="true"
+                  ><svg viewBox="110 120 800 880">
+                    <use href="#qaf-shape-paper" /></svg
+                ></span>
+                <div>
+                  <b>Saqi</b
+                  ><span
+                    ><span data-l="en"
+                      >Farm F-00, a stand-in farm · Thursday 10 December</span
+                    ><span data-l="ar" lang="ar"
+                      >المزرعة F-00، مزرعة تجريبية · الخميس 10 ديسمبر</span
+                    ></span
+                  >
+                </div>
+              </div>
+              <div class="bubble" id="bubble">
+                <button
+                  type="button"
+                  class="play"
+                  id="play-morning"
+                  aria-label="Play the morning message"
+                >
+                  <svg class="tri" viewBox="0 0 18 18" aria-hidden="true">
+                    <path fill="currentColor" d="M4 2.5v13L15.5 9z" />
+                  </svg>
+                  <svg class="pause" viewBox="0 0 18 18" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M4 2h3.5v14H4zM10.5 2H14v14h-3.5z"
+                    />
+                  </svg>
+                </button>
+                <div class="wavebar" id="wavebar" aria-hidden="true"></div>
+                <span class="time num" id="voice-time">0:22</span>
+              </div>
+              <div
+                class="voices"
+                role="radiogroup"
+                aria-label="Language of the message"
+                id="voices"
+              >
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-v="ur"
+                  lang="ur"
+                  dir="rtl"
+                >
+                  اردو
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-v="bn"
+                  lang="bn"
+                >
+                  বাংলা
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-v="ml"
+                  lang="ml"
+                >
+                  മലയാളം
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-v="ar"
+                  lang="ar"
+                  dir="rtl"
+                >
+                  العربية
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="true"
+                  data-v="en"
+                  lang="en"
+                >
+                  English
+                </button>
+              </div>
+              <ul class="minutes" id="minutes">
+                <li class="when">
+                  <span data-l="en">Today</span
+                  ><span data-l="ar" lang="ar">اليوم</span>
+                </li>
+                <li class="m" data-cue="0">
+                  <span
+                    ><span data-l="en">Line 1</span
+                    ><span data-l="ar" lang="ar">الخط 1</span></span
+                  ><b class="num"
+                    >185<small
+                      ><span data-l="en">min</span
+                      ><span data-l="ar" lang="ar">دقيقة</span></small
+                    ></b
                   >
                 </li>
-                <li>
-                  <a href="/card/F-00" data-test="home-card"
-                    ><span class="route-title pair"
-                      ><span class="en">The demo farm card</span
-                      ><span lang="ar" dir="rtl"
-                        >بطاقة المزرعة التجريبية</span
-                      ></span
-                    ><span class="route-what pair"
-                      ><span>One page for the owner. It prints on A4.</span
-                      ><span lang="ar" dir="rtl"
-                        >صفحة واحدة للمالك، تُطبع على A4.</span
-                      ></span
-                    ></a
+                <li class="m" data-cue="1">
+                  <span
+                    ><span data-l="en">Line 2</span
+                    ><span data-l="ar" lang="ar">الخط 2</span></span
+                  ><b class="num"
+                    >180<small
+                      ><span data-l="en">min</span
+                      ><span data-l="ar" lang="ar">دقيقة</span></small
+                    ></b
                   >
                 </li>
-                <li>
-                  <a href="/map/" data-test="home-map"
-                    ><span class="route-title pair"
-                      ><span class="en">The farm map</span
-                      ><span lang="ar" dir="rtl">خريطة المزارع</span></span
-                    ><span class="route-what pair"
-                      ><span>Palm vigour near Mezaira'a since 1986.</span
-                      ><span lang="ar" dir="rtl"
-                        >حيوية النخيل قرب مزيرعة منذ 1986.</span
-                      ></span
-                    ></a
+                <li class="when">
+                  <span data-l="en">Friday: one long flush</span
+                  ><span data-l="ar" lang="ar">الجمعة: غسلة طويلة واحدة</span>
+                </li>
+                <li class="m flush" data-cue="2">
+                  <span
+                    ><span data-l="en">Line 1</span
+                    ><span data-l="ar" lang="ar">الخط 1</span></span
+                  ><b class="num"
+                    >+290<small
+                      ><span data-l="en">min</span
+                      ><span data-l="ar" lang="ar">دقيقة</span></small
+                    ></b
+                  >
+                </li>
+                <li class="m flush" data-cue="3">
+                  <span
+                    ><span data-l="en">Line 2</span
+                    ><span data-l="ar" lang="ar">الخط 2</span></span
+                  ><b class="num"
+                    >+280<small
+                      ><span data-l="en">min</span
+                      ><span data-l="ar" lang="ar">دقيقة</span></small
+                    ></b
                   >
                 </li>
               </ul>
-            </nav>
+              <p class="said" id="said" dir="auto"></p>
+            </div>
+            <a
+              class="peek"
+              id="peek"
+              href="/card/F-00"
+              data-keep-lang
+              data-test="home-card"
+            >
+              <img
+                src="art/owner-card-560.webp"
+                width="1080"
+                height="1080"
+                alt="A clay farm owner on a cushion holds a card with a green line on it."
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <b
+                  ><span data-l="en">And one page for the owner.</span
+                  ><span data-l="ar" lang="ar">وصفحة واحدة للمالك.</span></b
+                ><span
+                  ><span data-l="en">Forty years of his palms</span
+                  ><span data-l="ar" lang="ar">أربعون عاماً من نخيله</span>
+                  <span class="arrow" aria-hidden="true">&rarr;</span></span
+                >
+              </div>
+            </a>
           </div>
+        </div>
+      </section>
 
-          <figure>
+      <!-- (d) Where the AI is, plainly. -->
+      <section class="screen ai" id="ai">
+        <div class="wrap">
+          <p class="eyebrow rv">
+            <span data-l="en">Where the AI is</span
+            ><span data-l="ar" lang="ar">أين الذكاء الاصطناعي</span>
+          </p>
+          <h2 class="rv step">
+            <span data-l="en">Talk to Saqi. It answers in your language.</span
+            ><span data-l="ar" lang="ar">تحدّث مع ساقي. يجيبك بلغتك.</span>
+          </h2>
+          <p class="langs-cycle" id="langs-cycle" aria-hidden="true">اردو</p>
+          <ol class="flow" id="flow">
+            <li class="rv">
+              <span class="node" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="#F7F3EC"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM6 11a6 6 0 0 0 12 0M12 17v4"
+                  /></svg
+              ></span>
+              <div>
+                <b
+                  ><span data-l="en">You ask, out loud</span
+                  ><span data-l="ar" lang="ar">تسأل بصوتك</span></b
+                >
+                <p>
+                  <span data-l="en"
+                    >Urdu, Bengali, Malayalam, Arabic or English.</span
+                  ><span data-l="ar" lang="ar"
+                    >الأردية أو البنغالية أو المالايالامية أو العربية أو
+                    الإنجليزية.</span
+                  >
+                </p>
+              </div>
+            </li>
+            <li class="rv" style="--d: 120ms">
+              <span class="node ai-node" aria-hidden="true"
+                ><svg viewBox="110 120 800 880">
+                  <use href="#qaf-shape-paper" /></svg
+              ></span>
+              <div>
+                <b
+                  ><span data-l="en"
+                    >Saqi's AI voice agent listens and speaks</span
+                  ><span data-l="ar" lang="ar"
+                    >وكيل ساقي الصوتي بالذكاء الاصطناعي يسمع ويتكلّم</span
+                  ></b
+                >
+                <p>
+                  <span data-l="en"
+                    >It understands the question and says the answer.</span
+                  ><span data-l="ar" lang="ar">يفهم السؤال ويقول الجواب.</span>
+                </p>
+                <span class="is-ai"
+                  ><span data-l="en">AI</span
+                  ><span data-l="ar" lang="ar">ذكاء اصطناعي</span></span
+                >
+              </div>
+            </li>
+            <li class="rv" style="--d: 240ms">
+              <span class="node calc" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <rect
+                    x="5"
+                    y="3"
+                    width="14"
+                    height="18"
+                    rx="2.5"
+                    fill="none"
+                    stroke="#193F38"
+                    stroke-width="2"
+                  />
+                  <path
+                    stroke="#193F38"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    d="M8.5 7.5h7M8.5 12h1M12 12h1M15.5 12h0M8.5 16h1M12 16h1M15.5 16h0"
+                  /></svg
+              ></span>
+              <div>
+                <b
+                  ><span data-l="en"
+                    >Saqi's own calculator gives every number</span
+                  ><span data-l="ar" lang="ar"
+                    >حاسبة ساقي نفسها تعطي كل رقم</span
+                  ></b
+                >
+                <p>
+                  <span data-l="en"
+                    >Today's weather, FAO guidance and the farm's flow. Plain
+                    arithmetic you can check.</span
+                  ><span data-l="ar" lang="ar"
+                    >طقس اليوم وإرشادات الفاو وتدفّق المزرعة. حساب واضح يمكنك
+                    مراجعته.</span
+                  >
+                </p>
+                <span class="is-ai no"
+                  ><span data-l="en">No AI: sums</span
+                  ><span data-l="ar" lang="ar"
+                    >بلا ذكاء اصطناعي: حساب</span
+                  ></span
+                >
+              </div>
+            </li>
+          </ol>
+          <p class="promise rv">
+            <span data-l="en"
+              >The AI speaks the numbers. It never makes one up.</span
+            ><span data-l="ar" lang="ar"
+              >الذكاء الاصطناعي ينطق الأرقام، ولا يختلق رقماً أبداً.</span
+            >
+          </p>
+          <a class="btn rv" href="/talk" data-keep-lang
+            ><span class="disc" aria-hidden="true"
+              ><svg viewBox="110 120 800 880">
+                <use href="#qaf-shape-paper" /></svg></span
+            ><span data-l="en">Try it now</span
+            ><span data-l="ar" lang="ar">جرّبه الآن</span></a
+          >
+          <figure class="rv">
             <img
-              src="art/imran-valve-640.webp"
+              src="/talk/art/imran-listening-480.webp"
               srcset="
-                art/imran-valve-640.webp   640w,
-                art/imran-valve-1200.webp 1200w
+                /talk/art/imran-listening-480.webp 480w,
+                /talk/art/imran-listening-960.webp 960w
               "
-              sizes="(min-width: 900px) 528px, calc(100vw - 32px)"
-              width="1200"
-              height="900"
-              alt="A clay farm worker turns the valve of an irrigation line between date palms."
-              decoding="async"
+              sizes="(min-width: 900px) 440px, calc(100vw - 32px)"
+              width="960"
+              height="960"
+              alt="A clay farm worker stands between the palms with a phone to his ear, listening."
               loading="lazy"
+              decoding="async"
             />
-            <figcaption class="pair">
-              <span>Imran at the valve: a still from our clay film.</span
-              ><span lang="ar" dir="rtl"
-                >عمران عند الصمّام: لقطة من فيلمنا بالصلصال.</span
+            <figcaption class="caption">
+              <span data-l="en"
+                >Imran listening: a still from our clay film.</span
+              ><span data-l="ar" lang="ar"
+                >عمران يستمع: لقطة من فيلمنا بالصلصال.</span
               >
             </figcaption>
           </figure>
-        </section>
-
-        <section class="about" aria-label="What Saqi does">
-          <div>
-            <h2>What Saqi does</h2>
-            <p>
-              Saqi tells a Liwa date farm how long to run each irrigation line
-              this morning, from the weather forecast, the well water and the
-              farm's own drippers. It also shows how the farm's palms have done
-              since 1986, from free Landsat satellite images.
-            </p>
-          </div>
-          <div lang="ar" dir="rtl">
-            <h2 lang="ar">ماذا يفعل ساقي</h2>
-            <p>
-              يخبر ساقي مزرعة النخيل في ليوا كم دقيقة يعمل كل خط ري هذا الصباح،
-              من توقعات الطقس وماء البئر ونقّاطات المزرعة نفسها. ويُظهر أيضاً
-              حال نخيل المزرعة منذ 1986، من صور أقمار لاندسات الصناعية
-              المجانية.
-            </p>
-          </div>
-        </section>
-      </main>
-
-      <footer>
-        <div>
-          <p>Student prototype for the Tatweer Hackathon, Edition 2.</p>
-          <p>
-            Not a service of any government body, the festival or the sponsor.
-            The demo farm is invented; its numbers are not a result. The
-            picture is a still from our clay film. The Arabic text is machine
-            translated and not yet checked by a native speaker.
-          </p>
-          <p>
-            <a href="https://github.com/Kazemkhani/saqi">The code on GitHub</a>
-          </p>
         </div>
-        <div lang="ar" dir="rtl">
-          <p>نموذج طلابي لهاكاثون تطوير، النسخة الثانية.</p>
-          <p>
-            ليس خدمة لأي جهة حكومية أو للمهرجان أو للراعي. المزرعة التجريبية
-            مُتخيَّلة، وأرقامها ليست نتيجة. الصورة لقطة من فيلمنا بالصلصال.
+      </section>
+
+      <!-- (e) Why it matters. A leader quote from story/STORY-BRIEF.md goes here once it is verified; none is invented. -->
+      <section class="screen why" id="why">
+        <div class="wrap">
+          <p class="eyebrow rv">
+            <span data-l="en">Why it matters</span
+            ><span data-l="ar" lang="ar">لماذا يهمّ</span>
           </p>
+          <h2 class="rv step">
+            <span data-l="en"
+              >Every litre counts toward the UAE's water goals.</span
+            ><span data-l="ar" lang="ar"
+              >كل لتر يُحسب في أهداف الإمارات المائية.</span
+            >
+          </h2>
+          <div class="goals">
+            <div class="goal rv">
+              <div class="g num">21%</div>
+              <p>
+                <span data-l="en"
+                  >less total water demand: the target of the UAE Water Security
+                  Strategy 2036.</span
+                ><span data-l="ar" lang="ar"
+                  >خفض إجمالي الطلب على المياه: هدف استراتيجية الأمن المائي
+                  لدولة الإمارات 2036.</span
+                >
+              </p>
+              <p class="src">
+                <a
+                  href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036"
+                  >u.ae</a
+                >
+              </p>
+            </div>
+            <div class="goal rv" style="--d: 100ms">
+              <div class="g num">84%</div>
+              <p>
+                <span data-l="en"
+                  >of Abu Dhabi's groundwater goes to farms: 1,756 million cubic
+                  metres a year.</span
+                ><span data-l="ar" lang="ar"
+                  >من المياه الجوفية في أبوظبي تذهب إلى الزراعة: 1,756 مليون متر
+                  مكعب في السنة.</span
+                >
+              </p>
+              <p class="src">
+                <a
+                  href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature"
+                  ><span data-l="en">EAD, 2021</span
+                  ><span data-l="ar" lang="ar"
+                    >هيئة البيئة - أبوظبي، 2021</span
+                  ></a
+                >
+              </p>
+            </div>
+            <div class="goal rv" style="--d: 200ms">
+              <div class="g small">
+                <span data-l="en">The last step</span
+                ><span data-l="ar" lang="ar">الخطوة الأخيرة</span>
+              </div>
+              <p>
+                <span data-l="en"
+                  >EAD and ADAFSA hold the data and a web calculator. Saqi
+                  carries the advice to the person at the valve.</span
+                ><span data-l="ar" lang="ar"
+                  >تملك هيئة البيئة وجهاز أبوظبي للزراعة والسلامة الغذائية
+                  البيانات وحاسبة على الإنترنت. يحمل ساقي النصيحة إلى الشخص عند
+                  الصمّام.</span
+                >
+              </p>
+            </div>
+          </div>
         </div>
-      </footer>
+      </section>
+
+      <!-- (f) One big call to action. -->
+      <section class="screen cta" id="start" data-dock-hide>
+        <h2 class="rv step">
+          <span data-l="en">Ask Saqi how long to water today.</span
+          ><span data-l="ar" lang="ar">اسأل ساقي كم تسقي اليوم.</span>
+        </h2>
+        <a
+          class="call"
+          href="/talk"
+          data-keep-lang
+          data-test="home-talk"
+          aria-label="Talk to Saqi"
+        >
+          <svg viewBox="110 120 800 880" aria-hidden="true">
+            <use href="#qaf-shape" />
+          </svg>
+        </a>
+        <a class="call-label" href="/talk" data-keep-lang tabindex="-1"
+          ><span data-l="en">Talk to Saqi</span
+          ><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a
+        >
+        <p class="sub">
+          <span data-l="en"
+            >By voice, in five languages. It needs your microphone.</span
+          ><span data-l="ar" lang="ar"
+            >بالصوت، بخمس لغات. يحتاج إلى الميكروفون.</span
+          >
+        </p>
+        <ul class="routes">
+          <li>
+            <a href="/map/" data-keep-lang data-test="home-map"
+              ><span
+                ><span data-l="en">See the farm map</span
+                ><span data-l="ar" lang="ar">شاهد خريطة المزارع</span></span
+              ><span class="arrow" aria-hidden="true">&rarr;</span></a
+            >
+          </li>
+          <li>
+            <a href="/card/F-00" data-keep-lang data-test="home-card-route"
+              ><span
+                ><span data-l="en">Open the demo farm card</span
+                ><span data-l="ar" lang="ar"
+                  >افتح بطاقة المزرعة التجريبية</span
+                ></span
+              ><span class="arrow" aria-hidden="true">&rarr;</span></a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p><span lang="en" dir="ltr">Student prototype for the Tatweer Hackathon, Edition 2. Not a service of any government body, the festival or the sponsor.</span> <span data-l="ar" lang="ar">نموذج طلابي لهاكاثون تطوير، النسخة الثانية. ليس خدمة لأي جهة حكومية أو للمهرجان أو للراعي.</span></p>
+        <div class="links">
+          <button type="button" class="chip-btn" data-about>
+            <span data-l="en">About this prototype</span
+            ><span data-l="ar" lang="ar">عن هذا النموذج</span>
+          </button>
+          <a class="chip-btn" href="https://github.com/Kazemkhani/saqi"
+            ><span data-l="en">The code</span
+            ><span data-l="ar" lang="ar">الشيفرة</span></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <div class="dock">
+      <a class="btn" href="/talk" data-keep-lang
+        ><span class="disc" aria-hidden="true"
+          ><svg viewBox="110 120 800 880">
+            <use href="#qaf-shape-paper" /></svg></span
+        ><span data-l="en">Talk to Saqi</span
+        ><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a
+      >
     </div>
 
-    <script>
-      // The symbol arrives once, on twos (12 frames a second), as in the brand guide: the bowl is
-      // drawn, the teal soaks in, the first dot falls, the second dot locks the letter, one settle.
-      // Silent on arrival; the ElevenLabs sounds load and play only after a tap on "Play with sound".
-      // With reduced motion the symbol is complete and still.
-      (function () {
-        "use strict";
-        var FRAME = 1000 / 12;
-        var reduce =
-          window.matchMedia &&
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var $ = function (id) {
-          return document.getElementById(id);
-        };
-        var fill = $("bowl-fill"),
-          line = $("bowl-line"),
-          d1 = $("d1"),
-          d2 = $("d2"),
-          all = $("all"),
-          soak = $("soak");
-        var playing = false,
-          t0 = 0,
-          cues = {},
-          withSound = false;
+    <dialog class="about" id="about" aria-labelledby="about-title">
+      <div class="about-in">
+        <div class="about-head">
+          <h2 id="about-title">
+            <span data-l="en">About this prototype</span
+            ><span data-l="ar" lang="ar">عن هذا النموذج</span>
+          </h2>
+          <button type="button" class="chip-btn" data-close>
+            <span data-l="en">Close</span
+            ><span data-l="ar" lang="ar">إغلاق</span>
+          </button>
+        </div>
+        <ul>
+          <li>
+            <span data-l="en"
+              >A student prototype for the Tatweer Hackathon, Edition 2. Not a
+              service of any government body, the festival or the sponsor.</span
+            ><span data-l="ar" lang="ar"
+              >نموذج طلابي لهاكاثون تطوير، النسخة الثانية. ليس خدمة لأي جهة
+              حكومية أو للمهرجان أو للراعي.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"
+              ><b>Stand-in farm.</b> Farm F-00 and its minutes are invented to
+              show the message. STAND-IN DATA, NOT A RESULT.</span
+            ><span data-l="ar" lang="ar"
+              ><b>مزرعة تجريبية.</b> المزرعة F-00 ودقائقها مُتخيَّلة لعرض الرسالة.
+              بيانات تجريبية، ليست نتيجة.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"
+              ><b>Real squares.</b> The 263 squares and the 76 lost are measured
+              palm vigour from Landsat, 1986 to 2025, labelled by our written
+              rule v1-desk. A square is 90 m, not a farm. Palm vigour from
+              Landsat (satellite), not a salt measurement.</span
+            ><span data-l="ar" lang="ar"
+              ><b>مربعات حقيقية.</b> المربعات الـ263 والـ76 المفقودة هي حيوية
+              نخيل مُقاسة من لاندسات، من 1986 إلى 2025، وفق قاعدتنا المكتوبة
+              v1-desk. المربع 90 متراً، وليس مزرعة. حيوية النخيل من القمر
+              الصناعي، وليست قياساً للملوحة.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"
+              ><b>Machine voice, machine translation.</b> The message is read by
+              an ElevenLabs machine voice. Urdu, Bengali, Malayalam and Arabic
+              are machine translated, not yet checked by a native speaker. So is
+              the Arabic on this page.</span
+            ><span data-l="ar" lang="ar"
+              ><b>صوت آلي وترجمة آلية.</b> تقرأ الرسالة صوتٌ آلي من ElevenLabs.
+              الأردية والبنغالية والمالايالامية والعربية مترجمة آلياً، ولم
+              يراجعها متحدث أصلي بعد، وكذلك العربية في هذه الصفحة.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"><b>Saqi advises. The owner decides.</b></span
+            ><span data-l="ar" lang="ar"><b>ساقي ينصح، والمالك يقرّر.</b></span>
+          </li>
+          <li>
+            <span data-l="en"
+              >The pictures are stills from our own clay film.</span
+            ><span data-l="ar" lang="ar">الصور لقطات من فيلمنا بالصلصال.</span>
+          </li>
+        </ul>
+        <div class="sources" lang="en" dir="ltr">
+          <p>
+            Landsat 4, 5, 7, 8 and 9 images courtesy of the U.S. Geological
+            Survey. Weather data by Open-Meteo.com (CC BY 4.0).
+          </p>
+          <p>
+            Groundwater:
+            <a
+              href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature"
+              >EAD, 2021</a
+            >. Salinity and yield:
+            <a
+              href="http://www.fao.org/fileadmin/user_upload/GSP/GSOWA23/GSOWA23_Presentations/DAY_2/Theme2-03-_Bayan_Athamneh-GSOWA23-_Abu_Dhabi_s_Integrated_Approach.pdf"
+              >EAD at FAO GSOWA23</a
+            >. Strategy:
+            <a
+              href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036"
+              >UAE Water Security Strategy 2036</a
+            >.
+          </p>
+          <p>
+            How the numbers are made:
+            <a href="https://github.com/Kazemkhani/saqi">the code on GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </dialog>
 
-        function clamp(x) {
-          return x < 0 ? 0 : x > 1 ? 1 : x;
-        }
-        function prog(t, a, b) {
-          return clamp((t - a) / (b - a));
-        }
-        function q(p, n) {
-          return Math.floor(p * n) / n;
-        }
-        function dot(el, p, landedAt, t) {
-          var y = -70 * (1 - p),
-            squash = p >= 1 && t - landedAt < FRAME * 1.5;
-          el.setAttribute(
-            "transform",
-            "translate(0 " +
-              y.toFixed(1) +
-              ") translate(12 0) scale(" +
-              (squash ? "1.16 0.8" : "1 1") +
-              ") translate(-12 0)",
-          );
-          el.style.opacity = p > 0 ? 1 : 0;
-        }
-        function render(t) {
-          var a = q(prog(t, 150, 1050), 11);
-          line.setAttribute("stroke-dashoffset", (1000 * (1 - a)).toFixed(0));
-          var f = q(prog(t, 950, 1350), 5);
-          fill.setAttribute("opacity", f.toFixed(2));
-          line.setAttribute("opacity", (1 - f).toFixed(2));
-          dot(d1, q(prog(t, 1350, 1600), 3), 1600, t);
-          dot(d2, q(prog(t, 1600, 1850), 3), 1850, t);
-          var s = prog(t, 1850, 2400),
-            sink = t > 1850 && t < 1850 + FRAME * 2 ? 1.2 : 0;
-          all.setAttribute(
-            "transform",
-            "translate(127 " + (275 + sink * 4.4).toFixed(1) + ") scale(4.4)",
-          );
-          var sq = q(s, 6);
-          soak.setAttribute("rx", (20 + 80 * sq).toFixed(1));
-          soak.setAttribute("ry", (3 + 10 * sq).toFixed(1));
-          soak.setAttribute(
-            "opacity",
-            s > 0 && s < 1 ? (0.7 * (1 - sq)).toFixed(2) : 0,
-          );
-        }
-        function tick(now) {
-          if (!playing) return;
-          var t = now - t0;
-          render(Math.floor(t / FRAME) * FRAME);
-          if (withSound) {
-            if (!cues.a && t >= 150) cues.a = sound("arrival");
-            if (!cues.d1 && t >= 1600) cues.d1 = sound("drop");
-            if (!cues.d2 && t >= 1850) cues.d2 = sound("drop2");
-            if (!cues.s && t >= 1900) cues.s = sound("settle");
-          }
-          if (t < 2500) requestAnimationFrame(tick);
-          else {
-            playing = false;
-            render(99999);
-          }
-        }
-        function play(sounds) {
-          withSound = sounds;
-          if (reduce) {
-            render(99999);
-            if (sounds) {
-              sound("drop2");
-              setTimeout(function () {
-                sound("settle");
-              }, 120);
-            }
-            return;
-          }
-          playing = true;
-          cues = {};
-          t0 = performance.now();
-          render(0);
-          requestAnimationFrame(tick);
-        }
+    <!-- The qaf, drawn once and used by every disc on the page. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <g id="qaf-shape" transform="translate(127 275) scale(4.4)">
+          <path
+            fill="#146D69"
+            fill-rule="evenodd"
+            d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
+          />
+          <path
+            transform="translate(100 -12)"
+            fill="#CA824B"
+            d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
+          />
+          <path
+            transform="translate(133 -16)"
+            fill="#CA824B"
+            d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
+          />
+        </g>
+        <g id="qaf-shape-paper" transform="translate(127 275) scale(4.4)">
+          <path
+            fill="#F7F3EC"
+            fill-rule="evenodd"
+            d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
+          />
+          <path
+            transform="translate(100 -12)"
+            fill="#CA824B"
+            d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
+          />
+          <path
+            transform="translate(133 -16)"
+            fill="#CA824B"
+            d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
+          />
+        </g>
+      </defs>
+    </svg>
 
-        // The recorded sounds (made with ElevenLabs to the brand brief), fetched on the first tap only.
-        var ctx = null,
-          buffers = {},
-          loaded = null;
-        function load() {
-          if (loaded) return loaded;
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return (loaded = Promise.resolve());
-          ctx = new AC();
-          loaded = Promise.all(
-            ["arrival", "drop", "drop2", "settle"].map(function (name) {
-              var file = name === "drop2" ? "drop-2" : name;
-              return fetch("brand/sound/saqi-" + file + ".mp3")
-                .then(function (r) {
-                  return r.arrayBuffer();
-                })
-                .then(function (b) {
-                  return new Promise(function (ok, no) {
-                    ctx.decodeAudioData(b, ok, no);
-                  });
-                })
-                .then(function (buf) {
-                  buffers[name] = buf;
-                })
-                .catch(function () {
-                  /* a missing sound stays silent */
-                });
-            }),
-          );
-          return loaded;
+    <script id="voice-lines" type="application/json">
+      {
+        "en": {
+          "t": "Good morning. Today, Thursday: Line 1, 185 minutes. Line 2, 180 minutes. On Friday, add one long flush to wash the salt below the roots: Line 1, 290 more minutes. Line 2, 280 more minutes. This is advice. The owner decides.",
+          "d": 21.9,
+          "c": [2.69, 5.8, 13.23, 16.36]
+        },
+        "ar": {
+          "t": "صباح الخير. اليوم، الخميس: الخط 1، 185 دقيقة. الخط 2، 180 دقيقة. يوم الجمعة، زيد غسلة وحدة طويلة عشان الملح ينزل تحت الجذور: الخط 1، 290 دقيقة زيادة. الخط 2، 280 دقيقة زيادة. هذي نصيحة. والقرار لصاحب المزرعة.",
+          "d": 25.4,
+          "c": [2.67, 6.37, 14.77, 18.38]
+        },
+        "ur": {
+          "t": "صبح بخیر۔ آج، جمعرات: لائن 1، 185 منٹ۔ لائن 2، 180 منٹ۔ جمعہ کو ایک لمبا فلش بھی کریں، تاکہ نمک جڑوں سے نیچے چلا جائے: لائن 1، 290 منٹ مزید۔ لائن 2، 280 منٹ مزید۔ یہ مشورہ ہے۔ فیصلہ مالک کرے گا۔",
+          "d": 24.0,
+          "c": [2.22, 4.53, 14.33, 17.56]
+        },
+        "bn": {
+          "t": "শুভ সকাল। আজ, বৃহস্পতিবার: লাইন 1, 185 মিনিট। লাইন 2, 180 মিনিট। শুক্রবার একবার লম্বা ফ্লাশও দিন, যাতে লবণ শিকড়ের নিচে নেমে যায়: লাইন 1, আরও 290 মিনিট। লাইন 2, আরও 280 মিনিট। এটা পরামর্শ। মালিক সিদ্ধান্ত নেবেন।",
+          "d": 21.0,
+          "c": [2.76, 5.48, 12.62, 15.75]
+        },
+        "ml": {
+          "t": "സുപ്രഭാതം. ഇന്ന്, വ്യാഴാഴ്ച: ലൈൻ 1, 185 മിനിറ്റ്. ലൈൻ 2, 180 മിനിറ്റ്. വെള്ളിയാഴ്ച ഉപ്പ് വേരുകൾക്ക് താഴേക്ക് പോകാൻ ഒരു നീണ്ട ഫ്ലഷ് കൂടി ചെയ്യുക: ലൈൻ 1, 290 മിനിറ്റ് കൂടി. ലൈൻ 2, 280 മിനിറ്റ് കൂടി. ഇത് ഉപദേശമാണ്. ഉടമയാണ് തീരുമാനിക്കുന്നത്.",
+          "d": 22.5,
+          "c": [2.75, 5.73, 13.47, 16.44]
         }
-        function sound(name) {
-          if (!ctx || !buffers[name]) return 1;
-          var s = ctx.createBufferSource();
-          s.buffer = buffers[name];
-          s.connect(ctx.destination);
-          s.start();
-          return 1;
-        }
-
-        $("replay").addEventListener("click", function () {
-          if (ctx && ctx.state === "suspended") ctx.resume();
-          load().then(function () {
-            if (ctx && ctx.state === "suspended") ctx.resume();
-            play(true);
-          });
-        });
-        play(false);
-      })();
+      }
     </script>
+    <script src="/s/saqi.js" defer></script>
+    <script src="/vendor/gsap-3.15.1/gsap.min.js" defer></script>
+    <script src="/vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
+    <script src="/s/home.js" defer></script>
   </body>
 </html>

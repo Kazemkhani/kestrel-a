@@ -1,37 +1,6 @@
 /* Saqi farm card. Brand: Paper background, Deep Palm text, Noto Sans and Noto Sans Arabic.
    Colours from the Saqi brand kit (GUIDELINES.md); states: Steady Frond Green, Slipping Sand Ink,
    Lost Deep Palm, always with Paper text and the state's word. */
-@font-face {
-  font-family: "Noto Sans";
-  font-weight: 400;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Noto Sans";
-  font-weight: 500;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Noto Sans";
-  font-weight: 700;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-700.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Noto Sans Arabic";
-  font-weight: 400;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-arabic-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Noto Sans Arabic";
-  font-weight: 600;
-  font-display: swap;
-  src: url("/card/assets/noto-sans-arabic-600.woff2") format("woff2");
-}
-
 :root {
   --teal: #146d69;
   --deep: #193f38;
@@ -361,6 +330,83 @@ footer ul {
   margin: 4px 0;
   padding-inline-start: 18px;
 }
+/* The site around the card (shared layer /s/saqi.css): headlines in the display face, the sheet arrives once. */
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+html[lang="ar"] h1,
+html[lang="ar"] h2 {
+  font-weight: 800;
+}
+h1 {
+  font-size: 36px;
+  line-height: 1.1;
+}
+h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+html[lang="ar"] h2 {
+  line-height: 1.5;
+}
+.print-only {
+  display: none;
+}
+.band {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding: 7px 16px;
+  text-align: center;
+}
+html[dir="rtl"] .band .own {
+  font-size: 15px;
+}
+.machine {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.langs .chip-btn {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+footer .chip-btn {
+  margin-top: 8px;
+}
+ol.s4 {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+ol.s4 li {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+@media (min-width: 860px) {
+  ol.s4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: sheet-rise var(--dur-reveal) var(--ease-out) both;
+  }
+  @keyframes sheet-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+}
 @media (max-width: 480px) {
   h1 {
     font-size: 27px;
@@ -385,6 +431,10 @@ footer ul {
   }
 }
 @media print {
+  .print-only { display: block; }
+  main { animation: none !important; }
+  ol.s4 { display: block; padding-inline-start: 18px; list-style: decimal; }
+  ol.s4 li { background: none; border: 0; padding: 0; font-size: inherit; }
   @page { size: A4 portrait; margin: 9mm 11mm; }
   html, body { background: #fff; }
   body { font-size: 9.5pt; line-height: 1.35; }
