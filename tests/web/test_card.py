@@ -40,6 +40,10 @@ def test_arabic_card_is_right_to_left_and_labelled(monkeypatch):
     assert "بطاقة المزرعة" in t and "STAND-IN DATA, NOT A RESULT" in t
     assert "Machine translated, not yet checked by a native speaker" in t and "ترجمة آلية" in t
     assert 'class="chart"' in t and "direction: ltr" not in t  # the chart keeps years left to right via CSS
+    # the banner: Arabic first, the English line on its own line below, never wrapped into the Arabic
+    band = re.search(r'<div class="band" data-test="standin-band">(.*?)</div>', t).group(1)
+    assert band == ('<span class="own">بيانات تجريبية، ليست نتيجة</span>'
+                    '<span lang="en" dir="ltr" class="en">STAND-IN DATA, NOT A RESULT</span>')
 
 
 def test_no_money_and_no_cause_of_decline(monkeypatch):

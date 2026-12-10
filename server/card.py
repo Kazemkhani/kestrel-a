@@ -236,8 +236,11 @@ def render_card(profile: dict, access: str, lang: str, day: date) -> str:
     keyq = ""  # a secret never travels in a link
     symbol = (CARD / "saqi-symbol.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" ', 1)
     def both(key: str) -> str:
+        """The page's own language first; on the Arabic page the English required line sits on its own line below,
+        never wrapped into the Arabic sentence."""
         en = s.get(key + "_en")
-        return esc(s[key]) + (f' <span lang="en" dir="ltr" class="en">{esc(en)}</span>' if en else "")
+        own = f'<span class="own">{esc(s[key])}</span>'
+        return own + (f'<span lang="en" dir="ltr" class="en">{esc(en)}</span>' if en else "")
 
     band = f'<div class="band" data-test="standin-band">{both("band")}</div>' if profile.get("fixture") else ""
     machine = (f'<div class="machine" data-test="machine-label">{both("machine_label")}</div>'
@@ -265,7 +268,7 @@ def render_card(profile: dict, access: str, lang: str, day: date) -> str:
 {section_water(view, reason, show_measured, s, lang)}
 {section_well(profile, day, show_measured, s, lang)}
 <section data-test="card-satellite"><h2>{esc(s['s4_title'])}</h2><ol class="s4"><li>{esc(s['s4_1'])}</li><li>{esc(s['s4_2'])}</li><li>{esc(s['s4_3'])}</li></ol></section>
-<footer><p class="advises">{esc(s['advises'])}</p><p>{both('footer')}</p>
+<footer><p class="advises">{esc(s['advises'])}</p><p class="both">{both('footer')}</p>
 <p>{esc(s['credits_title'])}:</p><ul>{''.join(f'<li>{esc(x)}</li>' for x in credits)}</ul></footer>
 </main></body></html>
 """

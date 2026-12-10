@@ -41,7 +41,7 @@
   --paper: #f7f3ec;
   --line: #d9d1c3;
   --muted: #4a5a55;
-  --band: #7a1f1f;
+  --band: #193f38;
   --latin: "Noto Sans", "Segoe UI", system-ui, sans-serif;
   --arabic: "Noto Sans Arabic", "Noto Sans", "Geeza Pro", Tahoma, sans-serif;
 }
@@ -62,17 +62,48 @@ html[lang="ar"] body {
 }
 .band {
   background: var(--band);
-  color: #fff;
+  color: var(--paper);
   font: 700 16px/1.4 var(--latin);
   padding: 8px 16px;
   min-height: 16px;
 }
 .machine {
-  background: #fff4d6;
+  background: var(--paper);
   color: var(--deep);
   font-size: 14px;
   padding: 6px 16px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--line);
+}
+/* On the Arabic page the banner reads right to left in Arabic, with the English line on its own line below. */
+.band .own,
+.band .en,
+.machine .own,
+.machine .en,
+.both .own,
+.both .en {
+  display: block;
+}
+html[dir="rtl"] .band .own {
+  font: 600 17px/1.5 var(--arabic);
+}
+html[dir="rtl"] .machine .own {
+  font: 400 15px/1.6 var(--arabic);
+}
+.band .en {
+  font: 500 13px/1.4 var(--latin);
+  letter-spacing: 0.02em;
+}
+html[dir="ltr"] .band .en {
+  font: inherit;
+}
+.machine .en,
+.both .en {
+  font: 400 13px/1.5 var(--latin);
+}
+html[dir="rtl"] .band .en,
+html[dir="rtl"] .machine .en,
+html[dir="rtl"] .both .en {
+  text-align: right;
 }
 main {
   max-width: 780px;
