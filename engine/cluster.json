@@ -1,0 +1,15 @@
+{
+  "fixture": false,
+  "name_en": "Mezaira'a cluster",
+  "name_ar": "تجمع مزيرعة",
+  "name_ar_note": "draft, to be checked by a native speaker",
+  "bbox": [53.705, 23.086, 53.745, 23.119],
+  "bbox_note": "about 4.1 km east to west and 3.7 km south to north, about 3 km west of Mezaira'a, Liwa; the box of the Landsat views made for WP-05 (engine/pick_view.py), which holds the two Check-in 2 plots and the farm groups around them",
+  "crs": "EPSG:32639",
+  "crs_note": "every Landsat Collection 2 Level-2 scene over the box is path 161, row 44, in EPSG:32639 with its pixel corners at 15 m past a multiple of 30 m; checked on ten scenes from 1987 to 2023 on 2026-12-10",
+  "pixel_m": 30,
+  "grid_phase_m": 15,
+  "cell_pixels": 3,
+  "chosen_by_role": "AI session working for the team leader, covering Lane 2",
+  "chosen_on": "2026-12-10"
+}

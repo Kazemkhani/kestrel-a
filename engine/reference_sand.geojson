@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "fixture": false,
+  "note": "Bare dune sand inside the Mezaira'a cluster, for the per-year bare-sand level (docs/METHOD.md#labels). Drawn on 2026-12-10 on a view of each pixel's highest annual vigour, 1986 to 2025, in dune areas away from every farm group. Checked before any cell was labelled: no pixel in these boxes had an annual NDVI above 0.14 in any year.",
+  "features": [
+    {"type": "Feature", "properties": {"ref_id": "R-1", "where": "dunes south-west of the farm groups"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.707, 23.091], [53.717, 23.091], [53.717, 23.098], [53.707, 23.098], [53.707, 23.091]]]}},
+    {"type": "Feature", "properties": {"ref_id": "R-2", "where": "dunes south-east, east of the southern farm group"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.738, 23.089], [53.745, 23.089], [53.745, 23.096], [53.738, 23.096], [53.738, 23.089]]]}},
+    {"type": "Feature", "properties": {"ref_id": "R-3", "where": "dunes north of the north-eastern farm row"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.726, 23.1155], [53.740, 23.1155], [53.740, 23.119], [53.726, 23.119], [53.726, 23.1155]]]}},
+    {"type": "Feature", "properties": {"ref_id": "R-4", "where": "dunes at the west edge"},
+     "geometry": {"type": "Polygon", "coordinates": [[[53.705, 23.106], [53.709, 23.106], [53.709, 23.112], [53.705, 23.112], [53.705, 23.106]]]}}
+  ]
+}
