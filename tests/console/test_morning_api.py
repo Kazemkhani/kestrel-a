@@ -51,3 +51,27 @@ def test_no_forecast_means_keep_usual(monkeypatch):
     assert j["status"] == "keep_usual"
     assert j["lines"] == [] and j["outputs"]["run_minutes"]["value"] is None
     assert j["spoken"]["text"].startswith("Good morning. Today, keep your usual schedule.")
+
+
+def test_farm_level_minutes_are_the_longest_line_never_null_on_an_advice_day(monkeypatch):
+    j = get(monkeypatch, farm="F-00", lang="en", date="2026-12-10").json()
+    runs = {x["line_id"]: x["run_minutes"]["value"] for x in j["lines"]}
+    flushes = {x["line_id"]: x["flush_minutes"]["value"] for x in j["lines"]}
+    assert len(set(runs.values())) > 1, "the stand-in's lines differ, which is the case this covers"
+    out = j["outputs"]
+    assert out["run_minutes"]["value"] == max(runs.values())
+    assert out["run_minutes"]["line_id"] == max(runs, key=runs.get)
+    assert "longest line" in out["run_minutes"]["assumption"] and "why_missing" not in out["run_minutes"]
+    assert out["flush_minutes"]["value"] == max(flushes.values())
+    assert out["flush_minutes"]["line_id"] == max(flushes, key=flushes.get)
+    assert j["calculator_version"] == "morning-1"  # filled, not removed: the contract keeps its fields
+
+
+def test_the_voice_tool_and_the_card_still_read_per_line_minutes(monkeypatch):
+    monkeypatch.setenv("OFFLINE", "1")
+    c = TestClient(app)
+    calc = c.get("/api/morning-line", params={"farm": "F-00", "lang": "en", "date": "2026-12-10"}).json()
+    tool = c.get("/api/agent/tools/get_morning_line", params={"farm": "F-00", "lang": "en", "date": "2026-12-10"}).json()
+    assert [ln["run_minutes"] for ln in tool["lines"]] == [ln["run_minutes"]["value"] for ln in calc["lines"]]
+    card = c.get("/card/F-00", params={"lang": "en", "date": "2026-12-10"})
+    assert card.status_code == 200 and 'data-test="card-water"' in card.text and "Needed: about" in card.text

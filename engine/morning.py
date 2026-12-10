@@ -448,6 +448,17 @@ def advise(farm: dict, weather: dict | None, constants: dict, day: date) -> dict
             return v
         return num(None, unit, "simulated", calc_src, assumption, why_missing=by_line if lines_out else why)
 
+    def longest_line(key, unit, what):
+        """The farm's minutes are the longest line's: the watering is done only when that line is done. Each line's
+        own minutes stay under lines, and the voice line and the card read those."""
+        if not lines_out:
+            return num(None, unit, "simulated", calc_src, what, why_missing=why)
+        top = max(lines_out, key=lambda x: x[key]["value"])
+        v = num(top[key]["value"], unit, "simulated", calc_src,
+                f"the longest line's {what} ({top['line_id']}); each line's own minutes are under lines")
+        v["line_id"] = top["line_id"]
+        return v
+
     outputs = {
         "net_l_per_palm": num(round(today_need["net_l"], 1) if today_need else None, "litres per palm per day",
                               "simulated", calc_src, "crop need in millimetres times the area each palm draws from",
@@ -455,10 +466,11 @@ def advise(farm: dict, weather: dict | None, constants: dict, day: date) -> dict
         "gross_l_per_palm": num(round(today_need["crop_gross_l"], 1) if today_need else None, "litres per palm per day",
                                 "simulated", calc_src, "crop need per palm divided by the bucket test's efficiency",
                                 why_missing=why),
-        "run_minutes": farm_level("run_minutes", "minutes", "gross need divided by flow per palm, rounded up"),
+        "run_minutes": longest_line("run_minutes", "minutes", "run: gross need divided by flow per palm, rounded up"),
         "current_run_minutes": farm_level("current_run_minutes", "minutes", "as recorded for each line"),
         "flush_day": flush_day.isoformat() if (flush_day and status == "advice") else None,
-        "flush_minutes": farm_level("flush_minutes", "minutes", "the week's leaching water divided by flow per palm"),
+        "flush_minutes": longest_line("flush_minutes", "minutes",
+                                      "flush: the week's leaching water divided by flow per palm"),
         "week_total_l_per_palm": farm_level("week_total_l_per_palm", "litres per palm per week",
                                             "advised minutes times flow per palm"),
         "week_floor_l_per_palm": num(round(week_floor, 1) if week else None, "litres per palm per week", "simulated",
