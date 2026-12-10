@@ -15,6 +15,7 @@ from fastapi import FastAPI, Request
 from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from agent.server import router as agent_router
@@ -35,6 +36,29 @@ def site_dir() -> Path:
 install_log_filter()  # access logs never keep a key=, code= or token= value
 
 app = FastAPI(title="Saqi", docs_url=None, redoc_url=None, openapi_url=None)
+
+# The site's public text goes out compressed (the map's vigour.json is 500 KB as text, about 40 KB compressed), so
+# a page stays light on a phone on 4G. Pictures, sound and fonts are compressed already and pass through untouched.
+# A farm's answers (/api/ and /card/<farm>) are never compressed: they can carry a private farm's numbers next to
+# what a visitor sends, and they keep their own Vary header exactly.
+ALREADY_COMPRESSED = (".webp", ".png", ".jpg", ".jpeg", ".mp3", ".m4a", ".woff2", ".ico")
+
+
+class TextGZip:
+    def __init__(self, inner):
+        self.inner = inner
+        self.gzip = GZipMiddleware(inner, minimum_size=1024)
+
+    async def __call__(self, scope, receive, send):
+        path = scope.get("path", "").lower()
+        private = path.startswith("/api/") or (path.startswith("/card/") and not path.startswith("/card/assets/"))
+        if scope["type"] == "http" and not private and not path.endswith(ALREADY_COMPRESSED):
+            await self.gzip(scope, receive, send)
+        else:
+            await self.inner(scope, receive, send)
+
+
+app.add_middleware(TextGZip)
 
 
 @app.exception_handler(StarletteHTTPException)

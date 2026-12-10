@@ -102,7 +102,7 @@ def chart_svg(plots: list[dict], vig: dict, s: dict) -> tuple[str, int]:
         out.append(f'<text x="{L - 6}" y="{yv(v) + 4:.1f}" font-size="11" text-anchor="end" fill="#4a5a55">{v:.1f}</text>')
     for y in range(first + (5 - first % 5) % 5, last + 1, 5):
         out.append(f'<text x="{x(y):.1f}" y="{H - 8}" font-size="11" text-anchor="middle" fill="#4a5a55">{y}</text>')
-    out.append(f'<text x="{L}" y="{T + 2}" font-size="10" fill="#4a5a55" dy="-1">{esc(s["axis_vigour"])}</text>')
+    out.append(f'<text class="axis" x="{L}" y="{T + 2}" font-size="10" fill="#4a5a55" dy="-1">{esc(s["axis_vigour"])}</text>')
     for p in plots:
         st = p["label"]["state"]
         seg, path = [], []

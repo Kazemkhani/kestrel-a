@@ -28,14 +28,18 @@
         font-weight: 700;
         font-display: swap;
       }
+      /* Saqi brand kit tokens (docs/DESIGN.md). The state colours are data; Saqi Teal is the one accent. */
       :root {
         --paper: #f7f3ec;
+        --raised: #fcfaf6;
         --deep: #193f38;
         --steady: #486e4e;
         --slipping: #9c5e2e;
         --lost: #193f38;
         --teal: #146d69;
-        --line: #d9d1c3;
+        --soft: rgba(25, 63, 56, 0.74);
+        --line: rgba(25, 63, 56, 0.12);
+        --shadow: 0 12px 32px -16px rgba(25, 63, 56, 0.28);
       }
       * {
         box-sizing: border-box;
@@ -47,6 +51,11 @@
         font:
           400 17px/1.6 "Noto Sans",
           sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+      :focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 2px;
       }
       .band {
         background: var(--deep);
@@ -54,7 +63,8 @@
         font:
           700 16px/1.4 "Noto Sans",
           sans-serif;
-        padding: 8px 12px;
+        padding: 9px 16px;
+        letter-spacing: 0.02em;
       }
       header,
       main,
@@ -64,57 +74,92 @@
         padding: 0 16px;
       }
       .lockup {
-        display: block;
-        width: 180px;
-        margin: 20px 0 4px;
+        display: inline-block;
+        margin: 20px 0 8px;
+        padding: 6px 0;
       }
       .lockup img {
         display: block;
-        width: 180px;
+        width: 168px;
         height: auto;
       }
       h1 {
-        font-size: 32px;
+        font-size: 36px;
         line-height: 1.2;
-        margin: 12px 0 4px;
+        letter-spacing: -0.01em;
+        margin: 16px 0 8px;
       }
       @media (max-width: 480px) {
         h1 {
-          font-size: 26px;
+          font-size: 28px;
         }
       }
       h2 {
         font-size: 20px;
+        line-height: 1.35;
         margin: 0 0 8px;
+      }
+      header .caption {
+        max-width: 46em;
+        font-size: 16px;
+        color: var(--soft);
+        margin: 0 0 6px;
+      }
+      header .vigour-line {
+        color: var(--teal);
+        font-weight: 600;
+        margin-bottom: 0;
       }
       .caption {
         font:
-          500 14px/1.5 "Noto Sans",
+          500 14px/1.55 "Noto Sans",
           sans-serif;
-      }
-      .vigour-line {
-        font-weight: 700;
       }
       .layout {
         display: grid;
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        gap: 20px;
+        gap: 32px;
         align-items: start;
+        margin-top: 24px;
       }
       @media (max-width: 860px) {
         .layout {
           grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
         }
       }
       .panel {
-        border-top: 2px solid var(--line);
-        padding: 12px 0 4px;
+        padding: 0;
+      }
+      /* The cell panel: one raised surface beside the map on a wide screen, under it on a phone. */
+      #cell-panel {
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 20px 20px 16px;
+      }
+      #cell-panel .caption {
+        color: var(--soft);
+      }
+      /* The map in one calm frame, its controls in one row above it. */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        align-items: center;
+        margin: 0 0 12px;
+      }
+      #map {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #e9dccb;
       }
       #map svg {
         width: 100%;
         height: auto;
         display: block;
-        border-radius: 4px;
       }
       #map image {
         image-rendering: pixelated;
@@ -139,7 +184,7 @@
       }
       #picked {
         min-height: 1.6em;
-        margin: 8px 0 0;
+        margin: 10px 0 0;
       }
       /* Cell edges stay the same width on screen at every zoom. */
       .cell {
@@ -164,56 +209,72 @@
         stroke-width: 1.2;
         stroke-opacity: 0.8;
       }
+      /* A control group is one segmented strip: the label, then joined buttons. */
       .controls {
         display: flex;
-        flex-wrap: wrap;
-        gap: 8px 16px;
         align-items: center;
-        margin: 10px 0;
+        gap: 0;
+        margin: 0;
+      }
+      .controls .caption {
+        margin-inline-end: 10px;
+        color: var(--soft);
       }
       .controls button {
         font:
           500 15px "Noto Sans",
           sans-serif;
         color: var(--teal);
-        background: transparent;
-        border: 2px solid var(--teal);
-        border-radius: 8px;
+        background: var(--raised);
+        border: 1.5px solid var(--line);
+        border-radius: 0;
         min-height: 44px;
-        min-width: 44px;
+        min-width: 48px;
         padding: 8px 14px;
         cursor: pointer;
+        margin-inline-start: -1.5px;
+      }
+      .controls button:first-of-type {
+        border-start-start-radius: 12px;
+        border-end-start-radius: 12px;
+        margin-inline-start: 0;
+      }
+      .controls button:last-of-type {
+        border-start-end-radius: 12px;
+        border-end-end-radius: 12px;
+      }
+      .controls button:hover {
+        border-color: var(--teal);
+        position: relative;
       }
       .controls button[aria-pressed="true"] {
         background: var(--teal);
+        border-color: var(--teal);
         color: var(--paper);
-      }
-      .controls button:focus-visible {
-        outline: 3px solid var(--deep);
-        outline-offset: 2px;
+        position: relative;
       }
       .legend {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px 14px;
+        gap: 8px 20px;
         list-style: none;
         padding: 0;
-        margin: 8px 0;
+        margin: 14px 0 6px;
         font:
-          500 14px "Noto Sans",
+          500 15px "Noto Sans",
           sans-serif;
       }
       /* The legend: a square of the state's colour, as on the map, then its word. */
       .legend li {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
       }
       .swatch {
         display: inline-block;
         width: 14px;
         height: 14px;
-        border-radius: 2px;
+        border-radius: 3px;
         flex: none;
       }
       .swatch.steady {
@@ -227,14 +288,20 @@
       }
       .swatch.not_enough_data {
         background: var(--paper);
-        border: 1px solid var(--deep);
+        border: 1.5px solid var(--deep);
       }
       .legend b {
         font-weight: 700;
       }
       .counts {
         font-size: 17px;
-        margin: 8px 0 2px;
+        margin: 10px 0 4px;
+      }
+      #counts-note {
+        color: var(--soft);
+      }
+      #chart {
+        margin: 8px 0 4px;
       }
       #chart svg {
         width: 100%;
@@ -243,14 +310,18 @@
       }
       .credits {
         font:
-          400 14px/1.5 "Noto Sans",
+          400 13px/1.55 "Noto Sans",
           sans-serif;
-        margin-top: 8px;
+        color: var(--soft);
+        margin-top: 12px;
       }
       footer {
         font-size: 14px;
+        color: var(--soft);
+        margin-top: 40px;
         padding-top: 20px;
-        padding-bottom: 24px;
+        padding-bottom: 40px;
+        border-top: 1px solid var(--line);
       }
       footer p {
         margin: 0 0 8px;
@@ -258,12 +329,18 @@
       a {
         color: var(--teal);
       }
+      #cell-panel h2.more {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
       table.lost-years {
         border-collapse: collapse;
         font-size: 14px;
+        font-variant-numeric: tabular-nums;
       }
       table.lost-years td {
-        padding: 1px 6px 1px 0;
+        padding: 1px 8px 1px 0;
       }
     </style>
   </head>
@@ -290,6 +367,7 @@
     <main data-test="cluster-map">
       <div class="layout">
         <section class="panel" id="map-panel">
+          <div class="toolbar">
           <div class="controls" role="group" aria-label="Background image year">
             <span class="caption">Background:</span>
             <button type="button" data-year="2025" aria-pressed="true">
@@ -304,6 +382,7 @@
             <button type="button" id="zoom-in" aria-label="Zoom in">&plus;</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
             <button type="button" id="zoom-all">Whole map</button>
+          </div>
           </div>
           <div
             id="map"
@@ -323,13 +402,13 @@
           </p>
           <div id="chart"></div>
           <p id="cell-note" class="caption"></p>
-          <h2 style="margin-top: 16px">Cells lost, by year</h2>
+          <h2 class="more">Cells lost, by year</h2>
           <p class="caption">
             The lost year is the first year of the run of bare years that lasts
             to 2025. A cell can hold one plot's palms or parts of two.
           </p>
           <table class="lost-years" id="lost-years"></table>
-          <h2 style="margin-top: 16px">Desk backtest, first version</h2>
+          <h2 class="more">Desk backtest, first version</h2>
           <p id="backtest" class="caption"></p>
         </section>
       </div>

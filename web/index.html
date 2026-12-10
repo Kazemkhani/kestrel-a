@@ -7,6 +7,7 @@
       name="description"
       content="Saqi: this morning's watering for a Liwa date farm, and its palms since 1986."
     />
+    <meta name="theme-color" content="#f7f3ec" />
     <link rel="icon" href="brand/saqi-favicon.svg" type="image/svg+xml" />
     <title>Saqi, ساقي</title>
     <style>
@@ -40,11 +41,15 @@
         font-display: swap;
         src: url("/card/assets/noto-sans-arabic-600.woff2") format("woff2");
       }
+      /* Saqi brand kit tokens (docs/DESIGN.md). One accent on this page: Saqi Teal. */
       :root {
         --paper: #f7f3ec;
+        --raised: #fcfaf6;
         --deep: #193f38;
         --teal: #146d69;
-        --line: #d9d1c3;
+        --soft: rgba(25, 63, 56, 0.74);
+        --line: rgba(25, 63, 56, 0.12);
+        --shadow: 0 12px 32px -16px rgba(25, 63, 56, 0.28);
         --latin: "Noto Sans", system-ui, sans-serif;
         --arabic: "Noto Sans Arabic", "Noto Sans", sans-serif;
       }
@@ -59,76 +64,256 @@
       }
       body {
         font: 400 17px/1.6 var(--latin);
+        -webkit-text-size-adjust: 100%;
       }
       [lang="ar"] {
-        font: 400 18px/1.8 var(--arabic);
+        font-family: var(--arabic);
+        font-size: 18px;
+        line-height: 1.8;
+      }
+      a {
+        color: var(--teal);
+      }
+      :focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
       }
       .band {
         background: var(--deep);
         color: var(--paper);
         font: 700 16px/1.4 var(--latin);
-        padding: 8px 16px;
+        padding: 9px 16px;
+        letter-spacing: 0.02em;
       }
-      main,
-      footer {
-        max-width: 640px;
+      .wrap {
+        max-width: 1120px;
         margin: 0 auto;
         padding: 0 16px;
       }
+      .top {
+        padding: 20px 0 4px;
+      }
+      .top a {
+        display: inline-block;
+        padding: 6px 0;
+      }
       .lockup {
         display: block;
-        width: 240px;
+        width: 168px;
         height: auto;
-        margin: 40px 0 24px;
       }
-      .intro p {
-        margin: 0 0 12px;
+
+      /* The hero: the symbol, the promise in both languages, the three routes; one still beside it. */
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding: 24px 0 8px;
       }
-      .intro [lang="ar"] {
-        margin-top: 20px;
+      @media (min-width: 900px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 64px;
+          padding: 40px 0 16px;
+          align-items: start;
+        }
+        .hero figure {
+          position: sticky;
+          top: 24px;
+          margin-top: 8px;
+        }
       }
-      .advises {
-        font-weight: 700;
+      .symbol-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
       }
-      nav ul {
-        list-style: none;
-        margin: 28px 0 0;
-        padding: 0;
-        border-top: 2px solid var(--line);
+      .symbol {
+        display: block;
+        width: 80px;
+        height: 80px;
+        overflow: visible;
+        flex: none;
       }
-      nav li {
-        border-bottom: 2px solid var(--line);
+      .replay {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0 8px;
+        align-items: baseline;
+        font: 500 15px/1.4 var(--latin);
+        color: var(--teal);
+        background: transparent;
+        border: 0;
+        border-radius: 12px;
+        min-height: 48px;
+        padding: 10px 12px;
+        cursor: pointer;
       }
-      nav a {
+      .replay:hover {
+        background: var(--raised);
+      }
+      .replay [lang="ar"] {
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      h1 {
+        font: 700 40px/1.15 var(--latin);
+        letter-spacing: -0.01em;
+        margin: 0 0 8px;
+        text-wrap: balance;
+      }
+      .promise-ar {
+        font: 600 32px/1.55 var(--arabic);
+        margin: 0;
+        text-wrap: balance;
+      }
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 31px;
+        }
+        .promise-ar {
+          font-size: 26px;
+        }
+      }
+      /* An English line and its Arabic twin on one row; the Arabic keeps to the right, also when it wraps. */
+      .pair {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
-        align-items: baseline;
-        gap: 4px 16px;
-        min-height: 56px;
-        padding: 12px 0;
-        color: var(--teal);
-        text-decoration: none;
+        gap: 2px 20px;
+      }
+      .advises {
         font-weight: 700;
-        font-size: 19px;
+        margin: 20px 0 0;
       }
-      nav a:hover .en,
-      nav a:focus-visible .en {
-        text-decoration: underline;
-        text-underline-offset: 4px;
+      .advises [lang="ar"] {
+        font-weight: 600;
+        margin-left: auto;
       }
-      nav a:focus-visible {
-        outline: 3px solid var(--deep);
-        outline-offset: 2px;
+
+      /* Three routes: Talk to Saqi first and filled, the card and the map quiet. */
+      .routes {
+        list-style: none;
+        margin: 32px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
       }
-      nav .ar {
-        font: 600 18px/1.5 var(--arabic);
-        margin-left: auto; /* the Arabic label keeps to the right, even when it wraps */
+      .routes a {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: var(--raised);
+        border: 1px solid var(--line);
+        color: var(--deep);
+        text-decoration: none;
       }
-      footer {
+      .routes a:hover {
+        border-color: var(--teal);
+      }
+      .routes a.main {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: var(--paper);
+        box-shadow: var(--shadow);
+        padding-block: 22px;
+      }
+      .routes a.main:hover {
+        background: #115c58;
+      }
+      .route-title {
+        font: 700 20px/1.35 var(--latin);
+        align-items: baseline;
+      }
+      .route-title [lang="ar"] {
+        font: 600 20px/1.5 var(--arabic);
+        margin-left: auto;
+      }
+      .routes a:not(.main) .route-title .en {
+        color: var(--teal);
+      }
+      .route-title .en::after {
+        content: "\00a0\2192";
+      }
+      .route-what {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--soft);
+      }
+      .route-what [lang="ar"] {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-left: auto;
+      }
+      .routes a.main .route-what {
+        color: rgba(247, 243, 236, 0.88);
+      }
+
+      figure {
+        margin: 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        border-radius: 20px;
+        background: #e9dccb;
+      }
+      figcaption {
         font-size: 14px;
-        padding-top: 28px;
-        padding-bottom: 32px;
+        line-height: 1.5;
+        color: var(--soft);
+        margin-top: 10px;
+      }
+      figcaption [lang="ar"] {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-left: auto;
+      }
+
+      /* What Saqi does: English and Arabic side by side, at the same size. */
+      .about {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px 64px;
+        margin-top: 48px;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
+      }
+      @media (min-width: 900px) {
+        .about {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+      }
+      .about h2 {
+        font: 700 22px/1.3 var(--latin);
+        margin: 0 0 8px;
+      }
+      .about h2[lang="ar"] {
+        font: 600 22px/1.6 var(--arabic);
+      }
+      .about p {
+        margin: 0 0 16px;
+      }
+
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--line);
+        padding: 24px 0 40px;
+        font-size: 14px;
+        color: var(--soft);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px 64px;
+      }
+      @media (min-width: 900px) {
+        footer {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
       }
       footer p {
         margin: 0 0 6px;
@@ -136,71 +321,369 @@
       footer [lang="ar"] {
         font-size: 15px;
       }
-      footer a {
-        color: var(--teal);
-      }
     </style>
   </head>
   <body>
     <div class="band" data-test="standin-band">STAND-IN DATA, NOT A RESULT</div>
-    <main data-test="home">
-      <img
-        class="lockup"
-        src="brand/saqi-lockup-bilingual.svg"
-        alt="Saqi, ساقي"
-        width="240"
-        height="73"
-      />
-      <section class="intro">
-        <p>
-          Saqi tells a Liwa date farm how long to run each irrigation line this
-          morning, from the weather forecast, the well water and the farm's own
-          drippers. It also shows how the farm's palms have done since 1986,
-          from free Landsat satellite images.
-        </p>
-        <p lang="ar" dir="rtl">
-          يخبر ساقي مزرعة النخيل في ليوا كم دقيقة يعمل كل خط ري هذا الصباح، من
-          توقعات الطقس وماء البئر ونقّاطات المزرعة نفسها. ويُظهر أيضاً حال نخيل
-          المزرعة منذ 1986، من صور أقمار لاندسات الصناعية المجانية.
-        </p>
-        <p class="advises">Saqi advises. The owner decides.</p>
-      </section>
-      <nav aria-label="Saqi">
-        <ul>
-          <li>
-            <a href="/map/" data-test="home-map"
-              ><span class="en">The farm map</span
-              ><span class="ar" lang="ar" dir="rtl">خريطة المزارع</span></a
-            >
-          </li>
-          <li>
-            <a href="/card/F-00" data-test="home-card"
-              ><span class="en">The demo farm card</span
-              ><span class="ar" lang="ar" dir="rtl"
-                >بطاقة المزرعة التجريبية</span
-              ></a
-            >
-          </li>
-          <li>
-            <a href="/talk" data-test="home-talk"
-              ><span class="en">Talk to Saqi</span
-              ><span class="ar" lang="ar" dir="rtl">تحدّث مع ساقي</span></a
-            >
-          </li>
-        </ul>
-      </nav>
-    </main>
-    <footer>
-      <p>Student prototype for the Tatweer Hackathon, Edition 2.</p>
-      <p lang="ar" dir="rtl">نموذج طلابي لهاكاثون تطوير، النسخة الثانية.</p>
-      <p>
-        Not a service of any government body, the festival or the sponsor. The
-        demo farm is invented; its numbers are not a result. The Arabic text is
-        machine translated and not yet checked by a native speaker.
-      </p>
-      <p>
-        <a href="https://github.com/Kazemkhani/saqi">The code on GitHub</a>
-      </p>
-    </footer>
+    <div class="wrap">
+      <header class="top">
+        <a href="/" aria-label="Saqi home"
+          ><img
+            class="lockup"
+            src="brand/saqi-lockup-bilingual.svg"
+            alt="Saqi, ساقي"
+            width="168"
+            height="51"
+        /></a>
+      </header>
+
+      <main data-test="home">
+        <section class="hero">
+          <div>
+            <div class="symbol-row">
+              <svg
+                class="symbol"
+                id="symbol"
+                viewBox="110 120 800 880"
+                role="img"
+                aria-label="The Saqi symbol, the letter qaf"
+              >
+                <g id="all" transform="translate(127 275) scale(4.4)">
+                  <ellipse
+                    id="soak"
+                    cx="88"
+                    cy="158"
+                    rx="0"
+                    ry="0"
+                    fill="none"
+                    stroke="#146D69"
+                    stroke-width="1.2"
+                    opacity="0"
+                  />
+                  <g id="p1-bowl">
+                    <path
+                      id="bowl-fill"
+                      fill="#146D69"
+                      fill-rule="evenodd"
+                      d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
+                    />
+                    <path
+                      id="bowl-line"
+                      fill="none"
+                      stroke="#146D69"
+                      stroke-width="2.2"
+                      stroke-linejoin="round"
+                      pathLength="1000"
+                      stroke-dasharray="1000"
+                      stroke-dashoffset="0"
+                      opacity="0"
+                      d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
+                    />
+                  </g>
+                  <g id="p2-first-dot" transform="translate(100 -12)">
+                    <g id="d1">
+                      <path
+                        fill="#CA824B"
+                        d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
+                      />
+                    </g>
+                  </g>
+                  <g id="p3-last-dot" transform="translate(133 -16)">
+                    <g id="d2">
+                      <path
+                        fill="#CA824B"
+                        d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"
+                      />
+                    </g>
+                  </g>
+                </g>
+              </svg>
+              <button
+                type="button"
+                class="replay"
+                id="replay"
+                data-test="logo-sound"
+              >
+                <span>Play with sound</span
+                ><span lang="ar" dir="rtl">شغّل مع الصوت</span>
+              </button>
+            </div>
+            <h1>This morning's watering for a Liwa date farm.</h1>
+            <p class="promise-ar" lang="ar" dir="rtl">
+              ريّ هذا الصباح لمزرعة نخيل في ليوا.
+            </p>
+            <p class="advises pair">
+              <span>Saqi advises. The owner decides.</span
+              ><span lang="ar" dir="rtl">ساقي ينصح، والمالك يقرّر.</span>
+            </p>
+
+            <nav aria-label="Saqi">
+              <ul class="routes">
+                <li>
+                  <a class="main" href="/talk" data-test="home-talk"
+                    ><span class="route-title pair"
+                      ><span class="en">Talk to Saqi</span
+                      ><span lang="ar" dir="rtl">تحدّث مع ساقي</span></span
+                    ><span class="route-what pair"
+                      ><span>Ask by voice in Urdu, Bengali, Malayalam, Arabic or
+                        English.</span
+                      ><span lang="ar" dir="rtl">اسأل بصوتك وبلغتك.</span></span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="/card/F-00" data-test="home-card"
+                    ><span class="route-title pair"
+                      ><span class="en">The demo farm card</span
+                      ><span lang="ar" dir="rtl"
+                        >بطاقة المزرعة التجريبية</span
+                      ></span
+                    ><span class="route-what pair"
+                      ><span>One page for the owner. It prints on A4.</span
+                      ><span lang="ar" dir="rtl"
+                        >صفحة واحدة للمالك، تُطبع على A4.</span
+                      ></span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="/map/" data-test="home-map"
+                    ><span class="route-title pair"
+                      ><span class="en">The farm map</span
+                      ><span lang="ar" dir="rtl">خريطة المزارع</span></span
+                    ><span class="route-what pair"
+                      ><span>Palm vigour near Mezaira'a since 1986.</span
+                      ><span lang="ar" dir="rtl"
+                        >حيوية النخيل قرب مزيرعة منذ 1986.</span
+                      ></span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <figure>
+            <img
+              src="art/imran-valve-640.webp"
+              srcset="
+                art/imran-valve-640.webp   640w,
+                art/imran-valve-1200.webp 1200w
+              "
+              sizes="(min-width: 900px) 528px, calc(100vw - 32px)"
+              width="1200"
+              height="900"
+              alt="A clay farm worker turns the valve of an irrigation line between date palms."
+              decoding="async"
+              loading="lazy"
+            />
+            <figcaption class="pair">
+              <span>Imran at the valve: a still from our clay film.</span
+              ><span lang="ar" dir="rtl"
+                >عمران عند الصمّام: لقطة من فيلمنا بالصلصال.</span
+              >
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="about" aria-label="What Saqi does">
+          <div>
+            <h2>What Saqi does</h2>
+            <p>
+              Saqi tells a Liwa date farm how long to run each irrigation line
+              this morning, from the weather forecast, the well water and the
+              farm's own drippers. It also shows how the farm's palms have done
+              since 1986, from free Landsat satellite images.
+            </p>
+          </div>
+          <div lang="ar" dir="rtl">
+            <h2 lang="ar">ماذا يفعل ساقي</h2>
+            <p>
+              يخبر ساقي مزرعة النخيل في ليوا كم دقيقة يعمل كل خط ري هذا الصباح،
+              من توقعات الطقس وماء البئر ونقّاطات المزرعة نفسها. ويُظهر أيضاً
+              حال نخيل المزرعة منذ 1986، من صور أقمار لاندسات الصناعية
+              المجانية.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div>
+          <p>Student prototype for the Tatweer Hackathon, Edition 2.</p>
+          <p>
+            Not a service of any government body, the festival or the sponsor.
+            The demo farm is invented; its numbers are not a result. The
+            picture is a still from our clay film. The Arabic text is machine
+            translated and not yet checked by a native speaker.
+          </p>
+          <p>
+            <a href="https://github.com/Kazemkhani/saqi">The code on GitHub</a>
+          </p>
+        </div>
+        <div lang="ar" dir="rtl">
+          <p>نموذج طلابي لهاكاثون تطوير، النسخة الثانية.</p>
+          <p>
+            ليس خدمة لأي جهة حكومية أو للمهرجان أو للراعي. المزرعة التجريبية
+            مُتخيَّلة، وأرقامها ليست نتيجة. الصورة لقطة من فيلمنا بالصلصال.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // The symbol arrives once, on twos (12 frames a second), as in the brand guide: the bowl is
+      // drawn, the teal soaks in, the first dot falls, the second dot locks the letter, one settle.
+      // Silent on arrival; the ElevenLabs sounds load and play only after a tap on "Play with sound".
+      // With reduced motion the symbol is complete and still.
+      (function () {
+        "use strict";
+        var FRAME = 1000 / 12;
+        var reduce =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var fill = $("bowl-fill"),
+          line = $("bowl-line"),
+          d1 = $("d1"),
+          d2 = $("d2"),
+          all = $("all"),
+          soak = $("soak");
+        var playing = false,
+          t0 = 0,
+          cues = {},
+          withSound = false;
+
+        function clamp(x) {
+          return x < 0 ? 0 : x > 1 ? 1 : x;
+        }
+        function prog(t, a, b) {
+          return clamp((t - a) / (b - a));
+        }
+        function q(p, n) {
+          return Math.floor(p * n) / n;
+        }
+        function dot(el, p, landedAt, t) {
+          var y = -70 * (1 - p),
+            squash = p >= 1 && t - landedAt < FRAME * 1.5;
+          el.setAttribute(
+            "transform",
+            "translate(0 " +
+              y.toFixed(1) +
+              ") translate(12 0) scale(" +
+              (squash ? "1.16 0.8" : "1 1") +
+              ") translate(-12 0)",
+          );
+          el.style.opacity = p > 0 ? 1 : 0;
+        }
+        function render(t) {
+          var a = q(prog(t, 150, 1050), 11);
+          line.setAttribute("stroke-dashoffset", (1000 * (1 - a)).toFixed(0));
+          var f = q(prog(t, 950, 1350), 5);
+          fill.setAttribute("opacity", f.toFixed(2));
+          line.setAttribute("opacity", (1 - f).toFixed(2));
+          dot(d1, q(prog(t, 1350, 1600), 3), 1600, t);
+          dot(d2, q(prog(t, 1600, 1850), 3), 1850, t);
+          var s = prog(t, 1850, 2400),
+            sink = t > 1850 && t < 1850 + FRAME * 2 ? 1.2 : 0;
+          all.setAttribute(
+            "transform",
+            "translate(127 " + (275 + sink * 4.4).toFixed(1) + ") scale(4.4)",
+          );
+          var sq = q(s, 6);
+          soak.setAttribute("rx", (20 + 80 * sq).toFixed(1));
+          soak.setAttribute("ry", (3 + 10 * sq).toFixed(1));
+          soak.setAttribute(
+            "opacity",
+            s > 0 && s < 1 ? (0.7 * (1 - sq)).toFixed(2) : 0,
+          );
+        }
+        function tick(now) {
+          if (!playing) return;
+          var t = now - t0;
+          render(Math.floor(t / FRAME) * FRAME);
+          if (withSound) {
+            if (!cues.a && t >= 150) cues.a = sound("arrival");
+            if (!cues.d1 && t >= 1600) cues.d1 = sound("drop");
+            if (!cues.d2 && t >= 1850) cues.d2 = sound("drop2");
+            if (!cues.s && t >= 1900) cues.s = sound("settle");
+          }
+          if (t < 2500) requestAnimationFrame(tick);
+          else {
+            playing = false;
+            render(99999);
+          }
+        }
+        function play(sounds) {
+          withSound = sounds;
+          if (reduce) {
+            render(99999);
+            if (sounds) {
+              sound("drop2");
+              setTimeout(function () {
+                sound("settle");
+              }, 120);
+            }
+            return;
+          }
+          playing = true;
+          cues = {};
+          t0 = performance.now();
+          render(0);
+          requestAnimationFrame(tick);
+        }
+
+        // The recorded sounds (made with ElevenLabs to the brand brief), fetched on the first tap only.
+        var ctx = null,
+          buffers = {},
+          loaded = null;
+        function load() {
+          if (loaded) return loaded;
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return (loaded = Promise.resolve());
+          ctx = new AC();
+          loaded = Promise.all(
+            ["arrival", "drop", "drop2", "settle"].map(function (name) {
+              var file = name === "drop2" ? "drop-2" : name;
+              return fetch("brand/sound/saqi-" + file + ".mp3")
+                .then(function (r) {
+                  return r.arrayBuffer();
+                })
+                .then(function (b) {
+                  return new Promise(function (ok, no) {
+                    ctx.decodeAudioData(b, ok, no);
+                  });
+                })
+                .then(function (buf) {
+                  buffers[name] = buf;
+                })
+                .catch(function () {
+                  /* a missing sound stays silent */
+                });
+            }),
+          );
+          return loaded;
+        }
+        function sound(name) {
+          if (!ctx || !buffers[name]) return 1;
+          var s = ctx.createBufferSource();
+          s.buffer = buffers[name];
+          s.connect(ctx.destination);
+          s.start();
+          return 1;
+        }
+
+        $("replay").addEventListener("click", function () {
+          if (ctx && ctx.state === "suspended") ctx.resume();
+          load().then(function () {
+            if (ctx && ctx.state === "suspended") ctx.resume();
+            play(true);
+          });
+        });
+        play(false);
+      })();
+    </script>
   </body>
 </html>
