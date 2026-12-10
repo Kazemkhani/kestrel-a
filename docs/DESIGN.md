@@ -55,17 +55,23 @@ One small token set in `web/s/saqi.css`, used everywhere:
 
 ## The home page, screen by screen
 
-| Screen     | One idea                                                                               | What moves                                                                                                                                               |
-| ---------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| a. Hero    | How long to water today, in your own language                                          | The qaf assembles; a tap plays it with sound                                                                                                             |
-| b. Loss    | Forty years of the 263 real squares near Mezaira'a                                     | Scroll scrubs 1986 to 2025: squares green, then sand; the lost count climbs to 76; C-143 is ringed                                                       |
-| Verdict    | 76 of 263 palm squares are gone                                                        | The number counts up on twos                                                                                                                             |
-| Water      | Pumped about 20 times faster than rain refills it (EAD)                                | Twenty drops fall, one returns                                                                                                                           |
-| Salt       | Salt builds slowly; 50% yield cut; 8,000 farms across the emirate (EAD)                | A still from the film                                                                                                                                    |
-| c. Product | One voice message, line by line                                                        | The phone rises, the minutes arrive; press play and the recorded morning line (five languages) lights each minute as it is said; the farm card slides in |
-| d. AI      | Where the AI is: the voice agent listens and speaks; the calculator gives every number | The five language names cycle                                                                                                                            |
-| e. Why     | UAE Water Security Strategy 2036: 21% less demand; 84% of groundwater to farms         | Cards arrive                                                                                                                                             |
-| f. Call    | Ask Saqi how long to water today                                                       | One big qaf button with a breathing ring                                                                                                                 |
+Every screen is a full-bleed field from the whole palette (art direction of 10 December 2026, doctrine section 7): no cards, no callout borders, no eyebrow labels, no Source line per fact. All sources sit in one drawer at the foot of the story.
+
+| Screen     | Field      | One idea                                                                        | What moves                                                                                                                         |
+| ---------- | ---------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| a. Hero    | Paper      | How long to water today, in your own language                                   | The qaf assembles; a tap plays it with sound                                                                                       |
+| Opening    | Deep Palm  | Sheikh Hamdan bin Zayed's words of 23 October 2026, beside the official photograph | The whole photograph fades in (the likeness never moves); the words arrive on twos (SplitText); the key phrase is underlined by hand (Rough Notation) |
+| b. Loss    | Paper      | Forty years of the 263 real squares near Mezaira'a                              | Scroll scrubs 1986 to 2025: squares green, then sand; the lost count climbs to 76; C-143 is ringed                                 |
+| Verdict    | Sand Ink   | 76 of 263 palm squares are gone; the flag was up before 57 of them               | The number counts up on twos                                                                                                       |
+| Water      | Saqi Teal  | Pumped about 20 times faster than rain refills it; water up to 10,000 years old (EAD) | Twenty drops fall, one returns; 10,000 counts up; the clay pipe still                                                        |
+| Salt       | Sand       | 15 to 20 years, 50%, 8,000 farms (EAD): three stamps                            | Each number is ringed by hand as it arrives                                                                                        |
+| c. Product | Paper      | One voice message, line by line                                                 | The phone rises, the minutes arrive; press play and the recorded morning line (five languages) lights each minute as it is said; the farm card slides in |
+| d. AI      | Deep Palm  | Where the AI is: the voice agent listens and speaks; the calculator gives every number | "Where the AI is" is underlined by hand; the five language names cycle                                                     |
+| e. Why     | Frond      | ADAFSA's 49% and the Water Security Strategy 2036's 21%, and the last metres to the valve | The drop drains to 51%, the ring opens by 21%; each strategy is stamped by hand                                          |
+| f. Call    | Saqi Teal  | Ask Saqi how long to water today                                                | One big qaf button with a breathing ring                                                                                           |
+| Sources    | Paper      | Every source, in one drawer                                                     | The drop turns as the drawer opens                                                                                                 |
+
+The map's head is a Deep Palm field and its cell panel a flat Sand field; /talk's call is a Deep Palm field; the farm card on screen has a Deep Palm head, the parts' numbers as large numerals, the water on Sand and part 4 as three drawn signs on Deep Palm, while its A4 print stays one plain sheet.
 
 The grid's data is `web/story/cells.json`, rebuilt from `cluster/` by `scripts/story_data.py` (a test fails if it is stale). The voice clips in `web/story/voice/` are the recorded ElevenLabs morning lines from `data/audio/F-00/`, re-encoded at 48 kbit/s mono for the web; the minute cues come from the pauses in each clip.
 
@@ -75,11 +81,13 @@ Corners: 12 px on controls, 16 px on surfaces, 20 px on pictures, 32 px on the p
 
 ## Pictures
 
-Stills from our clay films, one a screen at most, captioned as stills: Imran listening (the AI section and /talk), the salt-crusted palm (the salt screen), Abu Saeed with his card (the farm card preview). WebP, two widths, sizes set, lazy below the first screen. The map and the card's chart are their own pictures.
+Stills from our clay films, one a screen at most: Imran listening (the AI section and /talk), the water leaving the pipe (the water screen), the salt-crusted palm (the salt screen), Abu Saeed with his card (the farm card preview), the palm grove and its channel (the goals). The sources drawer says they are stills from our film. WebP, two widths, sizes set, lazy below the first screen. The map and the card's chart are their own pictures.
+
+One real photograph: the Abu Dhabi Media Office's own picture of H.H. Sheikh Hamdan bin Zayed Al Nahyan's visit to the 5th Al Dhafra Dates Festival (23 October 2026), the visit where he said the words on the opening screen, used with Amir's permission of 10 December 2026. It is shown whole and unaltered (only resized), with the Media Office's mark and a credit; the caption names the occasion, not who is who in the frame; it is never cut out, restyled, drawn, generated or animated (only the whole frame fades in). Source and file hash: `LIBRARIES.md`.
 
 ## Weight
 
-Under 600 KB a page on first load, map tiles aside. The home page loads GSAP and ScrollTrigger (about 46 KB compressed); the voice clips (about 130 KB each) load only when a visitor presses play; the /talk voice library only when the visitor reaches for the call button.
+Under 600 KB a page on first load, map tiles aside. The home page loads GSAP, ScrollTrigger and SplitText and Rough Notation (about 54 KB compressed together); the voice clips (about 130 KB each) load only when a visitor presses play; the /talk voice library only when the visitor reaches for the call button.
 
 ## Checks
 

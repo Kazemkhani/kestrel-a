@@ -197,18 +197,6 @@ img {
   color: inherit;
   text-underline-offset: 3px;
 }
-.eyebrow {
-  font: 700 13px / 1.4 var(--body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-:lang(ar) .eyebrow,
-.eyebrow:lang(ar) {
-  letter-spacing: 0;
-  font-family: var(--body-ar);
-  font-size: 15px;
-}
 .num {
   font-variant-numeric: tabular-nums;
 }
@@ -231,6 +219,7 @@ html[lang="ar"] [data-l="en"] {
 .band {
   background: var(--deep);
   color: var(--paper);
+  box-shadow: inset 0 -1px 0 rgba(247, 243, 236, 0.22);
   font: 700 13px / 1.4 var(--body);
   letter-spacing: 0.06em;
   padding: 7px var(--gutter);

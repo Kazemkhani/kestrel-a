@@ -47,6 +47,11 @@ The Saqi lockup and symbol on `/talk` (`agent/web/brand/`) are the team's own, c
 | --- | --- | --- | --- |
 | `gsap-3.15.1/gsap.min.js`, `gsap-3.15.1/ScrollTrigger.min.js` | npm `gsap` 3.15.1 (published 4 Nov 2026) | GSAP Standard "No Charge" License (free for commercial and non-commercial use; not an OSI open-source licence; text in `vendor/gsap-3.15.1/LICENSE.md`) | The home page's scroll story: scroll progress for the forty-year grid, the phone's minutes and the farm card; about 46 KB compressed, home page only. Pinning is CSS `position: sticky`; no smooth-scroll library (Lenis was left out so a phone keeps its own scrolling) |
 
+| `gsap-3.15.1/SplitText.min.js` | npm `gsap` 3.15.1, the same package (SplitText has been free with GSAP since 3.13) | GSAP Standard "No Charge" License, as above | The opening quote: cuts it into words so they arrive in rhythm; about 4 KB compressed, home page only |
+| `rough-notation-0.5.1/rough-notation.iife.js` | npm `rough-notation` 0.5.1 (published 30 Oct 2020, the latest release) by Preet Shihn | MIT (`vendor/rough-notation-0.5.1/LICENSE`) | Marks drawn by hand: the key phrase of the quote underlined, the salt numbers ringed, the strategies stamped, "Where the AI is" underlined; about 4 KB compressed, home page only |
+
+No Lottie file is used: the brand's drawn animation (the qaf assembling) is already inline SVG, and no other drawn animation earned its weight.
+
 The shared design layer (`web/s/saqi.css`, `web/s/saqi.js`, `web/s/home.js`) is Saqi's own code, written during the hackathon, with no library.
 
 ## Pictures and sounds (the team's own)
@@ -59,7 +64,16 @@ The shared design layer (`web/s/saqi.css`, `web/s/saqi.js`, `web/s/home.js`) is 
 | `agent/web/art/imran-listening-480.webp`, `-960.webp` | Imran listening on the phone, a still from the same film, for `/talk` |
 | `web/brand/sound/saqi-arrival.mp3`, `saqi-drop.mp3`, `saqi-drop-2.mp3`, `saqi-settle.mp3` | The symbol's three sounds from the Saqi brand guide, made with ElevenLabs (team subscription) to the brand brief; played on the home page only after a tap on "Play with sound" |
 
-Each picture is captioned on its page as a still from our clay film.
+| `web/art/water-pipe-800.webp`, `-1440.webp` | Water leaving a clay pipe into a stone channel, a frame of take S3-t2 of the same film, for the water screen |
+| `web/art/palm-grove-800.webp`, `-1440.webp` | The palm grove with its channel, still S8-2 of the same film, for the goals |
+
+Each picture is our own still, and the home page's sources drawer says so.
+
+## The one photograph that is not ours
+
+| File | What it is | Source | Terms |
+| --- | --- | --- | --- |
+| `web/art/hamdan-bin-zayed-dates-festival-2026-10-23-800.webp`, `-1440.webp` | The official photograph of H.H. Sheikh Hamdan bin Zayed Al Nahyan's visit to the 5th Al Dhafra Dates Festival, Madinat Zayed, 23 October 2026 (frame 2 of the release, the dates hall), resized only from the 1800 x 1200 original (SHA-256 50a0e50d59c8fb59609ba293b37bb0897ea31c82fe553c8989797658c0bea913), WebP quality 74 | Abu Dhabi Media Office, "Hamdan bin Zayed visits 5th Al Dhafra Dates Festival in Madinat Zayed", https://www.mediaoffice.abudhabi/en/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/ ; image https://www.mediaoffice.abudhabi/assets/resized/sm/upload/0s/sq/dp/zm/Branded%20Images%20copy9-0-2064-0-0.webp?k=e0ac93376e (downloaded 10 December 2026) | Used with the team leader's written permission of 10 December 2026; the Media Office's terms ask for written consent to republish, which the team has not yet requested (see the story brief). Credit on the page: "Photo: Abu Dhabi Media Office". Whole frame, unaltered, never animated. Also recorded in the story folder's images/SOURCES.md |
 
 ## Services and data (not libraries, listed so nothing is hidden)
 

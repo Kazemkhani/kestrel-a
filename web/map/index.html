@@ -55,17 +55,42 @@
         margin: 0 auto;
         padding: 0 16px;
       }
+      /* The head, on Deep Palm: the place drawn, the headline large. */
+      .head-field {
+        background: var(--deep);
+        color: var(--paper);
+      }
       .page-head {
-        padding-top: 28px;
+        padding-top: 32px;
+        padding-bottom: 32px;
+      }
+      .place {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font: 800 18px / 1.25 var(--display);
+        color: var(--sand-pale);
+      }
+      .place svg {
+        width: 14px;
+        height: 18px;
+        flex: none;
       }
       .page-head h1 {
         font-size: var(--t-display);
-        margin: 4px 0 8px;
+        margin: 6px 0 12px;
+        max-width: 16ch;
       }
       .page-head .lede {
         font-size: 18px;
-        color: var(--soft);
+        color: var(--on-deep-soft);
         max-width: 40ch;
+      }
+      @media (min-width: 900px) {
+        .page-head {
+          padding-top: 56px;
+          padding-bottom: 48px;
+        }
       }
       h2 {
         font-size: 20px;
@@ -75,11 +100,11 @@
       .page-head .caption {
         max-width: 46em;
         font-size: 16px;
-        color: var(--soft);
+        color: var(--on-deep-soft);
         margin: 0 0 6px;
       }
       .page-head .vigour-line {
-        color: var(--teal);
+        color: var(--paper);
         font-weight: 600;
         margin-bottom: 0;
       }
@@ -104,13 +129,11 @@
       .panel {
         padding: 0;
       }
-      /* The cell panel: one raised surface beside the map on a wide screen, under it on a phone. */
+      /* The cell panel: a flat field of Sand beside the map on a wide screen, under it on a phone. */
       #cell-panel {
-        background: var(--raised);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        box-shadow: var(--shadow);
-        padding: 20px 20px 16px;
+        background: var(--sand-pale);
+        border-radius: var(--r-picture);
+        padding: 22px 20px 16px;
       }
       #cell-panel .caption {
         color: var(--soft);
@@ -353,11 +376,13 @@
       <a class="btn talk-pill" href="/talk" data-keep-lang style="min-height: 44px; font-size: 15px; padding: 0 16px"><span data-l="en">Talk to Saqi</span><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a>
     </header>
     <div id="band"></div>
+    <div class="head-field">
     <div class="page-head">
-      <p class="eyebrow"><span data-l="en">Near Mezaira'a, Liwa · 1986 to 2025</span><span data-l="ar" lang="ar">قرب مزيرعة، ليوا · من 1986 إلى 2025</span></p>
+      <p class="place"><svg viewBox="0 0 20 26" aria-hidden="true"><path fill="#CA824B" d="M10 1C15 8 19 12 19 17a9 9 0 0 1-18 0C1 12 5 8 10 1Z" /></svg><span data-l="en">Near Mezaira'a, Liwa, 1986 to 2025</span><span data-l="ar" lang="ar">قرب مزيرعة، ليوا، من 1986 إلى 2025</span></p>
       <h1><span data-l="en">Forty years of palms, square by square.</span><span data-l="ar" lang="ar">أربعون عاماً من النخيل، مربعاً بمربع.</span></h1>
       <p class="lede"><span data-l="en">Tap a square to see its palm vigour every year since 1986.</span><span data-l="ar" lang="ar">اضغط على مربع لترى حيوية نخيله كل عام منذ 1986.</span></p>
       <p class="caption vigour-line"><span data-l="en">Palm vigour from Landsat (satellite), not a salt measurement.</span><span data-l="ar" lang="ar">حيوية النخيل من لاندسات (قمر صناعي)، وليست قياساً للملوحة.</span></p>
+    </div>
     </div>
     <main data-test="cluster-map">
       <div class="layout">

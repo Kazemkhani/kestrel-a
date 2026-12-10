@@ -14,6 +14,7 @@ from agent import converse, sync
 from server.app import app
 
 ROOT = Path(__file__).resolve().parents[2]
+WEB_ROOT = ROOT / "web"
 AGENT = ROOT / "agent"
 SPEC = AGENT / "spec"
 SECRET_SHAPES = [
@@ -107,10 +108,16 @@ def test_talk_page_is_served_with_its_band_and_only_local_files():
     css = c.get("/talk/talk.css").text
     for font in re.findall(r'url\("([^"]+)"\)', css):
         assert font.startswith("/card/assets/") and c.get(font).status_code == 200, font
+    # The talk files come from agent/web/ through the router. The shared layer (/s/) is checked in web/, its source:
+    # the server serves dist/site/ when a build exists, and the units gate (G3) runs before the build gate (G5), so a
+    # build left by an earlier run can be older than web/ and answer 404 for a file added since (the flake of
+    # 10 December 2026: failed once, passed on the rerun after G5 had rebuilt dist/site/).
     for ref in refs:
-        if ref.startswith("/talk/") or ref.startswith("/s/"):
+        if ref.startswith("/talk/"):
             assert c.get(ref).status_code == 200, ref
-    for font in re.findall(r'url\("([^"]+)"\)', c.get("/s/saqi.css").text):
+        elif ref.startswith("/s/"):
+            assert (WEB_ROOT / ref.lstrip("/")).is_file(), ref
+    for font in re.findall(r'url\("([^"]+)"\)', (WEB_ROOT / "s" / "saqi.css").read_text(encoding="utf-8")):
         assert font.startswith("/card/assets/") and c.get(font).status_code == 200, font
     assert c.get("/talk/../server/app.py").status_code == 404
     assert c.get("/talk/talk.html").status_code == 404

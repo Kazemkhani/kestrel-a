@@ -205,19 +205,6 @@
       }
 
       /* The opening: Al Dhafra's own leader, in his words, text only. */
-      .quote { background: var(--raised); }
-      .quote figure { margin: 0 auto; max-width: 760px; display: grid; gap: 22px; }
-      .quote-mark { width: 40px; height: 36px; }
-      .quote blockquote { margin: 0; display: grid; gap: 18px; }
-      .q-ar { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 6.6vw, 46px); line-height: 1.5; color: var(--deep); text-align: right; }
-      .q-en { font-family: var(--display); font-weight: 700; font-size: clamp(21px, 5vw, 32px); line-height: 1.25; color: var(--teal); text-align: left; }
-      .quote figcaption { display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 15px; line-height: 1.5; }
-      .quote figcaption b { font-size: 17px; }
-      .hope { margin-top: 18px; max-width: 40ch; font-size: 16px; line-height: 1.5; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-surface); padding: 14px 16px; }
-      .hope b { color: var(--teal); }
-      .age { font-size: 19px; line-height: 1.45; max-width: 34ch; }
-      .age b { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--deep); }
-      @media (min-width: 900px) { .pump .age { grid-column: 1; } }
       /* (b) The pain: forty years of the Mezaira'a squares. */
       .loss {
         height: 320svh;
@@ -371,27 +358,14 @@
         max-width: 14ch;
         margin-top: 12px;
       }
-      .stat .src {
-        margin-top: 18px;
-        max-width: 38ch;
-      }
+
       .stat .btn {
         margin-top: 24px;
       }
 
-      .pump {
-        background: var(--sand-pale);
-      }
-      .pump .wrap {
-        display: grid;
-        gap: 28px;
-      }
-      .pump h2 {
-        font-size: var(--t-display);
-        max-width: 15ch;
-      }
-      .tank { display: grid; grid-template-columns: 92px 1fr; gap: 20px 16px; align-items: center; max-width: 460px; }
-      .drops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px 10px; direction: ltr; }
+
+
+
       .drops svg,
       .refill svg {
         width: 100%;
@@ -399,28 +373,13 @@
         display: block;
         overflow: visible;
       }
-      .refill { width: 100%; }
-      .tank .lab {
-        font: 600 14px / 1.35 var(--body);
-        color: var(--deep);
-      }
-      .tank .lab b {
-        font-family: var(--display);
-        font-size: 44px;
-        font-weight: 800;
-        display: block;
-        line-height: 1;
-      }
-      .tank .lab.in b {
-        color: var(--teal);
-      }
-      .tank .lab.out b {
-        color: var(--sand-ink);
-      }
+
+
+
+
 
       @media (min-width: 900px) {
         .pump .wrap { grid-template-columns: 1.2fr 1fr; align-items: center; column-gap: 72px; }
-        .pump .eyebrow, .pump h2, .pump .src { grid-column: 1; }
         .pump .tank { grid-column: 2; grid-row: 1 / span 3; }
       }
       .salt .wrap {
@@ -446,31 +405,12 @@
         border-radius: var(--r-picture);
         background: var(--sand-pale);
       }
-      .salt figcaption {
-        margin-top: 8px;
-      }
-      .salt h2 {
-        font-size: var(--t-title);
-      }
-      .salt .facts {
-        display: grid;
-        gap: 16px;
-        margin-top: 20px;
-      }
-      .salt .fact {
-        border-inline-start: 4px solid var(--sand);
-        padding-inline-start: 14px;
-      }
-      .salt .fact p {
-        font-size: 18px;
-        line-height: 1.45;
-      }
-      .salt .fact b {
-        font-family: var(--display);
-        font-weight: 800;
-        font-size: 26px;
-        color: var(--deep);
-      }
+
+
+
+
+
+
 
       /* (c) The product, shown: the morning voice message plays, the minutes arrive, the farm card slides in. */
       .product {
@@ -632,10 +572,8 @@
       }
       .minutes .when {
         grid-column: 1 / -1;
-        font: 700 12px / 1.3 var(--body);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--soft);
+        font: 800 15px / 1.3 var(--display);
+        color: var(--deep);
         margin-top: 4px;
       }
       .minutes .when:lang(ar),
@@ -702,11 +640,10 @@
         align-items: center;
         padding: 12px;
         text-decoration: none;
-        color: var(--deep);
-        background: var(--paper);
+        color: var(--paper);
+        background: var(--deep);
         border-radius: var(--r-surface);
         box-shadow: var(--shadow-lift);
-        border: 1px solid var(--line);
       }
       .peek img {
         border-radius: 12px;
@@ -720,7 +657,7 @@
       }
       .peek span {
         font: 600 14px / 1.3 var(--body);
-        color: var(--teal);
+        color: var(--sand-pale);
       }
       @media (min-width: 900px) {
         .product .pin {
@@ -768,9 +705,7 @@
         display: grid;
         gap: 28px;
       }
-      .ai .eyebrow {
-        color: var(--sand);
-      }
+
       .ai h2 {
         font-size: var(--t-display);
       }
@@ -899,51 +834,15 @@
       }
 
       /* (e) Why it matters. */
-      .why .wrap {
-        display: grid;
-        gap: 28px;
-      }
-      .why h2 {
-        font-size: var(--t-display);
-        max-width: 16ch;
-      }
-      .goals {
-        display: grid;
-        gap: 14px;
-      }
-      @media (min-width: 900px) {
-        .goals {
-          grid-template-columns: repeat(3, 1fr);
-          gap: 20px;
-        }
-      }
-      .goal {
-        background: var(--raised);
-        border: 1px solid var(--line);
-        border-radius: var(--r-surface);
-        padding: 20px;
-      }
-      .goal .g {
-        font-family: var(--display);
-        font-weight: 800;
-        font-size: 56px;
-        line-height: 1;
-        color: var(--teal);
-        font-variant-numeric: tabular-nums;
-      }
-      .goal .g.small {
-        font-size: 30px;
-        line-height: 1.15;
-        padding-top: 10px;
-      }
-      .goal p {
-        margin-top: 10px;
-        font-size: 16px;
-        line-height: 1.5;
-      }
-      .goal .src {
-        margin-top: 10px;
-      }
+
+
+
+
+
+
+
+
+
 
       /* (f) One big call to action. */
       .cta {
@@ -1053,6 +952,492 @@
         }
         .hero {
           min-height: calc(100svh - var(--head-h));
+        }
+      }
+
+      /* ============================================================ art direction (10 December 2026)
+         Every screen is a full-bleed field from the whole palette, the display face large, one picture at most,
+         marks drawn by hand (Rough Notation). No cards, no callout borders, no eyebrow labels (DESIGN-DOCTRINE 7). */
+      .mark {
+        display: inline-block;
+        position: relative;
+      }
+      /* Rough Notation places its drawing beside the marked words: anchor it to their own block, so a change
+         higher up the page never leaves a mark behind. */
+      .q-en,
+      .q-ar,
+      .stamps .n,
+      .g-stamp,
+      .ai h2 {
+        position: relative;
+      }
+
+      /* The opening, on Deep Palm: the official photograph, whole, beside his words. */
+      .quote {
+        background: var(--deep);
+        color: var(--paper);
+        display: grid;
+      }
+      .q-photo {
+        margin: 0;
+      }
+      .q-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        background: #10302a;
+      }
+      .q-photo figcaption {
+        font: 500 12px / 1.4 var(--body);
+        color: var(--on-deep-soft);
+        padding: 8px var(--gutter) 0;
+        text-align: end;
+      }
+      .q-words {
+        padding: 36px var(--gutter) 72px;
+        display: grid;
+        gap: 24px;
+        max-width: 760px;
+      }
+      .q-mark {
+        width: 64px;
+        height: 28px;
+      }
+      .quote blockquote {
+        margin: 0;
+        display: grid;
+        gap: 22px;
+      }
+      .q-en,
+      .q-ar {
+        font-family: var(--display);
+        font-weight: 800;
+        color: var(--on-deep-soft);
+      }
+      .q-en {
+        font-size: clamp(30px, 8.2vw, 54px);
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+        text-align: start;
+      }
+      .q-ar {
+        font-size: clamp(19px, 4.8vw, 26px);
+        line-height: 1.75;
+        text-align: right;
+      }
+      html[lang="ar"] .q-ar {
+        order: -1;
+        font-size: clamp(30px, 8vw, 52px);
+        line-height: 1.6;
+      }
+      html[lang="ar"] .q-en {
+        font-size: clamp(17px, 4.4vw, 22px);
+        line-height: 1.4;
+        font-weight: 700;
+      }
+      .q-key {
+        color: var(--paper);
+        white-space: normal;
+      }
+      .q-who {
+        display: grid;
+        gap: 2px;
+      }
+      .q-who b {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(20px, 5vw, 26px);
+        line-height: 1.25;
+        color: var(--paper);
+      }
+      .q-who > span {
+        font-size: 14px;
+        color: var(--on-deep-soft);
+      }
+      @media (min-width: 900px) {
+        .quote {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          align-items: center;
+          min-height: calc(100svh - var(--head-h));
+          column-gap: 64px;
+          padding-inline: max(var(--gutter), calc((100vw - 1200px) / 2));
+          padding-block: 72px;
+        }
+        .q-photo img {
+          border-radius: var(--r-picture);
+        }
+        .q-photo figcaption {
+          padding-inline: 0;
+        }
+        .q-words {
+          padding: 0;
+        }
+      }
+
+      /* The pain, on Paper: the place is drawn, not labelled. */
+      .place {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font: 800 18px / 1.2 var(--display);
+        color: var(--deep);
+      }
+      .place svg {
+        width: 14px;
+        height: 18px;
+      }
+
+      /* The verdict, on Sand Ink. Paper text only (4.7:1, the brand kit). */
+      .stat {
+        background: var(--sand-ink);
+        color: var(--paper);
+        text-align: center;
+        justify-items: center;
+      }
+      .stat .big-num {
+        color: var(--paper);
+      }
+      .stat .big-num small {
+        color: var(--paper);
+      }
+      .gone-note {
+        margin-top: 18px;
+        max-width: 40ch;
+        font: 500 14px / 1.5 var(--body);
+      }
+      .flagged {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 6px 14px;
+        max-width: 440px;
+        text-align: start;
+      }
+      .flag {
+        width: 40px;
+        height: 48px;
+      }
+      .flag-n {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(52px, 14vw, 72px);
+        line-height: 1;
+      }
+      .flag-n small {
+        font-size: 0.42em;
+        margin-inline-start: 4px;
+      }
+      .flag-line {
+        grid-column: 1 / -1;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .btn.on-colour {
+        background: var(--paper);
+        color: var(--sand-ink);
+        margin-top: 28px;
+      }
+      .btn.on-colour:hover {
+        background: var(--raised);
+      }
+
+      /* The water, on Saqi Teal. */
+      .pump {
+        background: var(--teal);
+        color: var(--paper);
+      }
+      .pump .wrap {
+        display: grid;
+        gap: 32px;
+      }
+      .times {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(120px, 40vw, 220px);
+        line-height: 0.82;
+        letter-spacing: -0.03em;
+      }
+      .times small {
+        font-size: 0.42em;
+        margin-inline-start: 0.06em;
+      }
+      .pump h2 {
+        font-size: var(--t-title);
+        max-width: 17ch;
+        margin-top: 14px;
+      }
+      .tank {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 20px 16px;
+        align-items: center;
+        max-width: 460px;
+      }
+      .drops {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px 10px;
+        direction: ltr;
+      }
+      .refill {
+        width: 100%;
+      }
+      .tank .lab {
+        font: 600 14px / 1.35 var(--body);
+      }
+      .tank .lab b {
+        font-family: var(--display);
+        font-size: 44px;
+        font-weight: 800;
+        display: block;
+        line-height: 1;
+      }
+      .pump-still {
+        margin: 0;
+      }
+      .pump-still img,
+      .why-still img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: var(--r-picture);
+        background: var(--sand);
+      }
+      .age {
+        font-size: 18px;
+        line-height: 1.5;
+        max-width: 30ch;
+      }
+      .age b {
+        display: block;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(64px, 18vw, 104px);
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      @media (min-width: 900px) {
+        .pump .wrap {
+          grid-template-columns: 1fr 1fr;
+          column-gap: 72px;
+          row-gap: 40px;
+          align-items: center;
+        }
+        .pump-head {
+          grid-column: 1;
+          grid-row: 1;
+        }
+        .pump .tank {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .pump-still {
+          grid-column: 2;
+          grid-row: 2;
+        }
+        .pump .age {
+          grid-column: 1;
+          grid-row: 2;
+        }
+      }
+
+      /* The salt, on Sand: three stamps, each with a drawn ring. */
+      .salt {
+        background: var(--sand-pale);
+      }
+      .salt h2 {
+        font-size: var(--t-display);
+      }
+      .stamps {
+        list-style: none;
+        margin: 32px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 28px;
+      }
+      .stamps li {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 2px 16px;
+        align-items: center;
+      }
+      .stamps .ico {
+        width: 48px;
+        height: 48px;
+        grid-row: span 2;
+        align-self: start;
+        margin-top: 6px;
+      }
+      .stamps .n {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(40px, 11vw, 56px);
+        line-height: 1.15;
+        color: var(--sand-ink);
+      }
+      .stamps .n .mark {
+        padding: 0 0.14em;
+      }
+      .stamps .n small {
+        font: 700 16px / 1 var(--body);
+        color: var(--deep);
+        margin-inline-start: 12px;
+      }
+      .stamps .line {
+        grid-column: 2;
+        font-size: 16px;
+        line-height: 1.5;
+        max-width: 34ch;
+      }
+
+      /* Where the AI is: the heading underlined by hand. */
+      .ai h2 .mark {
+        padding-bottom: 4px;
+      }
+      .ai-sub {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: var(--t-title);
+        line-height: 1.2;
+        color: var(--sand-pale);
+        max-width: 18ch;
+      }
+
+      /* Why it matters, on Frond Green: two goals that move, the last metres, one stamp. */
+      .why {
+        background: var(--frond);
+        color: var(--paper);
+      }
+      .why .wrap {
+        display: grid;
+        gap: 40px;
+      }
+      .why h2 {
+        font-size: var(--t-display);
+        max-width: 15ch;
+      }
+      .goals {
+        display: grid;
+        gap: 44px;
+      }
+      .goal {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .meter {
+        width: 92px;
+        height: auto;
+        overflow: visible;
+      }
+      .goal .g {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(64px, 18vw, 104px);
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+      }
+      .g-line {
+        margin-top: 8px;
+        font-size: 17px;
+        line-height: 1.5;
+        max-width: 34ch;
+      }
+      .g-stamp {
+        margin-top: 16px;
+        font: 700 14px / 1.4 var(--body);
+        transform: rotate(-1.5deg);
+        transform-origin: 0 50%;
+      }
+      .g-stamp .mark {
+        padding: 6px 10px;
+      }
+      .why-still {
+        margin: 0;
+      }
+      .last {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: var(--t-title);
+        line-height: 1.22;
+        max-width: 26ch;
+      }
+      .proto-stamp {
+        font: 600 14px / 1.45 var(--body);
+        max-width: 44ch;
+      }
+      @media (min-width: 900px) {
+        .goals {
+          grid-template-columns: 1fr 1fr;
+          column-gap: 56px;
+        }
+        .goal {
+          grid-template-columns: 120px 1fr;
+        }
+        .why .wrap {
+          grid-template-columns: 1.1fr 0.9fr;
+          column-gap: 56px;
+          align-items: center;
+        }
+        .why h2,
+        .why .goals {
+          grid-column: 1 / -1;
+        }
+        .why-still {
+          grid-row: span 2;
+        }
+        .meter {
+          width: 120px;
+        }
+      }
+
+      /* Every source, together, in one drawer at the foot of the story. */
+      .sources-drawer {
+        max-width: 1120px;
+        margin: 40px auto 0;
+        padding: 0 var(--gutter);
+      }
+      .sources-drawer summary {
+        list-style: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        font: 800 22px / 1 var(--display);
+        color: var(--deep);
+      }
+      .sources-drawer summary::-webkit-details-marker {
+        display: none;
+      }
+      .sources-drawer summary svg {
+        width: 18px;
+        height: 18px;
+        transition: transform var(--dur-ui) var(--ease-out);
+      }
+      .sources-drawer[open] summary svg {
+        transform: rotate(180deg);
+      }
+      .sources-drawer ol {
+        margin: 8px 0 0;
+        padding-inline-start: 20px;
+        display: grid;
+        gap: 8px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--soft);
+        max-width: 80ch;
+      }
+      .sources-drawer a {
+        color: var(--deep);
+        text-underline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sources-drawer summary svg {
+          transition: none;
         }
       }
     </style>
@@ -1214,21 +1599,42 @@
         </a>
       </section>
 
-      <!-- The story opens with Al Dhafra's own leader: a quote card, text only, verbatim, credited (story/STORY-BRIEF.md).
-           Never a photograph or any drawn, animated or generated likeness of a leader. -->
-      <section class="screen quote" id="quote" aria-labelledby="quote-en">
-        <figure class="wrap">
-          <svg class="quote-mark" viewBox="-6 -26 34 30" aria-hidden="true"><path fill="#CA824B" d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z" /></svg>
-          <blockquote>
-            <p class="q-ar rv step" lang="ar" dir="rtl">«موروث النخلة جزء أصيل من هويتنا ومسؤولية تتوارثها الأجيال، ونحرص على أن تبقى معارفه وممارساته حاضرة في حياة أبنائنا.»</p>
-            <p class="q-en rv" id="quote-en" lang="en" dir="ltr" style="--d: 160ms">"The date palm legacy is fundamental to our identity and a duty inherited across generations. We are dedicated to keeping its heritage and practices active among our youth."</p>
-          </blockquote>
-          <figcaption class="rv" style="--d: 260ms">
-            <b><span data-l="en">H.H. Sheikh Hamdan bin Zayed Al Nahyan</span><span data-l="ar" lang="ar">سمو الشيخ حمدان بن زايد آل نهيان</span></b>
-            <span><span data-l="en">Ruler's Representative in Al Dhafra Region, visiting the 5th Al Dhafra Dates Festival, Madinat Zayed, 23 October 2026.</span><span data-l="ar" lang="ar">ممثل الحاكم في منطقة الظفرة، خلال زيارته مهرجان الظفرة للتمور الخامس، مدينة زايد، 23 أكتوبر 2026.</span></span>
-            <span class="src"><span data-l="en">Source: <a href="https://www.mediaoffice.abudhabi/en/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/">Abu Dhabi Media Office</a>.</span><span data-l="ar" lang="ar">المصدر: <a href="https://www.mediaoffice.abudhabi/ar/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/">المكتب الإعلامي لأبوظبي</a>.</span></span>
+      <!-- The story opens with Al Dhafra's own leader, in his own words, verbatim (story/STORY-BRIEF.md), beside the
+           official photograph of the visit where he said them: Abu Dhabi Media Office, used whole and unaltered with
+           Amir's written permission of 10 December 2026 (story/images/SOURCES.md, LIBRARIES.md). Only the whole frame
+           is revealed; the likeness is never cut out, restyled, drawn, generated or animated. -->
+      <section class="quote" id="quote" aria-labelledby="quote-en">
+        <figure class="q-photo">
+          <img
+            src="art/hamdan-bin-zayed-dates-festival-2026-10-23-800.webp"
+            srcset="
+              art/hamdan-bin-zayed-dates-festival-2026-10-23-800.webp   800w,
+              art/hamdan-bin-zayed-dates-festival-2026-10-23-1440.webp 1440w
+            "
+            sizes="(min-width: 900px) 50vw, 100vw"
+            width="1440"
+            height="960"
+            alt="The official visit of H.H. Sheikh Hamdan bin Zayed Al Nahyan to the 5th Al Dhafra Dates Festival: officials walk beside long tables of boxed dates."
+            loading="lazy"
+            decoding="async"
+            data-test="leader-photo"
+          />
+          <figcaption>
+            <span data-l="en">5th Al Dhafra Dates Festival, Madinat Zayed, 23 October 2026. Photo: Abu Dhabi Media Office</span
+            ><span data-l="ar" lang="ar">مهرجان الظفرة للتمور الخامس، مدينة زايد، 23 أكتوبر 2026. الصورة: المكتب الإعلامي لأبوظبي</span>
           </figcaption>
         </figure>
+        <div class="q-words">
+          <svg class="q-mark" viewBox="-6 -26 70 30" aria-hidden="true"><path fill="#CA824B" d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z" /><path fill="#CA824B" transform="translate(33 -4)" d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z" /></svg>
+          <blockquote>
+            <p class="q-en" id="quote-en" lang="en" dir="ltr">"The date palm legacy is fundamental to our identity and <span class="q-key">a duty inherited across generations</span>. We are dedicated to keeping its heritage and practices active among our youth."</p>
+            <p class="q-ar" lang="ar" dir="rtl">«موروث النخلة جزء أصيل من هويتنا <span class="q-key">ومسؤولية تتوارثها الأجيال</span>، ونحرص على أن تبقى معارفه وممارساته حاضرة في حياة أبنائنا.»</p>
+          </blockquote>
+          <p class="q-who">
+            <b><span data-l="en">H.H. Sheikh Hamdan bin Zayed Al Nahyan</span><span data-l="ar" lang="ar">سمو الشيخ حمدان بن زايد آل نهيان</span></b>
+            <span><span data-l="en">Ruler's Representative in Al Dhafra Region, 23 October 2026</span><span data-l="ar" lang="ar">ممثل الحاكم في منطقة الظفرة، 23 أكتوبر 2026</span></span>
+          </p>
+        </div>
       </section>
 
       <!-- (b) The pain: forty years of the real Mezaira'a squares, scrubbed by scroll. -->
@@ -1236,7 +1642,8 @@
         <div class="pin">
           <div class="top">
             <div>
-              <p class="eyebrow" id="loss-title">
+              <p class="place" id="loss-title">
+                <svg viewBox="0 0 20 26" aria-hidden="true"><path fill="#9C5E2E" d="M10 1C15 8 19 12 19 17a9 9 0 0 1-18 0C1 12 5 8 10 1Z" /></svg>
                 <span data-l="en">Near Mezaira'a, Liwa</span
                 ><span data-l="ar" lang="ar">قرب مزيرعة، ليوا</span>
               </p>
@@ -1297,6 +1704,7 @@
         </div>
       </section>
 
+      <!-- The verdict, on Sand Ink: the number first, then the flag that saw it coming. -->
       <section class="screen stat" id="gone">
         <p class="big-num rv step" aria-hidden="true">
           <span class="num" id="gone-n">76</span><small class="num">/263</small>
@@ -1309,16 +1717,23 @@
             >76 من 263 مربعاً من النخيل قرب مزيرعة اختفت.</span
           >
         </h2>
-        <p class="src rv" style="--d: 200ms">
+        <p class="gone-note rv" style="--d: 160ms">
           <span data-l="en">Bare since 1993, from 927 Landsat satellite images, 1986 to 2025. Palm vigour from Landsat (satellite), not a salt measurement.</span>
           <span data-l="ar" lang="ar">جرداء منذ 1993، من 927 صورة من أقمار لاندسات، من 1986 إلى 2025. حيوية النخيل من لاندسات (قمر صناعي)، وليست قياساً للملوحة.</span>
         </p>
-        <p class="hope rv" style="--d: 260ms">
-          <span data-l="en">Saqi's slipping flag was already up before <b>57 of the 76</b> losses: a fall already under way, visible from space. It also flagged 44 of 115 squares that stayed steady.</span>
-          <span data-l="ar" lang="ar">كان تنبيه «تتراجع» في ساقي قائماً قبل <b>57 من الـ76</b> خسارة: تراجعٌ بدأ فعلاً ويُرى من الفضاء. ونبّه أيضاً على 44 من 115 مربعاً بقيت ثابتة.</span>
-        </p>
+        <div class="flagged rv" style="--d: 220ms">
+          <svg class="flag" viewBox="0 0 40 48" aria-hidden="true">
+            <path d="M7 46V4" stroke="#F7F3EC" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <path d="M8 5c8-3 13 3 21 0s7 1 7 1l-3 9 3 9s-2-2-8 0-13-3-20 0z" fill="#CA824B" />
+          </svg>
+          <p class="flag-n"><span class="num">57</span><small class="num">/76</small></p>
+          <p class="flag-line">
+            <span data-l="en">Saqi's slipping flag was already up before <b>57 of the 76</b> losses: a fall already under way, visible from space. It also flagged 44 of 115 squares that stayed steady.</span>
+            <span data-l="ar" lang="ar">كان تنبيه «تتراجع» في ساقي قائماً قبل <b>57 من الـ76</b> خسارة: تراجعٌ بدأ فعلاً ويُرى من الفضاء. ونبّه أيضاً على 44 من 115 مربعاً بقيت ثابتة.</span>
+          </p>
+        </div>
         <a
-          class="btn quiet rv"
+          class="btn on-colour rv"
           style="--d: 280ms"
           href="/map/#C-143"
           data-keep-lang
@@ -1329,38 +1744,48 @@
         >
       </section>
 
+      <!-- The water, on Saqi Teal: twenty drops leave, one comes back. -->
       <section class="screen pump" id="pump">
         <div class="wrap">
-          <p class="eyebrow rv">
-            <span data-l="en">The water under Liwa</span
-            ><span data-l="ar" lang="ar">الماء تحت ليوا</span>
-          </p>
-          <h2 class="rv step">
-            <span data-l="en"
-              >Abu Dhabi pumps its groundwater about 20 times faster than rain
-              refills it.</span
-            >
-            <span data-l="ar" lang="ar"
-              >تضخّ أبوظبي مياهها الجوفية أسرع بنحو 20 مرة مما يعيده المطر.</span
-            >
-          </h2>
-          <p class="age rv">
-            <span data-l="en">The water under Liwa was laid down as long as <b>10,000 years</b> ago. No lifetime can refill it.</span>
-            <span data-l="ar" lang="ar">تكوّن الماء تحت ليوا قبل ما يصل إلى <b>10,000 سنة</b>. لا يكفي عمرٌ واحد لإعادته.</span>
-          </p>
+          <div class="pump-head">
+            <p class="times rv step" aria-hidden="true"><span class="num">20</span><small>&times;</small></p>
+            <h2 class="rv" style="--d: 80ms">
+              <span data-l="en"
+                >Abu Dhabi pumps its groundwater about 20 times faster than rain
+                refills it.</span
+              >
+              <span data-l="ar" lang="ar"
+                >تضخّ أبوظبي مياهها الجوفية أسرع بنحو 20 مرة مما يعيده المطر.</span
+              >
+            </h2>
+          </div>
           <div class="tank" aria-hidden="true">
             <div class="lab out"><b>20</b><span data-l="en">pumped out</span><span data-l="ar" lang="ar">تُضخّ</span></div>
             <div class="drops" id="drops"></div>
             <div class="lab in"><b>1</b><span data-l="en">refilled by rain</span><span data-l="ar" lang="ar">يعيدها المطر</span></div>
             <div class="drops"><div class="refill" id="refill"></div></div>
           </div>
-          <p class="src rv">
-            <span data-l="en">Sources: Environment Agency Abu Dhabi, <a href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature">groundwater feature, 2021</a>; EAD's Secretary General in <a href="https://gulfnews.com/uae/environment/low-recharge-of-groundwater-raises-concerns-on-water-resources-in-abu-dhabi-1.1214091">Gulf News, 2018</a>.</span>
-            <span data-l="ar" lang="ar">المصادر: هيئة البيئة - أبوظبي، <a href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature">تقرير المياه الجوفية، 2021</a>؛ الأمين العام للهيئة في <a href="https://gulfnews.com/uae/environment/low-recharge-of-groundwater-raises-concerns-on-water-resources-in-abu-dhabi-1.1214091">غلف نيوز، 2018</a>.</span>
+          <figure class="pump-still rv">
+            <img
+              src="art/water-pipe-800.webp"
+              srcset="art/water-pipe-800.webp 800w, art/water-pipe-1440.webp 1440w"
+              sizes="(min-width: 900px) 46vw, 100vw"
+              width="1440"
+              height="810"
+              alt="Clay water pours from a clay pipe into a stone-lined channel beside a palm trunk."
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <p class="age rv">
+            <b class="num" data-count="10000">10,000</b>
+            <span data-l="en">years: how long ago some of the water under Liwa was laid down. No lifetime can refill it.</span>
+            <span data-l="ar" lang="ar">سنة: منذ ذلك الزمن تكوّن بعض الماء تحت ليوا. لا يكفي عمرٌ واحد لإعادته.</span>
           </p>
         </div>
       </section>
 
+      <!-- The salt, on Sand: three stamps, one short line each. -->
       <section class="screen salt" id="salt">
         <div class="wrap">
           <figure class="rv">
@@ -1377,10 +1802,6 @@
               loading="lazy"
               decoding="async"
             />
-            <figcaption class="caption">
-              <span data-l="en">A still from our clay film.</span
-              ><span data-l="ar" lang="ar">لقطة من فيلمنا بالصلصال.</span>
-            </figcaption>
           </figure>
           <div>
             <h2 class="rv step">
@@ -1392,51 +1813,23 @@
                 >يتراكم الملح ببطء. لا يرى المالك شيئاً حتى يذبل النخيل.</span
               >
             </h2>
-            <div class="facts">
-              <div class="fact rv" style="--d: 60ms">
-                <p><span data-l="en"><b>15 to 20 years</b> for a new palm to reach full harvest. One lost palm is a generation of harvests.</span><span data-l="ar" lang="ar"><b>15 إلى 20 سنة</b> تحتاجها النخلة الجديدة لتبلغ كامل إنتاجها. النخلة المفقودة جيلٌ من المواسم.</span></p>
-                <p class="src"><a href="https://ucanr.edu/sites/UrbanHort/files/80074.pdf">Hodel and Pittenger, PALMS, 2003</a> <span data-l="en">(date palms in California, not a UAE figure)</span><span data-l="ar" lang="ar">(نخيل في كاليفورنيا، وليس رقماً إماراتياً)</span></p>
-              </div>
-              <div class="fact rv" style="--d: 120ms">
-                <p>
-                  <span data-l="en"
-                    ><b>Half</b> the yield: even the date palm, which tolerates
-                    salt, faces a 50% cut in yield.</span
-                  ><span data-l="ar" lang="ar"
-                    ><b>النصف</b>: حتى النخيل، وهو يتحمّل الملوحة، يواجه انخفاضاً
-                    في المحصول بنسبة 50%.</span
-                  >
-                </p>
-              </div>
-              <div class="fact rv" style="--d: 220ms">
-                <p>
-                  <span data-l="en"
-                    ><b>8,000</b> farms: around 8,000 farms across the emirate
-                    were abandoned due to high salinity, according to EAD.</span
-                  ><span data-l="ar" lang="ar"
-                    ><b>8,000</b> مزرعة: هُجرت نحو 8,000 مزرعة في أنحاء الإمارة
-                    بسبب الملوحة العالية، بحسب هيئة البيئة - أبوظبي.</span
-                  >
-                </p>
-              </div>
-              <p class="src rv" style="--d: 300ms">
-                <span data-l="en"
-                  >Source: EAD at the FAO Global Symposium on Salt-affected
-                  Soils,
-                  <a
-                    href="http://www.fao.org/fileadmin/user_upload/GSP/GSOWA23/GSOWA23_Presentations/DAY_2/Theme2-03-_Bayan_Athamneh-GSOWA23-_Abu_Dhabi_s_Integrated_Approach.pdf"
-                    >2023 presentation</a
-                  >.</span
-                ><span data-l="ar" lang="ar"
-                  >المصدر: عرض هيئة البيئة - أبوظبي في ندوة الفاو العالمية عن
-                  التربة المتأثرة بالملوحة،
-                  <a
-                    href="http://www.fao.org/fileadmin/user_upload/GSP/GSOWA23/GSOWA23_Presentations/DAY_2/Theme2-03-_Bayan_Athamneh-GSOWA23-_Abu_Dhabi_s_Integrated_Approach.pdf"
-                    >2023</a
-                  >.</span
-                >
-              </p>
-            </div>
+            <ul class="stamps">
+              <li class="rv" style="--d: 60ms">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V22" stroke="#193F38" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M24 24c-2-8-9-11-16-10 2 7 8 11 16 10zM24 20c1-8 8-13 16-12-1 8-8 13-16 12z" fill="#486E4E"/><path d="M12 44h24" stroke="#9C5E2E" stroke-width="3" stroke-linecap="round"/></svg>
+                <p class="n"><span class="mark" data-rough="circle"><span data-l="en">15 to 20</span><span data-l="ar" lang="ar">15 إلى 20</span></span><small><span data-l="en">years</span><span data-l="ar" lang="ar">سنة</span></small></p>
+                <p class="line"><span data-l="en">for a new palm to reach full harvest. One lost palm is a generation of harvests.</span><span data-l="ar" lang="ar">تحتاجها النخلة الجديدة لتبلغ كامل إنتاجها. النخلة المفقودة جيلٌ من المواسم.</span></p>
+              </li>
+              <li class="rv" style="--d: 120ms">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="25" rx="11" ry="16" fill="none" stroke="#193F38" stroke-width="3"/><path d="M13 25a11 16 0 0 0 22 0z" fill="#9C5E2E"/></svg>
+                <p class="n"><span class="mark" data-rough="circle">50%</span><small><span data-l="en">cut in yield</span><span data-l="ar" lang="ar">انخفاض في المحصول</span></small></p>
+                <p class="line"><span data-l="en">Even the date palm, which tolerates salt, faces it.</span><span data-l="ar" lang="ar">حتى النخيل، وهو يتحمّل الملوحة، يواجهه.</span></p>
+              </li>
+              <li class="rv" style="--d: 180ms">
+                <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V22l14-10 14 10v18" fill="none" stroke="#193F38" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 40v-9h10v9" fill="#CA824B"/></svg>
+                <p class="n"><span class="mark" data-rough="circle">8,000</span><small><span data-l="en">farms</span><span data-l="ar" lang="ar">مزرعة</span></small></p>
+                <p class="line"><span data-l="en">Around 8,000 farms across the emirate were abandoned due to high salinity, according to EAD.</span><span data-l="ar" lang="ar">هُجرت نحو 8,000 مزرعة في أنحاء الإمارة بسبب الملوحة العالية، بحسب هيئة البيئة - أبوظبي.</span></p>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -1449,10 +1842,6 @@
       >
         <div class="pin">
           <div class="intro">
-            <p class="eyebrow">
-              <span data-l="en">Every morning at the valve</span
-              ><span data-l="ar" lang="ar">كل صباح عند الصمّام</span>
-            </p>
             <h2 id="product-title">
               <span data-l="en"
                 >One voice message. How long to water, line by line.</span
@@ -1653,14 +2042,16 @@
       <!-- (d) Where the AI is, plainly. -->
       <section class="screen ai" id="ai">
         <div class="wrap">
-          <p class="eyebrow rv">
-            <span data-l="en">Where the AI is</span
-            ><span data-l="ar" lang="ar">أين الذكاء الاصطناعي</span>
-          </p>
           <h2 class="rv step">
+            <span class="mark" data-rough="underline"
+              ><span data-l="en">Where the AI is</span
+              ><span data-l="ar" lang="ar">أين الذكاء الاصطناعي</span></span
+            >
+          </h2>
+          <p class="ai-sub rv">
             <span data-l="en">Talk to Saqi. It answers in your language.</span
             ><span data-l="ar" lang="ar">تحدّث مع ساقي. يجيبك بلغتك.</span>
-          </h2>
+          </p>
           <p class="langs-cycle" id="langs-cycle" aria-hidden="true">اردو</p>
           <ol class="flow" id="flow">
             <li class="rv">
@@ -1798,13 +2189,10 @@
         </div>
       </section>
 
-      <!-- (e) Why it matters: the goals Saqi serves, worded as in story/STORY-BRIEF.md section 3. -->
+      <!-- (e) Why it matters, on Frond Green: two goals as pictures that move, the last metres, one stamp. Worded as
+           in story/STORY-BRIEF.md section 3. Saqi serves these goals; it is not part of them. -->
       <section class="screen why" id="why">
         <div class="wrap">
-          <p class="eyebrow rv">
-            <span data-l="en">Why it matters</span
-            ><span data-l="ar" lang="ar">لماذا يهمّ</span>
-          </p>
           <h2 class="rv step">
             <span data-l="en"
               >Every litre counts toward the UAE's water goals.</span
@@ -1814,20 +2202,46 @@
           </h2>
           <div class="goals">
             <div class="goal rv">
-              <div class="g num">49%</div>
-              <p><span data-l="en">less irrigation water per hectare, around half, from 24,700 to 12,700 cubic metres: the aim of ADAFSA's Agricultural Transformation Strategy, "Grow more with less". Saqi's daily watering time for one farm is a farm-level step toward it.</span><span data-l="ar" lang="ar">أقل في مياه الري لكل هكتار، نحو النصف، من 24,700 إلى 12,700 متر مكعب: هدف استراتيجية التحول الزراعي لجهاز أبوظبي للزراعة والسلامة الغذائية، «ازرع أكثر بموارد أقل». وقت الري اليومي الذي يقدّمه ساقي لمزرعة واحدة خطوة نحوه على مستوى المزرعة.</span></p>
-              <p class="src"><a href="https://www.wam.ae/en/article/c2n1hu5-adafsa-outlines-agricultural-transformation">WAM, October 2026</a></p>
+              <svg class="meter drop-meter" viewBox="0 0 120 150" aria-hidden="true">
+                <defs><clipPath id="drop-clip"><path d="M60 6C76 36 108 62 108 96a48 48 0 0 1-96 0C12 62 44 36 60 6Z" /></clipPath></defs>
+                <g clip-path="url(#drop-clip)"><rect id="drop-level" x="0" y="74" width="120" height="150" fill="#CA824B" /></g>
+                <path d="M60 6C76 36 108 62 108 96a48 48 0 0 1-96 0C12 62 44 36 60 6Z" fill="none" stroke="#F7F3EC" stroke-width="4" />
+                <path d="M4 74h112" stroke="#F7F3EC" stroke-width="2" stroke-dasharray="4 6" />
+              </svg>
+              <div>
+                <p class="g"><span class="num">49%</span></p>
+                <p class="g-line"><span data-l="en">less irrigation water per hectare, from 24,700 to 12,700 cubic metres. One farm's daily watering time is Saqi's step toward it.</span><span data-l="ar" lang="ar">أقل في مياه الري لكل هكتار، من 24,700 إلى 12,700 متر مكعب. وقت الري اليومي لمزرعة واحدة هو خطوة ساقي نحوه.</span></p>
+                <p class="g-stamp"><span class="mark" data-rough="box"><span data-l="en">ADAFSA, Agricultural Transformation Strategy: "Grow more with less"</span><span data-l="ar" lang="ar">جهاز أبوظبي للزراعة والسلامة الغذائية، استراتيجية التحول الزراعي: «ازرع أكثر بموارد أقل»</span></span></p>
+              </div>
             </div>
             <div class="goal rv" style="--d: 100ms">
-              <div class="g num">21%</div>
-              <p><span data-l="en">less total water demand: the target of the UAE Water Security Strategy 2036. Saqi works on one farm's demand; it does not measure the nation's.</span><span data-l="ar" lang="ar">خفض إجمالي الطلب على المياه: هدف استراتيجية الأمن المائي لدولة الإمارات 2036. يعمل ساقي على طلب مزرعة واحدة، ولا يقيس طلب الدولة.</span></p>
-              <p class="src"><a href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036">u.ae</a></p>
-            </div>
-            <div class="goal rv" style="--d: 200ms">
-              <div class="g small"><span data-l="en">The last step</span><span data-l="ar" lang="ar">الخطوة الأخيرة</span></div>
-              <p><span data-l="en">EAD and ADAFSA hold the data and a web calculator. Saqi carries the advice to the person at the valve, in his language. A student prototype that serves these goals; not part of any government programme.</span><span data-l="ar" lang="ar">تملك هيئة البيئة وجهاز أبوظبي للزراعة والسلامة الغذائية البيانات وحاسبة على الإنترنت. يحمل ساقي النصيحة إلى الشخص عند الصمّام، بلغته. نموذج طلابي يخدم هذه الأهداف، وليس جزءاً من أي برنامج حكومي.</span></p>
+              <svg class="meter ring-meter" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(247,243,236,0.25)" stroke-width="16" />
+                <circle id="ring-arc" cx="60" cy="60" r="46" fill="none" stroke="#F7F3EC" stroke-width="16" pathLength="100" stroke-dasharray="79 100" transform="rotate(-90 60 60)" />
+              </svg>
+              <div>
+                <p class="g"><span class="num">21%</span></p>
+                <p class="g-line"><span data-l="en">less total water demand. Saqi works on one farm's demand; it does not measure the nation's.</span><span data-l="ar" lang="ar">خفض إجمالي الطلب على المياه. يعمل ساقي على طلب مزرعة واحدة، ولا يقيس طلب الدولة.</span></p>
+                <p class="g-stamp"><span class="mark" data-rough="box"><span data-l="en">UAE Water Security Strategy 2036</span><span data-l="ar" lang="ar">استراتيجية الأمن المائي لدولة الإمارات 2036</span></span></p>
+              </div>
             </div>
           </div>
+          <figure class="why-still rv">
+            <img
+              src="art/palm-grove-800.webp"
+              srcset="art/palm-grove-800.webp 800w, art/palm-grove-1440.webp 1440w"
+              sizes="(min-width: 1120px) 1088px, 100vw"
+              width="1440"
+              height="810"
+              alt="Clay date palms in walled plots on either side of a stone water channel, dunes behind."
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <p class="last rv">
+            <span data-l="en">EAD and ADAFSA hold the data and a web calculator. Saqi carries the advice the last metres: to the person at the valve, in his language.</span><span data-l="ar" lang="ar">تملك هيئة البيئة وجهاز أبوظبي للزراعة والسلامة الغذائية البيانات وحاسبة على الإنترنت. يحمل ساقي النصيحة الأمتار الأخيرة: إلى الشخص عند الصمّام، بلغته.</span>
+          </p>
+          <p class="proto-stamp rv"><span data-l="en">A student prototype that serves these goals; not part of any government programme.</span><span data-l="ar" lang="ar">نموذج طلابي يخدم هذه الأهداف، وليس جزءاً من أي برنامج حكومي.</span></p>
         </div>
       </section>
 
@@ -1881,6 +2295,24 @@
         </ul>
       </section>
     </main>
+
+    <!-- Every source on the page, in one calm drawer (docs/DESIGN-DOCTRINE.md section 7). -->
+    <details class="sources-drawer" id="sources">
+      <summary>
+        <svg viewBox="-6 -26 34 30" aria-hidden="true"><path fill="#CA824B" d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z" /></svg>
+        <span data-l="en">Sources</span><span data-l="ar" lang="ar">المصادر</span>
+      </summary>
+      <ol>
+        <li><span data-l="en">The quote and the photograph: <a href="https://www.mediaoffice.abudhabi/en/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/">Abu Dhabi Media Office, 23 October 2026</a>, quoted verbatim; the photograph used whole, with permission.</span><span data-l="ar" lang="ar">الاقتباس والصورة: <a href="https://www.mediaoffice.abudhabi/ar/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/">المكتب الإعلامي لأبوظبي، 23 أكتوبر 2026</a>، الاقتباس بنصّه، والصورة كاملة بإذن.</span></li>
+        <li><span data-l="en">76 of 263 squares: Landsat Collection 2 (USGS), 927 images, 1986 to 2025, labelled by our written rule v1-desk; <a href="https://github.com/Kazemkhani/saqi">the code</a>.</span><span data-l="ar" lang="ar">76 من 263 مربعاً: لاندسات المجموعة 2 (هيئة المسح الجيولوجي الأمريكية)، 927 صورة، من 1986 إلى 2025، وفق قاعدتنا المكتوبة v1-desk؛ <a href="https://github.com/Kazemkhani/saqi">الشيفرة</a>.</span></li>
+        <li><span data-l="en">About 20 times faster than rain refills it: <a href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature">EAD, groundwater feature, 2021</a>. Up to 10,000 years: <a href="https://gulfnews.com/uae/environment/low-recharge-of-groundwater-raises-concerns-on-water-resources-in-abu-dhabi-1.1214091">EAD's Secretary General in Gulf News, 2018</a>.</span><span data-l="ar" lang="ar">أسرع بنحو 20 مرة مما يعيده المطر: <a href="https://www.ead.gov.ae/en/Media-Centre/News/022021-Groundwater-Feature">هيئة البيئة - أبوظبي، تقرير المياه الجوفية، 2021</a>. ما يصل إلى 10,000 سنة: <a href="https://gulfnews.com/uae/environment/low-recharge-of-groundwater-raises-concerns-on-water-resources-in-abu-dhabi-1.1214091">الأمين العام للهيئة في غلف نيوز، 2018</a>.</span></li>
+        <li><span data-l="en">15 to 20 years: <a href="https://ucanr.edu/sites/UrbanHort/files/80074.pdf">Hodel and Pittenger, PALMS, 2003</a>, date palms in California, not a UAE figure.</span><span data-l="ar" lang="ar">15 إلى 20 سنة: <a href="https://ucanr.edu/sites/UrbanHort/files/80074.pdf">هودل وبيتنجر، PALMS، 2003</a>، نخيل في كاليفورنيا، وليس رقماً إماراتياً.</span></li>
+        <li><span data-l="en">50% and 8,000 farms: <a href="http://www.fao.org/fileadmin/user_upload/GSP/GSOWA23/GSOWA23_Presentations/DAY_2/Theme2-03-_Bayan_Athamneh-GSOWA23-_Abu_Dhabi_s_Integrated_Approach.pdf">EAD at the FAO Global Symposium on Salt-affected Soils, 2023</a>.</span><span data-l="ar" lang="ar">50% و8,000 مزرعة: <a href="http://www.fao.org/fileadmin/user_upload/GSP/GSOWA23/GSOWA23_Presentations/DAY_2/Theme2-03-_Bayan_Athamneh-GSOWA23-_Abu_Dhabi_s_Integrated_Approach.pdf">عرض هيئة البيئة - أبوظبي في ندوة الفاو العالمية عن التربة المتأثرة بالملوحة، 2023</a>.</span></li>
+        <li><span data-l="en">49%: <a href="https://www.wam.ae/en/article/c2n1hu5-adafsa-outlines-agricultural-transformation">WAM, October 2026</a>, ADAFSA's Agricultural Transformation Strategy.</span><span data-l="ar" lang="ar">49%: <a href="https://www.wam.ae/en/article/c2n1hu5-adafsa-outlines-agricultural-transformation">وام، أكتوبر 2026</a>، استراتيجية التحول الزراعي.</span></li>
+        <li><span data-l="en">21%: <a href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036">The UAE Water Security Strategy 2036, u.ae</a>.</span><span data-l="ar" lang="ar">21%: <a href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036">استراتيجية الأمن المائي لدولة الإمارات 2036، u.ae</a>.</span></li>
+        <li><span data-l="en">The clay pictures are stills from our own film.</span><span data-l="ar" lang="ar">صور الصلصال لقطات من فيلمنا.</span></li>
+      </ol>
+    </details>
 
     <footer class="site-foot">
       <div class="wrap">
@@ -1970,8 +2402,13 @@
           </li>
           <li>
             <span data-l="en"
-              >The pictures are stills from our own clay film.</span
-            ><span data-l="ar" lang="ar">الصور لقطات من فيلمنا بالصلصال.</span>
+              >The clay pictures are stills from our own film. The photograph of
+              the festival visit is the Abu Dhabi Media Office's, shown whole and
+              credited.</span
+            ><span data-l="ar" lang="ar"
+              >صور الصلصال لقطات من فيلمنا. صورة زيارة المهرجان من المكتب
+              الإعلامي لأبوظبي، معروضة كاملة مع ذكر المصدر.</span
+            >
           </li>
         </ul>
         <div class="sources" lang="en" dir="ltr">
@@ -1992,7 +2429,7 @@
             <a
               href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-water-security-strategy-2036"
               >UAE Water Security Strategy 2036</a
-            >; <a href="https://www.wam.ae/en/article/c2n1hu5-adafsa-outlines-agricultural-transformation">ADAFSA Agricultural Transformation Strategy</a>. Saqi serves these goals; it is not part of them. Quote: <a href="https://www.mediaoffice.abudhabi/en/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/">Abu Dhabi Media Office, 23 October 2026</a>, copied verbatim. Water age: <a href="https://gulfnews.com/uae/environment/low-recharge-of-groundwater-raises-concerns-on-water-resources-in-abu-dhabi-1.1214091">EAD in Gulf News, 2018</a>. Palm years: <a href="https://ucanr.edu/sites/UrbanHort/files/80074.pdf">Hodel and Pittenger, 2003</a> (California).
+            >; <a href="https://www.wam.ae/en/article/c2n1hu5-adafsa-outlines-agricultural-transformation">ADAFSA Agricultural Transformation Strategy</a>. Saqi serves these goals; it is not part of them. Quote and photograph: <a href="https://www.mediaoffice.abudhabi/en/arts-culture/hamdan-bin-zayed-visits-5th-al-dhafra-dates-festival-in-madinat-zayed/">Abu Dhabi Media Office, 23 October 2026</a>, the quote copied verbatim. Water age: <a href="https://gulfnews.com/uae/environment/low-recharge-of-groundwater-raises-concerns-on-water-resources-in-abu-dhabi-1.1214091">EAD in Gulf News, 2018</a>. Palm years: <a href="https://ucanr.edu/sites/UrbanHort/files/80074.pdf">Hodel and Pittenger, 2003</a> (California).
           </p>
           <p>
             How the numbers are made:
@@ -2074,6 +2511,8 @@
     <script src="/s/saqi.js" defer></script>
     <script src="/vendor/gsap-3.15.1/gsap.min.js" defer></script>
     <script src="/vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
+    <script src="/vendor/gsap-3.15.1/SplitText.min.js" defer></script>
+    <script src="/vendor/rough-notation-0.5.1/rough-notation.iife.js" defer></script>
     <script src="/s/home.js" defer></script>
   </body>
 </html>

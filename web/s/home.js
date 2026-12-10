@@ -276,8 +276,8 @@
       '<svg viewBox="-6 -26 34 30"><path fill="FILL" d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z"/></svg>';
     var box = $("drops");
     for (var i = 0; i < 20; i++)
-      box.insertAdjacentHTML("beforeend", DROP.replace("FILL", "#9C5E2E"));
-    $("refill").innerHTML = DROP.replace("FILL", "#146D69");
+      box.insertAdjacentHTML("beforeend", DROP.replace("FILL", "#CA824B"));
+    $("refill").innerHTML = DROP.replace("FILL", "#F7F3EC");
     if (still) return;
     var n = { v: 0 };
     ST.create({
@@ -491,6 +491,155 @@
         },
       });
     }, 1800);
+  })();
+
+
+  // ------------------------------------------------------------- the opening: his words arrive in rhythm
+  // SplitText (GSAP 3.15.1) cuts each quote into words; they arrive on twos, the way the brand moves. The photograph
+  // is only faded in as a whole frame: the likeness itself never moves. The key phrase is then underlined by hand.
+  var marks = [];
+  // The display face draws tall line boxes (about 1.7 em for 1.1 em lines), so a mark drawn at the box's edge lands
+  // on the next line. fit() measures where the letters really sit and pads the drawing to them.
+  function fit(a) {
+    var el = a._e,
+      type = a._config.type;
+    if (type !== "underline" && type !== "circle") return;
+    var probe = document.createElement("span");
+    probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+    el.appendChild(probe);
+    var base = probe.getBoundingClientRect().top;
+    el.removeChild(probe);
+    var rects = el.getClientRects(),
+      last = rects[rects.length - 1],
+      fs = parseFloat(getComputedStyle(el).fontSize);
+    if (!last) return;
+    var below = last.bottom - base; // from the baseline down to the box's edge
+    var p = a._pad0 || 0;
+    p = Array.isArray(p) ? p : [p, p];
+    if (type === "underline") a._config.padding = [0, 0, Math.round(0.16 * fs - below), 0];
+    else {
+      var above = base - last.top - 0.78 * fs; // empty space above the capitals
+      a._config.padding = [Math.round(p[0] - above), p[1], Math.round(p[0] - below + 0.24 * fs), p[1]];
+    }
+  }
+  function rough(el, opts) {
+    var RN = window.RoughNotation;
+    if (!RN || !el) return null;
+    var a = RN.annotate(el, opts);
+    a._pad0 = opts.padding;
+    var show = a.show.bind(a);
+    a.show = function () {
+      fit(a);
+      show();
+    };
+    marks.push(a);
+    return a;
+  }
+  (function quote() {
+    var keys = document.querySelectorAll("#quote .q-key");
+    var unders = Array.prototype.map.call(keys, function (k) {
+      return rough(k, { type: "underline", color: "#CA824B", strokeWidth: 3, padding: 2, iterations: 2,
+        multiline: true, animate: !still, animationDuration: 900 });
+    });
+    function underline() {
+      unders.forEach(function (u) {
+        if (u) u.show();
+      });
+    }
+    var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    if (still || !window.SplitText) {
+      fontsReady.then(underline);
+      return;
+    }
+    G.registerPlugin(window.SplitText);
+    G.from("#quote .q-photo img", {
+      scrollTrigger: { trigger: "#quote", start: "top 80%" },
+      opacity: 0,
+      duration: 0.9,
+      ease: "power2.out",
+    });
+    fontsReady.then(function () {
+      // Each language's words arrive together, quickly, on twos; the hand-drawn underline follows the last word.
+      var paras = document.querySelectorAll("#quote blockquote p"),
+        left = paras.length;
+      Array.prototype.forEach.call(paras, function (para) {
+        var split = window.SplitText.create(para, { type: "words", wordsClass: "w", tag: "span", aria: "none" });
+        G.from(split.words, {
+          scrollTrigger: { trigger: "#quote blockquote", start: "top 80%" },
+          opacity: 0,
+          y: 16,
+          duration: (FRAME * 3) / 1000,
+          ease: "steps(3)",
+          stagger: Math.min((FRAME * 0.75) / 1000, 1.4 / split.words.length),
+          onComplete: function () {
+            if (--left === 0) underline();
+          },
+        });
+      });
+    });
+  })();
+
+  // ------------------------------------------------------------- marks drawn by hand as they come into view
+  (function drawn() {
+    var looks = {
+      salt: { color: "#CA824B", strokeWidth: 2.5, padding: [2, 6] },
+      ai: { color: "#CA824B", strokeWidth: 4, padding: 0 },
+      why: { color: "#F7F3EC", strokeWidth: 2, padding: [4, 8] },
+    };
+    var els = document.querySelectorAll("[data-rough]");
+    Array.prototype.forEach.call(els, function (el) {
+      var where = el.closest("#salt") ? "salt" : el.closest("#ai") ? "ai" : "why";
+      var o = looks[where];
+      var a = rough(el, { type: el.getAttribute("data-rough"), color: o.color, strokeWidth: o.strokeWidth,
+        padding: o.padding, iterations: 2, animate: !still, animationDuration: 700 });
+      if (!a) return;
+      if (still || !("IntersectionObserver" in window)) {
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+          a.show();
+        });
+        return;
+      }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            setTimeout(function () { a.show(); }, 420);
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.9 });
+      io.observe(el);
+    });
+    // A new language, a late font or a late picture moves the words: draw each shown mark again where they are now.
+    function redraw() {
+      marks.forEach(function (a) {
+        if (a.isShowing()) {
+          a.hide();
+          a.show();
+        }
+      });
+    }
+    document.addEventListener("saqi:lang", redraw);
+    window.addEventListener("load", redraw);
+  })();
+
+  // ------------------------------------------------------------- the goals: the drop drains to 51%, the ring opens 21%
+  (function goals() {
+    var level = $("drop-level"),
+      ring = $("ring-arc"),
+      age = document.querySelector(".age [data-count]");
+    if (still || !level || !ring) return;
+    G.fromTo(level, { attr: { y: 0 } }, { attr: { y: 74 }, ease: "steps(8)",
+      scrollTrigger: { trigger: level, start: "top 85%", end: "top 35%", scrub: 0.5 } });
+    G.fromTo(ring, { attr: { "stroke-dasharray": "100 100" } }, { attr: { "stroke-dasharray": "79 100" }, ease: "steps(7)",
+      scrollTrigger: { trigger: ring, start: "top 85%", end: "top 35%", scrub: 0.5 } });
+    if (age) {
+      var n = { v: 0 };
+      ST.create({ trigger: age, start: "top 85%", once: true, onEnter: function () {
+        G.to(n, { v: 10000, duration: 1.2, ease: "steps(20)", onUpdate: function () {
+          age.textContent = Math.round(n.v).toLocaleString("en-US");
+        } });
+      } });
+    }
   })();
 
   if (!still)
