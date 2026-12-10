@@ -292,3 +292,26 @@ def test_a_code_spent_after_the_first_check_is_refused_under_the_lock(registry, 
     assert exc.value.status_code == 404
     stored = json.loads((registry[0] / "F-01.json").read_text(encoding="utf-8"))
     assert len(stored["sessions"]) == 1
+
+
+# ------------------------------------------------------------------ no cache keeps a private farm's answer
+
+
+def test_private_answers_are_never_cached_and_vary_on_the_credential(registry):
+    _, token = registry
+    code = issue_link_code("F-01")
+    r = client().get("/card/F-01", params={"code": code})
+    session = r.headers["set-cookie"].split(";")[0].split("=", 1)[1]
+    private = [
+        api("F-01", headers={TOKEN_HEADER: token}),
+        api("F-01", cookies={cookie_name("F-01"): session}),
+        client().get("/card/F-01", headers={TOKEN_HEADER: token}),
+    ]
+    for r in private:
+        assert r.status_code == 200
+        assert r.headers["cache-control"] == "no-store"
+        assert r.headers["vary"] == f"Cookie, {TOKEN_HEADER}"
+    for r in (api("F-00"), client().get("/card/F-00")):
+        assert r.status_code == 200
+        assert "no-store" not in r.headers.get("cache-control", "")
+        assert r.headers["vary"] == f"Cookie, {TOKEN_HEADER}"

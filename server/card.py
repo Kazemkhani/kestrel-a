@@ -25,6 +25,7 @@ from fastapi import APIRouter, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 
 from engine.morning import load_constants, week_view
+from server.morning_api import private_headers
 from engine.weather import UAE, WeatherUnavailable, get_weather
 from server.access import TOKEN_HEADER, authorise, cookie_args, cookie_name, may_show, redeem_link_code
 
@@ -300,7 +301,5 @@ def farm_card(request: Request, farm: str, lang: str = Query("en"), date_: str |
     except ValueError:
         raise HTTPException(422, "date must be YYYY-MM-DD") from None
     page = render_card(profile, access, lang, day)
-    headers = dict(PAGE_HEADERS)
-    if access != "public stand-in":
-        headers["Cache-Control"] = "no-store"
+    headers = {**PAGE_HEADERS, **private_headers(access)}
     return HTMLResponse(page, headers=headers)

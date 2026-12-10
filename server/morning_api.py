@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from fastapi import APIRouter, Header, HTTPException, Query, Request
+from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse
 
 from engine.morning import run_for
@@ -59,8 +59,16 @@ def morning_line(farm: str, lang: str, day: date | None = None, token: str | Non
     return m
 
 
+def private_headers(access: str) -> dict:
+    """The answer depends on the cookie and the header; a private farm's answer is never stored by a cache."""
+    h = {"Vary": f"Cookie, {TOKEN_HEADER}"}
+    if access != "public stand-in":
+        h["Cache-Control"] = "no-store"
+    return h
+
+
 @router.get("/api/morning-line")
-def get_morning_line(request: Request, farm: str = Query(..., description="farm id, for example F-00"),
+def get_morning_line(request: Request, response: Response, farm: str = Query(..., description="farm id, for example F-00"),
                      lang: str = Query("en", description="ur, bn, ml, ar or en"),
                      date_: str | None = Query(None, alias="date", description="YYYY-MM-DD, default today in the UAE"),
                      header_key: str | None = Header(None, alias=TOKEN_HEADER)):
@@ -73,7 +81,9 @@ def get_morning_line(request: Request, farm: str = Query(..., description="farm 
         except ValueError:
             raise HTTPException(422, "date must be YYYY-MM-DD") from None
     session = request.cookies.get(cookie_name(farm)) if isinstance(farm, str) else None
-    return morning_line(farm, lang, day, token=header_key, session=session)
+    m = morning_line(farm, lang, day, token=header_key, session=session)
+    response.headers.update(private_headers(m["access"]))
+    return m
 
 
 @router.get("/api/morning-line/audio/{name}")
