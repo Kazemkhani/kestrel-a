@@ -15,7 +15,7 @@ def test_home_page_links_and_lines():
     t = PAGE.read_text(encoding="utf-8")
     flat = " ".join(t.split())
     assert 'data-test="home"' in t and 'data-test="standin-band"' in t
-    for href in ('href="/map/"', 'href="/card/F-00"', 'href="/talk"', 'href="https://github.com/Kazemkhani/saqi"'):
+    for href in ('href="/map/"', 'href="/card/F-00"', 'href="/talk"', 'href="https://github.com/Kazemkhani/kestrel-a"'):
         assert href in t, href
     assert "Student prototype for the Tatweer Hackathon, Edition 2." in flat
     assert 'lang="ar"' in t and "ساقي" in t
