@@ -17,7 +17,7 @@ cd "$(dirname "$0")/.." || exit 1
 PROJECT=tatweer-visionary-7595
 REGION=me-central1
 SERVICE=saqi-web
-FROZEN_URL="" # set after the first deploy; a deploy whose URL differs fails
+FROZEN_URL="https://saqi-web-3vbnfaojgq-ww.a.run.app" # first deployed 10 Dec 2026; a deploy whose URL differs fails
 REPO=tatweer
 RUN_SA="saqi-run@${PROJECT}.iam.gserviceaccount.com"
 BUILD_SA="projects/${PROJECT}/serviceAccounts/cloud-build@${PROJECT}.iam.gserviceaccount.com"

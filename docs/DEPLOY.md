@@ -7,7 +7,7 @@ Saqi runs on Google Cloud Run as one service, `saqi-web`, deployed only by `bash
 | Project ID              | `tatweer-visionary-7595` (on the team's credits billing account; the account ID is not written here) |
 | Region                  | `me-central1` (Doha)                                                                                 |
 | Service                 | `saqi-web`                                                                                           |
-| URL                     | URL_PENDING                                                                                          |
+| URL                     | `https://saqi-web-3vbnfaojgq-ww.a.run.app` (as `gcloud run services describe` prints it)              |
 | Image registry          | `me-central1-docker.pkg.dev/tatweer-visionary-7595/tatweer/saqi-web:<commit>`                        |
 | Runtime service account | `saqi-run`, with no roles: Saqi serves its built files and reads nothing from the cloud              |
 
@@ -48,3 +48,4 @@ gcloud run services update saqi-web --min-instances 1 --region me-central1 --pro
 
 | Date | Commit | Who | Result |
 | ---- | ------ | --- | ------ |
+| 2026-12-10 | `9b102ad` | AI session (Lane 1, Amir's go-ahead) | `DEPLOYED 9b102ad35ebf1e918c09f174eb6168daa2e89909 https://saqi-web-3vbnfaojgq-ww.a.run.app` |
