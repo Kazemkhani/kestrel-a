@@ -21,6 +21,18 @@ The organisers asked every team to list the libraries it used (their answer of 1
 
 Test tools (dev group): pytest 9.2.0 (MIT), playwright 1.65.3 (Apache-2.0, with Chromium for the browser gates).
 
+Also used, not declared directly: websockets 17.4 (BSD-3-Clause, installed with google-genai), by `agent/converse.py` only, for the recorded test conversations with the voice agent.
+
+## JavaScript (vendored unmodified in `agent/web/vendor/`, each with its licence; no CDN, no build step)
+
+| File | Package and version | Licence | What Saqi uses it for |
+| --- | --- | --- | --- |
+| `elevenlabs-client-1.38.0/lib.iife.js` | npm `@elevenlabs/client` 1.38.0 (published 23 Nov 2026), its own `dist/lib.iife.js` | MIT | The voice conversation on `/talk`: WebRTC session, microphone, client tools |
+| inside that file | `livekit-client` 2.26.3, `@livekit/protocol` 1.56.0, `@livekit/mutex` 1.1.1, `@bufbuild/protobuf` 1.10.1, `@elevenlabs/types` 0.31.0, `webrtc-adapter` 9.0.6, `sdp` 3.2.3, `sdp-transform` 2.15.0, `jose` 6.3.1, `loglevel` 1.9.2, `events` 3.3.0, `machina` 7.0.1, `typed-emitter` 2.1.0, `tslib` 2.8.1 | Apache-2.0 (livekit; protobuf Apache-2.0 and BSD-3-Clause), BSD-3-Clause (webrtc-adapter), MIT, 0BSD (tslib); texts in `bundled-licences/` | Dependencies of `@elevenlabs/client` |
+| `libsamplerate-js-2.1.2/libsamplerate.worklet.js` | npm `@alexanderolsen/libsamplerate-js` 2.1.2 | MIT, with libsamplerate under BSD-2-Clause | Resampling the microphone in browsers that cannot open it at the wanted rate; self-hosted so the page never loads it from a CDN |
+
+The Saqi lockup and symbol on `/talk` (`agent/web/brand/`) are the team's own, copied unmodified from the Saqi brand kit.
+
 ## Fonts (in `vendor/`, each with its licence file)
 
 | Font | Version | Licence | Source |
@@ -37,3 +49,4 @@ Test tools (dev group): pytest 9.2.0 (MIT), playwright 1.65.3 (Apache-2.0, with 
 | Landsat Collection 2 Level-2 (USGS) via the Microsoft Planetary Computer | Palm vigour since the 1980s | USGS data in the public domain; credit requested (see `docs/SOURCES.md`) |
 | ESA WorldCover 2021 | A check on the map cells only | CC BY 4.0 |
 | ElevenLabs text to speech, model `eleven_v4`, library voices | The spoken morning line | Team subscription; library voices belong to their owners; every clip is labelled as a machine voice |
+| ElevenLabs Agents Platform (agent "Talk to Saqi") | The voice conversation on `/talk`: listening (`scribe_v3_live`), the language model run by ElevenLabs (`claude-haiku-5-5`, backups `claude-sonnet-5-5`, `gpt-6-luna`) and speech (`eleven_v4_turbo`) | Team subscription; private agent, one short-lived token per call; receives the visitor's voice and the farm code, never a farm's access key or location |

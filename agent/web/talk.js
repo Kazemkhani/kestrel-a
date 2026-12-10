@@ -1,0 +1,255 @@
+// Talk to Saqi. Starts a voice conversation with the private ElevenLabs agent and answers its two
+// client tools from Saqi's own server routes. The API key never reaches this page: the server
+// gives a short-lived conversation token. A real farm's access token, when the page was opened
+// from that farm's private link (#farm=F-03&token=...), stays in this closure and goes only to
+// our own tool routes, never to ElevenLabs and never into the agent's prompt or variables.
+(function () {
+  "use strict";
+
+  var NO_DATA = {
+    ok: false,
+    error: "the page could not reach Saqi's server",
+    what_to_do:
+      "Data not available: say that you cannot give these numbers right now and that the farm card has them. Do not guess a number.",
+  };
+  var TOOL_WORDS = {
+    get_morning_line: "Saqi read today's morning line",
+    get_farm_history: "Saqi read the farm's palm history",
+  };
+
+  var el = function (id) {
+    return document.getElementById(id);
+  };
+  var talk = el("talk"),
+    label = el("talk-label"),
+    statusLine = el("status"),
+    log = el("log");
+  var config = null,
+    conversation = null,
+    language = "",
+    busy = false;
+
+  // The farm: the stand-in by default; a real farm only from its private link with its token.
+  var link = readLink();
+  var farm = null,
+    farmToken = null;
+
+  function readLink() {
+    var out = {};
+    var parts = [
+      location.hash.replace(/^#/, ""),
+      location.search.replace(/^\?/, ""),
+    ];
+    parts.forEach(function (part) {
+      new URLSearchParams(part).forEach(function (v, k) {
+        if (!(k in out)) out[k] = v;
+      });
+    });
+    if (out.token) {
+      // Keep the token out of the address bar, history, screenshots and any shared link.
+      history.replaceState(null, "", location.pathname);
+    }
+    return out;
+  }
+
+  function setFarm() {
+    var standIns = config.stand_in_farms || [config.farm];
+    var asked = /^[A-Z]-\d{2}$/.test(link.farm || "") ? link.farm : config.farm;
+    var standIn = standIns.indexOf(asked) !== -1;
+    if (!standIn && !link.token) ((asked = config.farm), (standIn = true));
+    farm = asked;
+    farmToken = standIn ? null : link.token;
+    el("farm-name").textContent = "Farm " + farm;
+    el("band").hidden = !standIn;
+    var tag = el("farm-tag");
+    tag.textContent = standIn ? "STAND-IN" : "PRIVATE LINK";
+    tag.className = standIn ? "tag" : "tag private";
+    el("farm-note").textContent = standIn
+      ? "Invented farm for the demonstration. Its numbers are not a result."
+      : "Opened from this farm's private link. Nothing you say is kept on this page.";
+  }
+
+  function addLine(kind, who, text) {
+    var empty = log.querySelector(".empty");
+    if (empty) empty.remove();
+    var li = document.createElement("li");
+    li.className = kind;
+    var w = document.createElement("span");
+    w.className = "who";
+    w.textContent = who;
+    var t = document.createElement("span");
+    t.dir = "auto";
+    t.textContent = text;
+    li.appendChild(w);
+    li.appendChild(t);
+    log.appendChild(li);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function say(text) {
+    statusLine.textContent = text;
+  }
+
+  function setButton(state) {
+    talk.dataset.state = state;
+    label.textContent =
+      state === "live"
+        ? "End the call"
+        : state === "busy"
+          ? "Connecting"
+          : "Talk to Saqi";
+  }
+
+  function callTool(name, params) {
+    var q = new URLSearchParams({
+      farm: String((params && params.farm) || farm),
+    });
+    if (name === "get_morning_line")
+      q.set("lang", String((params && params.lang) || language || "en"));
+    var headers = {};
+    if (farmToken && q.get("farm") === farm)
+      headers["X-Saqi-Farm-Token"] = farmToken;
+    addLine(
+      "tool",
+      "Saqi's data",
+      TOOL_WORDS[name] + " (farm " + q.get("farm") + ").",
+    );
+    return fetch("/api/agent/tools/" + name + "?" + q.toString(), {
+      headers: headers,
+      cache: "no-store",
+    })
+      .then(function (r) {
+        return r.text();
+      })
+      .catch(function () {
+        return JSON.stringify(NO_DATA);
+      });
+  }
+
+  function start() {
+    if (!window.ElevenLabsClient || !window.ElevenLabsClient.Conversation) {
+      say("The voice library did not load. Reload the page.");
+      return;
+    }
+    busy = true;
+    setButton("busy");
+    say("Asking for your microphone.");
+    navigator.mediaDevices
+      .getUserMedia({ audio: true })
+      .then(function (stream) {
+        stream.getTracks().forEach(function (t) {
+          t.stop();
+        });
+        say("Connecting to Saqi.");
+        return fetch("/api/agent/token", { cache: "no-store" });
+      })
+      .then(function (r) {
+        return r.json().then(function (body) {
+          if (!r.ok || !body.token) throw new Error(body.error || "no token");
+          return body.token;
+        });
+      })
+      .then(function (token) {
+        var options = {
+          conversationToken: token,
+          connectionType: "webrtc",
+          dynamicVariables: { farm_id: farm },
+          libsampleratePath: config.libsamplerate_path,
+          clientTools: {
+            get_morning_line: function (p) {
+              return callTool("get_morning_line", p);
+            },
+            get_farm_history: function (p) {
+              return callTool("get_farm_history", p);
+            },
+          },
+          onMessage: function (m) {
+            var mine = m.role === "user" || m.source === "user";
+            addLine(mine ? "you" : "saqi", mine ? "You" : "Saqi", m.message);
+          },
+          onModeChange: function (m) {
+            say(
+              m.mode === "speaking"
+                ? "Saqi is speaking."
+                : "Listening. Ask your question.",
+            );
+          },
+          onError: function (message) {
+            say("Something went wrong: " + message);
+          },
+          onDisconnect: function () {
+            conversation = null;
+            busy = false;
+            setButton("idle");
+            say("The call has ended.");
+          },
+        };
+        if (language) options.overrides = { agent: { language: language } };
+        return window.ElevenLabsClient.Conversation.startSession(options);
+      })
+      .then(function (c) {
+        conversation = c;
+        busy = false;
+        setButton("live");
+        say("Listening. Ask your question.");
+      })
+      .catch(function (err) {
+        busy = false;
+        setButton("idle");
+        say(
+          err && err.name === "NotAllowedError"
+            ? "Saqi needs the microphone to hear you. Allow it and try again."
+            : "Saqi could not start: " +
+                ((err && err.message) || "unknown error") +
+                ".",
+        );
+      });
+  }
+
+  talk.addEventListener("click", function () {
+    if (busy) return;
+    if (conversation) {
+      conversation.endSession();
+      return;
+    }
+    start();
+  });
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".chip"),
+    function (chip) {
+      chip.addEventListener("click", function () {
+        language = chip.dataset.lang;
+        Array.prototype.forEach.call(
+          document.querySelectorAll(".chip"),
+          function (c) {
+            c.setAttribute("aria-checked", c === chip ? "true" : "false");
+          },
+        );
+        if (conversation)
+          say(
+            "The new language applies from the next call. Saqi also follows the language you speak.",
+          );
+      });
+    },
+  );
+
+  var empty = document.createElement("li");
+  empty.className = "empty";
+  empty.textContent =
+    "Press Talk to Saqi and ask your question. What you and Saqi say appears here.";
+  log.appendChild(empty);
+
+  fetch("/api/agent/config", { cache: "no-store" })
+    .then(function (r) {
+      return r.json();
+    })
+    .then(function (c) {
+      config = c;
+      setFarm();
+      if (!c.voice_ready) say("The voice is not set up on this server yet.");
+    })
+    .catch(function () {
+      say("Saqi's server did not answer. Reload the page.");
+    });
+})();

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Talk to Saqi</title>
+    <link rel="stylesheet" href="/talk/talk.css" />
+  </head>
+  <body>
+    <div class="band" data-test="standin-band" id="band">
+      STAND-IN DATA, NOT A RESULT
+    </div>
+    <header>
+      <img
+        class="lockup"
+        src="/talk/brand/saqi-lockup-bilingual.svg"
+        alt="Saqi, ساقي"
+        width="216"
+        height="66"
+      />
+      <p class="lede">
+        Ask Saqi, in your own language, how long to water today, when the next
+        flush is, or how the palms on your farm have done.
+      </p>
+    </header>
+
+    <main data-test="talk">
+      <section class="farm" aria-label="Farm">
+        <span class="farm-name" id="farm-name">Farm F-00</span>
+        <span class="tag" id="farm-tag">STAND-IN</span>
+        <span class="farm-note" id="farm-note"
+          >Invented farm for the demonstration. Its numbers are not a
+          result.</span
+        >
+      </section>
+
+      <section aria-label="Language">
+        <p class="label" id="lang-label">Language</p>
+        <div
+          class="chips"
+          role="radiogroup"
+          aria-labelledby="lang-label"
+          id="chips"
+        >
+          <button
+            type="button"
+            class="chip"
+            role="radio"
+            aria-checked="true"
+            data-lang=""
+          >
+            Any (Saqi listens)
+          </button>
+          <button
+            type="button"
+            class="chip"
+            role="radio"
+            aria-checked="false"
+            data-lang="ur"
+            lang="ur"
+            dir="rtl"
+          >
+            اردو
+          </button>
+          <button
+            type="button"
+            class="chip"
+            role="radio"
+            aria-checked="false"
+            data-lang="bn"
+            lang="bn"
+          >
+            বাংলা
+          </button>
+          <button
+            type="button"
+            class="chip"
+            role="radio"
+            aria-checked="false"
+            data-lang="ml"
+            lang="ml"
+          >
+            മലയാളം
+          </button>
+          <button
+            type="button"
+            class="chip"
+            role="radio"
+            aria-checked="false"
+            data-lang="ar"
+            lang="ar"
+            dir="rtl"
+          >
+            العربية
+          </button>
+          <button
+            type="button"
+            class="chip"
+            role="radio"
+            aria-checked="false"
+            data-lang="en"
+            lang="en"
+          >
+            English
+          </button>
+        </div>
+        <p class="hint">
+          Saqi also follows the language you speak. Urdu, Bengali, Malayalam and
+          Arabic greetings are machine translated, not yet checked by a native
+          speaker.
+        </p>
+      </section>
+
+      <button type="button" class="talk" id="talk" data-state="idle">
+        <img src="/talk/brand/saqi-symbol.svg" alt="" width="40" height="40" />
+        <span id="talk-label">Talk to Saqi</span>
+      </button>
+      <p class="status" id="status" role="status">
+        Saqi will ask to use your microphone.
+      </p>
+
+      <section class="transcript" aria-label="What was said">
+        <p class="label">What was said</p>
+        <ol id="log" aria-live="polite"></ol>
+      </section>
+
+      <section class="rules" aria-label="About these answers">
+        <p>
+          Saqi is a machine voice. Every number it says comes from Saqi's own
+          calculator and map, never from the voice model.
+        </p>
+        <p>Palm vigour from Landsat (satellite), not a salt measurement.</p>
+        <p><strong>Saqi advises. The owner decides.</strong></p>
+      </section>
+    </main>
+
+    <footer>
+      Student prototype for the Tatweer Hackathon, Edition 2. Not a service of
+      any government body, the festival or the sponsor. Voice by ElevenLabs.
+    </footer>
+
+    <script src="/talk/vendor/elevenlabs-client-1.38.0/lib.iife.js"></script>
+    <script src="/talk/talk.js"></script>
+  </body>
+</html>
