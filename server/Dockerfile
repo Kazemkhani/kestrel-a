@@ -15,6 +15,8 @@ COPY web/card/ web/card/
 COPY vendor/ vendor/
 COPY data/voice/ data/voice/
 COPY data/audio/ data/audio/
+# Talk to Saqi: /talk, its token route and the agent's tool routes (agent/server.py).
+COPY agent/ agent/
 COPY dist/site/ dist/site/
 ENV PYTHONUNBUFFERED=1
 CMD ["sh", "-c", "uv run --no-sync uvicorn server.app:app --host 0.0.0.0 --port ${PORT:-8080}"]

@@ -12,6 +12,8 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 COPY server/ server/
+# Talk to Saqi: /talk, its token route and the agent's tool routes (agent/server.py).
+COPY agent/ agent/
 COPY dist/site/ dist/site/
 
 # Run as a user that cannot write the application files.

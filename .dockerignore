@@ -15,6 +15,7 @@
 !/web/
 !/vendor/
 !/data/
+!/agent/
 **/__pycache__/
 **/*.pyc
 **/.env
