@@ -1,0 +1,173 @@
+{
+  "_about": "Saqi phone line: the ElevenLabs agent as code, on Mustafo's ElevenLabs account (keys from the RTA hackathon env file). sync.py sends it. Keys starting with _ are notes and are not sent. Derived from repos/saqi/agent/spec/agent.json (Amir's browser agent 'Talk to Saqi'), adapted for a phone line.",
+  "_voices": {
+    "en": {
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "voice": "George - Warm, Captivating Storyteller (ElevenLabs premade, British English, mature male)"
+    },
+    "ur": {
+      "voice_id": "UT6USLtoAlXHj5k4sOLY",
+      "voice": "Reva - Warm Urdu Narration (winner in brand/saqi-sound/VOICES.md)"
+    },
+    "bn": {
+      "voice_id": "eM84FpDatw6DWP4RF1iB",
+      "voice": "Aslam Hasib - Warm, Trust & Professional (winner in VOICES.md)"
+    },
+    "ml": {
+      "voice_id": "ZDJM0nlhLoAeknyir3H0",
+      "voice": "Manikandan - Calm Customer Care (winner in VOICES.md)"
+    },
+    "ar": {
+      "voice_id": "w0uhBAmNIG5kUDeaFEsA",
+      "voice": "Maryam Essa - Kuwaiti Calm & Warm (runner-up in VOICES.md). The winner, Mohammed - Emirati (cWKuRwIA5GW57OPMLC3A), has live moderation, which ElevenLabs refuses for agents (checked 10 Dec 2026)."
+    }
+  },
+  "_translations": "The first messages in ur, bn, ml and ar are machine translated by Claude on 10 Dec 2026 and not yet checked by a native speaker. Check them before any farm worker hears them.",
+  "_models": "LLM claude-haiku-5-5 (fast, multilingual, not Gemini) with low reasoning effort (with none, its planning leaked into speech in a test), backups claude-sonnet-5-5 then gpt-6-luna; TTS eleven_v4_turbo, the v4 model the ElevenLabs docs give for real-time voice agents (10 Dec 2026).",
+  "name": "Saqi phone line (Team Visionary)",
+  "tags": [
+    "saqi",
+    "tatweer-2026",
+    "team-visionary",
+    "phone",
+    "stand-in-farm"
+  ],
+  "conversation_config": {
+    "agent": {
+      "first_message": "Hello, this is Saqi, a machine voice that helps date farms plan watering. You can speak Urdu, Bengali, Malayalam, Arabic or English. Ask me how long to water today.",
+      "language": "en",
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {
+          "farm_id": "F-00"
+        }
+      },
+      "prompt": {
+        "prompt": "@prompt.md",
+        "llm": "claude-haiku-5-5",
+        "temperature": 0,
+        "max_tokens": 1024,
+        "timezone": "Asia/Dubai",
+        "tool_ids": [
+          "@tool:get_morning_line",
+          "@tool:get_farm_history"
+        ],
+        "built_in_tools": {
+          "language_detection": {
+            "type": "system",
+            "name": "language_detection",
+            "description": "Call this silently, with no words of your own around it, when the person speaks Urdu, Bengali, Malayalam, Arabic or English and it is not the current language, or asks for one of them.",
+            "params": {
+              "system_tool_type": "language_detection"
+            },
+            "pre_tool_speech": "off"
+          },
+          "end_call": {
+            "type": "system",
+            "name": "end_call",
+            "description": "Hang up after saying goodbye, when the person has nothing more to ask, or after telling them to call 999.",
+            "params": {
+              "system_tool_type": "end_call"
+            }
+          }
+        },
+        "backup_llm_config": {
+          "preference": "override",
+          "order": [
+            "claude-sonnet-5-5",
+            "gpt-6-luna"
+          ]
+        },
+        "reasoning_effort": "low"
+      }
+    },
+    "tts": {
+      "model_id": "eleven_v4_turbo",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "stability": 0.6,
+      "similarity_boost": 0.75,
+      "speed": 0.95,
+      "text_normalisation_type": "elevenlabs",
+      "agent_output_audio_format": "ulaw_8000"
+    },
+    "conversation": {
+      "max_duration_seconds": 180
+    },
+    "language_presets": {
+      "ur": {
+        "overrides": {
+          "agent": {
+            "first_message": "السلام علیکم، میں ساقی ہوں، ایک مشینی آواز۔ مجھ سے پوچھیں کہ آج کتنی دیر پانی دینا ہے، اگلا فلش کب ہے، یا آپ کے فارم پر کھجور کے درخت کیسے رہے ہیں۔"
+          },
+          "tts": {
+            "voice_id": "UT6USLtoAlXHj5k4sOLY"
+          }
+        }
+      },
+      "bn": {
+        "overrides": {
+          "agent": {
+            "first_message": "আসসালামু আলাইকুম, আমি সাকি, একটি যন্ত্রের কণ্ঠ। আমাকে জিজ্ঞেস করুন আজ কতক্ষণ পানি দিতে হবে, পরের ফ্লাশ কবে, বা আপনার খামারের খেজুর গাছগুলো কেমন আছে।"
+          },
+          "tts": {
+            "voice_id": "eM84FpDatw6DWP4RF1iB"
+          }
+        }
+      },
+      "ml": {
+        "overrides": {
+          "agent": {
+            "first_message": "നമസ്കാരം, ഞാൻ സാഖി, ഒരു യന്ത്ര ശബ്ദമാണ്. ഇന്ന് എത്ര നേരം വെള്ളം കൊടുക്കണം, അടുത്ത ഫ്ലഷ് എപ്പോഴാണ്, അല്ലെങ്കിൽ നിങ്ങളുടെ ഫാമിലെ ഈന്തപ്പനകൾ എങ്ങനെയുണ്ട് എന്ന് എന്നോട് ചോദിക്കൂ."
+          },
+          "tts": {
+            "voice_id": "ZDJM0nlhLoAeknyir3H0"
+          }
+        }
+      },
+      "ar": {
+        "overrides": {
+          "agent": {
+            "first_message": "السلام عليكم، أنا ساقي، صوت آلي. اسألني كم دقيقة تسقي اليوم، ومتى الغسلة الجاية، أو كيف حال النخيل في مزرعتك."
+          },
+          "tts": {
+            "voice_id": "w0uhBAmNIG5kUDeaFEsA"
+          }
+        }
+      }
+    },
+    "asr": {
+      "user_input_audio_format": "ulaw_8000"
+    }
+  },
+  "platform_settings": {
+    "auth": {
+      "enable_auth": false,
+      "allowlist": [],
+      "require_origin_header": false
+    },
+    "call_limits": {
+      "agent_concurrency_limit": 2,
+      "daily_limit": 40,
+      "bursting_enabled": false
+    },
+    "data_collection": {
+      "ran_yesterday": {
+        "type": "string",
+        "description": "The answer to 'Yesterday, did you run the minutes Saqi gave?': yes, no, partly, or 'not asked'."
+      },
+      "minutes_said": {
+        "type": "string",
+        "description": "Any minutes per line the person said they actually ran yesterday, exactly as said (for example 'line 1 180, line 2 150'). Empty if none."
+      },
+      "problem_reported": {
+        "type": "string",
+        "description": "Anything the person said is broken on the irrigation lines or the well, summarised in English. 'none' if they said nothing is broken, 'not asked' if the question was skipped."
+      },
+      "language": {
+        "type": "string",
+        "description": "The main language the person spoke: ur, bn, ml, ar or en."
+      }
+    }
+  },
+  "_limits": "Phone calls carry no browser Origin, so there is no allowlist. Cost backstops: 3-minute calls, at most 2 at once, at most 40 conversations a day. The Twilio balance was USD 19.77 on 10 Dec 2026.",
+  "_audio": "Phone audio is 8 kHz mu-law (Twilio's format), as on the Marsad phone caller that worked on this account."
+}

@@ -1,0 +1,22 @@
+{
+  "type": "webhook",
+  "name": "get_farm_history",
+  "description": "How the palms on one farm's plots have done, from yearly Landsat satellite images (palm vigour, not salt): each plot's label (steady, slipping or lost, with the year) and the forty-year summary of the Mezaira'a cluster around it. Call it for any question about how the palms or the farm have done over the years.",
+  "response_timeout_secs": 10,
+  "api_schema": {
+    "url": "{BASE_URL}/api/agent/tools/get_farm_history",
+    "method": "GET",
+    "query_params_schema": {
+      "properties": {
+        "farm": {
+          "type": "string",
+          "description": "The farm code, like F-00. Use the farm this conversation is about unless the person names another code."
+        }
+      },
+      "required": [
+        "farm"
+      ]
+    }
+  },
+  "pre_tool_speech": "off"
+}
