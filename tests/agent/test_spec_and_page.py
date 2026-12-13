@@ -60,7 +60,7 @@ def test_the_spec_keeps_the_choices_and_the_rules():
     auth, limits = spec["platform_settings"]["auth"], spec["platform_settings"]["call_limits"]
     # Public agent behind ElevenLabs' own safeguards: no key on any server.
     assert auth["enable_auth"] is False and auth["require_origin_header"] is True
-    assert [a["hostname"] for a in auth["allowlist"]] == ["saqi-web-3vbnfaojgq-ww.a.run.app", "localhost", "127.0.0.1"]
+    assert [a["hostname"] for a in auth["allowlist"]] == ["saqi-web-3vbnfaojgq-ww.a.run.app", "saqi.amirkazemkhani.com", "localhost", "127.0.0.1"]
     assert cc["conversation"]["max_duration_seconds"] == 180
     assert limits == {"agent_concurrency_limit": 2, "daily_limit": 150, "bursting_enabled": False}
     assert not cc["agent"]["prompt"]["llm"].startswith("gemini")

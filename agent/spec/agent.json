@@ -158,6 +158,9 @@
           "hostname": "saqi-web-3vbnfaojgq-ww.a.run.app"
         },
         {
+          "hostname": "saqi.amirkazemkhani.com"
+        },
+        {
           "hostname": "localhost"
         },
         {
@@ -182,5 +185,5 @@
       "bursting_enabled": false
     }
   },
-  "_access": "Public agent, no key on any server: ElevenLabs' own safeguards. Origins allowed: saqi-web-3vbnfaojgq-ww.a.run.app, and localhost and 127.0.0.1 for development (ElevenLabs matches the hostname without its port: 'localhost:8080' was refused in a probe on 10 Dec 2026, 'localhost' admits any local port); a connection without an Origin header is refused; calls end at 3 minutes; at most 2 at once, no bursting past it; at most 150 conversations a day. The docs say not to combine signed URLs (enable_auth) with an allowlist, so enable_auth is off."
+  "_access": "Public agent, no key on any server: ElevenLabs' own safeguards. Origins allowed: saqi-web-3vbnfaojgq-ww.a.run.app, saqi.amirkazemkhani.com (added on the live agent outside this file; written here on 13 Dec 2026 so a sync keeps it), and localhost and 127.0.0.1 for development (ElevenLabs matches the hostname without its port: 'localhost:8080' was refused in a probe on 10 Dec 2026, 'localhost' admits any local port); a connection without an Origin header is refused; calls end at 3 minutes; at most 2 at once, no bursting past it; at most 150 conversations a day. The docs say not to combine signed URLs (enable_auth) with an allowlist, so enable_auth is off."
 }
