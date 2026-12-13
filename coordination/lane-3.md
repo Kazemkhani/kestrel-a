@@ -1,1 +1,18 @@
 # Lane 3: Twin and site (default: Devina, not yet confirmed)
+
+## 2026-12-13: phone check of the live site before testers (Milestone 3, task 1)
+
+Checked https://saqi-web-3vbnfaojgq-ww.a.run.app on 13 December 2026, about 22:15 UAE time, in phone emulation: iPhone 14 (WebKit, the Safari engine) and Pixel 7 (Chrome). Emulation, not a physical handset; a check on a real iPhone and a real Android phone is still worth two minutes before the first tester.
+
+What works:
+- Home, `/talk` and `/card/F-00` load on both, in English and Arabic (right to left), with no console errors, no failed requests and no sideways scroll.
+- The farm card loads with the stand-in band, the palm vigour chart since 1986 and the square labels.
+- Talk to Saqi connects and speaks (Pixel 7 emulation with a recorded question as the microphone). In English it gave both lines' minutes from the tool with the stand-in notice.
+
+Broken:
+- **Hindi in Talk to Saqi is not live.** With the हिन्दी button chosen and a Hindi question, Saqi greeted in English, said "Saqi speaks Urdu, Bengali, Malayalam, Gulf Arabic and English, so I will answer in English", and answered in English. With "Any (Saqi listens)" and the same Hindi question, it answered in romanised Hindi and Urdu, then switched to Urdu script, never Devanagari. Cause: commit 2c4c94f added Hindi to `agent/spec/`, but its message says "Not live yet: someone with the ElevenLabs key must run `uv run python -m agent.sync`", and that has not been run. Fix: whoever holds the ElevenLabs key runs `uv run python -m agent.sync` (last line SYNC OK). No page change needed. Until then, do not book a Hindi tester on route A or D; offer Urdu, which works.
+
+Minor, not changing before the 15th:
+- On the home page on an iPhone 14 screen, the floating Talk to Saqi button covers the second row of language buttons in the player until the visitor scrolls a little. Testers still reach everything.
+
+`bash scripts/gates.sh` on main: ALL GATES PASS (13 December).
