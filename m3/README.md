@@ -10,7 +10,14 @@ Milestone 3 is pass or fail. The organisers asked for three things, and nothing 
 
 The code is not the risk. **Testers, recordings and written feedback are the risk**, and on 13 December we have none recorded. Read `RUN-PLAN.md` first.
 
+## The form (organisers, 13 December)
+
+Each track has its own form, in English. It asks for three things: the repository; what works and who tested it (2 or more real people outside the team, a role is enough, and what we learned); and a link that shows it working (a video, a live demo or a page in the repository). Testers can be anywhere. Any team member can submit, and the last save counts, so one named person saves each form.
+
 ## Start here
+
+Each teammate: open `PROMPTS.md` and take your block.
+
 
 | If you are | Read | Then do |
 |---|---|---|
@@ -18,7 +25,7 @@ The code is not the risk. **Testers, recordings and written feedback are the ris
 | Recruiting or running a tester | `TEST-PLAN.md`, `FEEDBACK-FORM.md` | Book a tester, run the session, file the record |
 | Running a phone test on the working line | `TWILIO.md` | Run `python3 m3/tools/preflight.py` before each session |
 | Improving the voice agent | `AGENT.md` | Pick from the suggested changes; the patch for the outbound opening is ready |
-| Submitting (Lane 1 only) | `SUBMISSION.md`, `BOARD.md` | Tick every row, then submit on the dashboard |
+| Submitting (one named person per track) | `SUBMISSION.md`, `BOARD.md` | Tick every row, then submit on the dashboard |
 
 ## Files
 
@@ -31,6 +38,7 @@ The code is not the risk. **Testers, recordings and written feedback are the ris
 | `AGENT.md` | Review of the working ElevenLabs agent and suggested changes: first message, flows, edge cases, evaluation tests |
 | `RUN-PLAN.md` | Hour by hour plan to 15 December 23:59, then to 19 December, with risks and fallbacks |
 | `SUBMISSION.md` | Draft text for the Milestone 3 dashboard |
+| `PROMPTS.md` | One paste-in prompt per teammate, working from main |
 | `.env.example` | Names of every variable the phone tools read. Never values. |
 | `tools/preflight.py` | Read-only check of Twilio, ElevenLabs, the agent, the number and the deployed tools. Places no call. |
 | `tools/place_test_call.py` | One consented test call, then a record without the phone number or transcript |

@@ -6,10 +6,12 @@ Goal: by **15 December 2026, 21:00 UAE time**, at least **2 real people** have t
 
 | Counts | Does not count |
 |---|---|
-| Anyone in the UAE who is not on the team | A teammate, even pretending to be a farmer |
+| Anyone outside the team, anywhere | A teammate, even pretending to be a farmer |
 | Strongest: a date farm worker or farm owner in Al Dhafra (Liwa, Mezaira'a, Madinat Zayed) | Someone who only watched us use it |
 | Strong: anyone who works on or near farms, sells dates, runs a farm supply shop, or irrigates a garden plot | A simulated caller (`phone/test_sim.py`) |
-| Fine: friends or family in the UAE who speak Urdu, Bengali, Malayalam, Arabic, Hindi or English | Someone outside the UAE |
+| Fine: friends or family anywhere who speak Urdu, Bengali, Malayalam, Arabic, Hindi or English | Someone whose session left no record |
+
+The organisers wrote on 13 December that testers can be anywhere, and can test in person, on a video call or by a live link.
 
 The organisers confirmed (10 December) that remote phone tests count, and that prototypes and stand-ins count if we say so.
 

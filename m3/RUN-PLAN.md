@@ -25,7 +25,7 @@ Amir (Lane 1, the only one who submits) is at another hackathon on Sunday 13 Dec
 | 10:00 to 20:00 | Session owners | Run booked sessions (`TEST-PLAN.md` section 4). Consent first. Record. Written feedback the same session | Record filed the same day |
 | Within 2 hours of each session | Session owner | File the tester record (`FEEDBACK-FORM.md`, Part B) and upload the clip unlisted | Row M3.2 to M3.4 updated |
 | 21:00 | Piyusha | Count: how many testers done with recording and feedback | Number posted in `coordination/lane-5.md` |
-| 21:00 | All | **Gate 1**: if fewer than 2 done, every lane books one more person for the morning of 15 December, from family or friends in the UAE, by route A or D | 2 or more done, or extra bookings made |
+| 21:00 | All | **Gate 1**: if fewer than 2 done, every lane books one more person for the morning of 15 December, from family or friends anywhere, by route A or D | 2 or more done, or extra bookings made |
 
 ## Tuesday 15 December (deadline day)
 
@@ -53,7 +53,7 @@ Amir (Lane 1, the only one who submits) is at another hackathon on Sunday 13 Dec
 
 | Risk | Likelihood | Fallback |
 |---|---|---|
-| Fewer than 2 testers by 14 December evening | High | Gate 1: family and friends in the UAE, route A or D. Any UAE resident counts; Al Dhafra is only stronger |
+| Fewer than 2 testers by 14 December evening | High | Gate 1: family and friends anywhere, route A or D. Anyone outside the team counts; Al Dhafra is only stronger |
 | A farm worker agrees but has no smartphone | Medium | Route C: Saqi calls him. Needs Amir's yes and the opening patch |
 | Tester will not be recorded | Medium | Their test and feedback still count; get the clip from another tester |
 | Twilio balance runs out | Low | Check preflight; top up only with Amir's or Mustafo's yes; or switch to route A |

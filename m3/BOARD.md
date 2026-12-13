@@ -10,7 +10,7 @@ Status on **13 December 2026**, read from the repository and the organisers' ema
 | M3.2 | At least 2 real people tried it themselves | Lane 5 Piyusha, with Lanes 2, 3, 4 | TODO | Zero recorded. Aim for 4 so that 2 survive no-shows. See `TEST-PLAN.md` |
 | M3.3 | Short recording of the core being used | Lane 5 Piyusha | TODO | One clip per tester, 60 to 120 seconds. Upload unlisted, link from `docs/proof/` |
 | M3.4 | Written feedback from each tester: who they are and how they relate to the problem | Lane 5 Piyusha | TODO | `FEEDBACK-FORM.md`. Signed copy to the dashboard, coded copy in `docs/proof/` |
-| M3.5 | Testers in the UAE; Al Dhafra or target users are stronger | Lane 5 Piyusha | TODO | Target: at least one farm worker or farm owner. Others: anyone in the UAE who knows date farms |
+| M3.5 | Testers anywhere (organisers, 13 December); Al Dhafra or target users are stronger | Lane 5 Piyusha | TODO | Target: at least one farm worker or farm owner. Others: anyone who knows date farms, anywhere |
 | M3.6 | Repository public | Lane 1 Amir | DONE | Public on GitHub |
 | M3.7 | Every commit from a registered team member | Lane 1 Amir | DOING | Check `git log --format='%an %ae' \| sort -u` before submitting; bot pull requests (ImgBot #1) stay unmerged |
 | M3.8 | Simulations and stand-ins stated, with models, data and assumptions | Lane 2 Mustafo | DONE | `docs/METHOD.md`, `docs/MODELS.md`, stand-in farm F-00 labelled on every screen and call |
