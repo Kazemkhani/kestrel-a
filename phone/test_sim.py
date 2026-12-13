@@ -1,6 +1,6 @@
 """End-to-end test without a phone: ElevenLabs simulates a caller against the live agent.
 
-  python3 test_sim.py            # English worker and Urdu worker
+  python3 test_sim.py            # English worker, Urdu worker, and an outbound call answered "yes"
   python3 test_sim.py en         # one scenario
 
 Uses ElevenLabs agent testing (POST /v1/convai/agent-testing/create, then
@@ -40,6 +40,9 @@ SCENARIOS = {
     "ur": "You are a Pakistani date farm worker near Liwa calling Saqi on the phone. Speak ONLY Urdu, in Urdu "
           "script, from your very first sentence. Ask how long to water today (آج کتنی دیر پانی دوں؟). When asked "
           "about yesterday, say yes, you ran it. When asked if anything is broken, say no. Then say goodbye in Urdu.",
+    "outbound_yes": "You are a date farm worker near Liwa. Saqi has just phoned you; you did not call it. Speak short, "
+                    "simple English. After the greeting, say only: Yes. Do not ask any question yourself. When asked "
+                    "about yesterday, say yes. When asked if anything is broken, say no. Then say okay, bye.",
 }
 
 

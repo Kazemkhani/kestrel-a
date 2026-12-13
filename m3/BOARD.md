@@ -25,7 +25,7 @@ Status on **13 December 2026**, read from the repository and the organisers' ema
 | F.2 | Repository is what gets judged as at the freeze; later changes only in clearly dated commits | Lane 1 Amir | TODO | Freeze tag `final-2026-12-19` on main |
 | F.3 | Partnership bonus (up to 10 points): an email or letter from an entity serving Al Dhafra, specific to Saqi | Lane 5 Piyusha | TODO | Organisers do not arrange introductions. Store the letter in `docs/proof/` with the sender's permission |
 | F.4 | Pitch and demo ready for Liwa, 27 December (Track 1 day) | Lane 5 Piyusha | TODO | After 19 December |
-| F.5 | Outbound call opening fixed (found 10 December) | Lane 2 Mustafo | TODO | `patches/phone-outbound-opening.patch`, then `python3 phone/sync.py` and `python3 phone/test_sim.py` |
+| F.5 | Outbound call opening fixed (found 10 December) | Lane 2 Mustafo | DONE | 13 December: patch applied and synced. Prompt also changed so Saqi asks its two questions before hanging up and no longer says a problem "has been noted". `python3 phone/test_sim.py` gives SIM OK 3/3, with a new `outbound_yes` caller (AGENT.md S5). The four language presets still carry the old opening (S2) |
 | F.6 | Every machine translated phone line checked by a native speaker | Lane 5 Piyusha | TODO | Urdu, Bengali, Malayalam, Arabic first messages and the prompt's fixed lines |
 | F.7 | Hindi on the phone line, to match Talk to Saqi | Lane 2 Mustafo | TODO | Optional. See `AGENT.md`, section "Gaps" |
 
