@@ -9,6 +9,10 @@
       "voice_id": "UT6USLtoAlXHj5k4sOLY",
       "voice": "Reva - Warm Urdu Narration (winner in brand/saqi-sound/VOICES.md)"
     },
+    "hi": {
+      "voice_id": "UT6USLtoAlXHj5k4sOLY",
+      "voice": "Reva, the Urdu voice, as in agent/spec/agent.json: spoken Hindi and Urdu are close"
+    },
     "bn": {
       "voice_id": "eM84FpDatw6DWP4RF1iB",
       "voice": "Aslam Hasib - Warm, Trust & Professional (winner in VOICES.md)"
@@ -22,7 +26,7 @@
       "voice": "Maryam Essa - Kuwaiti Calm & Warm (runner-up in VOICES.md). The winner, Mohammed - Emirati (cWKuRwIA5GW57OPMLC3A), has live moderation, which ElevenLabs refuses for agents (checked 10 Dec 2026)."
     }
   },
-  "_translations": "The first messages in ur, bn, ml and ar are machine translated by Claude on 10 Dec 2026 and not yet checked by a native speaker. Check them before any farm worker hears them.",
+  "_translations": "The first messages in ur, bn, ml and ar are machine translated by Claude on 10 Dec 2026 and not yet checked by a native speaker. Check them before any farm worker hears them. The hi first message was copied on 14 Dec 2026 from agent/spec/agent.json, where it is also machine translated and not yet checked by a native speaker.",
   "_models": "LLM claude-haiku-5-5 (fast, multilingual, not Gemini) with low reasoning effort (with none, its planning leaked into speech in a test), backups claude-sonnet-5-5 then gpt-6-luna; TTS eleven_v4_turbo, the v4 model the ElevenLabs docs give for real-time voice agents (10 Dec 2026).",
   "name": "Saqi phone line (Team Visionary)",
   "tags": [
@@ -34,7 +38,7 @@
   ],
   "conversation_config": {
     "agent": {
-      "first_message": "Hello, this is Saqi, a machine voice with today's watering minutes for date farms. This call is recorded for a student project. You can speak Urdu, Bengali, Malayalam, Arabic or English. Shall I tell you today's minutes?",
+      "first_message": "Hello, this is Saqi, a machine voice with today's watering minutes for date farms. This call is recorded for a student project. You can speak Urdu, Hindi, Bengali, Malayalam, Arabic or English. Shall I tell you today's minutes?",
       "language": "en",
       "dynamic_variables": {
         "dynamic_variable_placeholders": {
@@ -103,6 +107,16 @@
           }
         }
       },
+      "hi": {
+        "overrides": {
+          "agent": {
+            "first_message": "नमस्ते, मैं साक़ी हूँ, एक मशीनी आवाज़। मुझसे पूछिए कि आज कितनी देर पानी देना है, अगला फ्लश कब है, या आपके फ़ार्म पर खजूर के पेड़ कैसे रहे हैं।"
+          },
+          "tts": {
+            "voice_id": "UT6USLtoAlXHj5k4sOLY"
+          }
+        }
+      },
       "bn": {
         "overrides": {
           "agent": {
@@ -164,7 +178,7 @@
       },
       "language": {
         "type": "string",
-        "description": "The main language the person spoke: ur, bn, ml, ar or en."
+        "description": "The main language the person spoke: ur, hi, bn, ml, ar or en."
       }
     }
   },
