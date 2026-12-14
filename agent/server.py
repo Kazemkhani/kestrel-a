@@ -35,6 +35,7 @@ import os
 import re
 import time
 from collections import OrderedDict, deque
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -50,7 +51,7 @@ AGENT_ID_FILE = HERE / "spec" / "agent-id.json"
 MORNING_LINE_PATH = "/api/morning-line"
 STAND_IN_FARM = "F-00"
 LANGS = ["ur", "hi", "bn", "ml", "ar", "en"]
-FARM_RE = re.compile(r"^[A-Z]-\d{2}$")
+FARM_RE = re.compile(r"^F-\d{2}$")  # the same rule as engine/farms.py FARM_ID
 TOKEN_ROUTE_FLAG = "SAQI_AGENT_TOKEN_ROUTE"
 # Token rate limits, per client and for the whole server, over one window. The client is
 # request.client: the socket peer, or under Cloud Run the caller that uvicorn reads from the
@@ -79,6 +80,17 @@ def _bad(message: str, status: int = 400) -> JSONResponse:
 
 def _farm_ok(farm: str) -> bool:
     return bool(FARM_RE.match(farm))
+
+
+def _real_date(day: str) -> bool:
+    """YYYY-MM-DD and a day that exists, so 2026-13-40 is the caller's mistake (400), not a calculator outage (502)."""
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", day):
+        return False
+    try:
+        date.fromisoformat(day)
+    except ValueError:
+        return False
+    return True
 
 
 # ---- the page -----------------------------------------------------------------------------------
@@ -197,7 +209,7 @@ async def get_morning_line(request: Request, farm: str = Query(STAND_IN_FARM), l
         return _bad("farm codes look like F-00")
     if lang not in LANGS:
         return _bad(f"lang must be one of {', '.join(LANGS)}")
-    if day is not None and not re.match(r"^\d{4}-\d{2}-\d{2}$", day):
+    if day is not None and not _real_date(day):
         return _bad("date looks like 2026-12-10")
     try:
         payload = await fetch_morning_line(request, farm, lang, day)
