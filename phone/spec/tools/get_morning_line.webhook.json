@@ -14,9 +14,10 @@
         },
         "lang": {
           "type": "string",
-          "description": "The language the person is speaking: ur (Urdu), bn (Bengali), ml (Malayalam), ar (Gulf Arabic) or en (English).",
+          "description": "The language the person is speaking: ur (Urdu), hi (Hindi), bn (Bengali), ml (Malayalam), ar (Gulf Arabic) or en (English).",
           "enum": [
             "ur",
+            "hi",
             "bn",
             "ml",
             "ar",

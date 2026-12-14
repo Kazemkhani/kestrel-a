@@ -167,3 +167,38 @@ def test_the_owners_session_from_the_card_link_opens_the_tool_too(real_farm):
     assert ok.status_code == 200 and ok.json()["farm"] == "F-01" and session not in ok.text
     other = tool("get_morning_line", cookies={cookie_name("F-01"): session}, farm="F-02", lang="en", date=DAY)
     assert other.status_code == 404
+
+
+@pytest.mark.parametrize("day", ["2026-13-40", "2026-02-30", "2026-00-10"])
+def test_a_date_that_does_not_exist_is_the_callers_mistake_not_an_outage(day):
+    r = tool("get_morning_line", farm="F-00", lang="en", date=day)
+    assert r.status_code == 400 and r.json()["error"] == "date looks like 2026-12-10"
+
+
+@pytest.mark.parametrize("farm", ["A-01", "Z-99", "X-00"])
+def test_farm_codes_follow_the_engine_rule(farm):
+    assert tool("get_morning_line", farm=farm, lang="en").status_code == 400
+    assert tool("get_farm_history", farm=farm).status_code == 400
+
+
+def test_the_phone_agent_offers_every_language_the_calculator_speaks():
+    phone = json.loads((agent_server.HERE.parent / "phone" / "spec" / "agent.json").read_text(encoding="utf-8"))
+    hook = json.loads((agent_server.HERE.parent / "phone" / "spec" / "tools" / "get_morning_line.webhook.json")
+                      .read_text(encoding="utf-8"))
+    langs = set(agent_server.LANGS)
+    assert set(phone["conversation_config"]["language_presets"]) | {"en"} == langs
+    assert set(_lang_enum(hook)) == langs
+
+
+def _lang_enum(node):
+    """The enum of the first "lang" parameter in a tool spec."""
+    if isinstance(node, dict):
+        if isinstance(node.get("lang"), dict) and "enum" in node["lang"]:
+            return node["lang"]["enum"]
+        node = list(node.values())
+    if isinstance(node, list):
+        for child in node:
+            found = _lang_enum(child)
+            if found:
+                return found
+    return None

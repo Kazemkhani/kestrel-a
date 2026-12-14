@@ -14,12 +14,16 @@ Recordings: every live response is saved under var/weather/ (gitignored). OFFLIN
 recordings (var/weather/ first, then the committed fixtures/weather/), never the network.
 A recording is used only if it was fetched on the line's day or the day before; the calculator
 checks that again and refuses a stale forecast.
+
+When a live call fails, that farm waits RETRY_AFTER_SECONDS before the next live try (in memory, per
+process), so an Open-Meteo outage costs one 20-second wait, not one per request.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -31,6 +35,9 @@ UAE = timezone(timedelta(hours=4))
 PAST_DAYS = 7
 FORECAST_DAYS = 8
 CREDIT = "Weather data by Open-Meteo.com (CC BY 4.0)"
+RETRY_AFTER_SECONDS = 600
+
+_last_failure: dict[str, float] = {}  # farm id -> time.monotonic() of its last failed live call
 
 
 class WeatherUnavailable(RuntimeError):
@@ -123,6 +130,12 @@ def load_recording(farm_id: str, fetched: date) -> dict | None:
     return None
 
 
+def _resting(farm_id: str) -> bool:
+    """True while a recent live call for this farm failed: use the day before's recording instead."""
+    failed_at = _last_failure.get(farm_id)
+    return failed_at is not None and time.monotonic() - failed_at < RETRY_AFTER_SECONDS
+
+
 def get_weather(farm_id: str, lon: float, lat: float, day: date, offline: bool | None = None,
                 today: date | None = None) -> dict:
     """A wrapped Open-Meteo record that can serve `day`: fetched on `day`, else (offline, or the
@@ -134,11 +147,11 @@ def get_weather(farm_id: str, lon: float, lat: float, day: date, offline: bool |
     if rec is not None:
         return rec
     today = today or datetime.now(UAE).date()
-    if not offline and day == today:
+    if not offline and day == today and not _resting(farm_id):
         try:
             return fetch_live(farm_id, lon, lat)
         except WeatherUnavailable:
-            pass
+            _last_failure[farm_id] = time.monotonic()
     rec = load_recording(farm_id, day - timedelta(days=1))
     if rec is not None:
         return rec
