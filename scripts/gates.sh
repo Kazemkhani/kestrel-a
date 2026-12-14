@@ -20,7 +20,12 @@ run_gate() {
   shift 2
   local log="$logs/$name.log"
   if "$@" >"$log" 2>&1; then
-    echo "G$n $name: PASS"
+    # A gate that is not switched on yet says so instead of PASS (G9 until WP-22).
+    if grep -q "^G$n $name: NOT YET ON" "$log"; then
+      grep -h "^G$n $name: NOT YET ON" "$log"
+    else
+      echo "G$n $name: PASS"
+    fi
   else
     echo "G$n $name: FAIL (log: $log)"
     sed -e 's/^/    /' "$log" | tail -n 8
@@ -68,12 +73,8 @@ g8_claims() { need scripts/claims.py && "${PY[@]}" scripts/claims.py; }
 g9_numbers() {
   need scripts/numbers.py || return 1
   "${PY[@]}" scripts/numbers.py
-  local rc=$?
-  grep -h "^G9 NUMBERS: NOT YET ON" "$logs/NUMBERS.log" 2>/dev/null >&3 || true
-  return $rc
 }
 
-exec 3>&1
 run_gate 1 GUARD g1_guard
 run_gate 2 CONTRACT g2_contract
 run_gate 3 UNITS g3_units
