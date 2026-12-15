@@ -561,7 +561,7 @@
       '<div class="fp"><span class="ear"></span>' +
       '<div class="lcd"><div class="lcd-top"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="num lcd-mini">06:00</span><span class="batt"></span></div>' +
       '<div class="lcd-body"></div></div>' +
-      '<div class="keys"><span class="k call"></span><span class="k nav"></span><span class="k end"></span>' +
+      '<div class="keys"><span class="k kc"></span><span class="k kn"></span><span class="k ke"></span>' +
       '<span class="pad">' +
       "123456789*0#"
         .split("")

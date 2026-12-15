@@ -37,6 +37,8 @@
 }
 .tw .num {
   font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* ---------------------------------------------------------------- the caption line: time, words, status */
@@ -383,18 +385,18 @@
   border-radius: 10px;
   background: rgba(247, 243, 236, 0.18);
 }
-.keys .k.call {
+.keys .k.kc {
   background: #4f9a6a;
 }
-.keys .k.end {
+.keys .k.ke {
   background: #b5513b;
 }
-.keys .k.nav {
+.keys .k.kn {
   height: 24px;
   border-radius: 50%;
   background: rgba(247, 243, 236, 0.24);
 }
-.tw.go[data-step="1"] .keys .k.call {
+.tw.go[data-step="1"] .keys .k.kc {
   animation: tw-glow 0.83s steps(5, end) infinite;
 }
 @keyframes tw-glow {
