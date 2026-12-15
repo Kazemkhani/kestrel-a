@@ -430,12 +430,16 @@
         stagger: 0.22,
       })
       .from("#said", { opacity: 0, duration: 0.3 })
-      .from(
-        "#peek",
-        { yPercent: 70, opacity: 0, duration: 0.7, ease: "power3.out" },
-        "+=0.2",
-      )
       .to({}, { duration: 0.3 });
+    // The farm card slides in once, in full, a third of the way through the scene: never left half faded
+    // by a reader who stops scrolling (it was the last step of the scrubbed timeline, invisible until the end).
+    G.from("#peek", {
+      scrollTrigger: { trigger: "#product", start: "30% top", toggleActions: "play none none reverse" },
+      yPercent: 70,
+      opacity: 0,
+      duration: 0.6,
+      ease: "power3.out",
+    });
   })();
 
   // ------------------------------------------------------------- (d) six languages, one voice

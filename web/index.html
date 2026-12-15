@@ -682,8 +682,14 @@
           align-self: center;
         }
         .peek {
-          inset-inline-end: -40px;
+          inset-inline-end: 0;
           bottom: 10%;
+        }
+      }
+      /* Hang past the phone only where the page has room for it; narrower, it was cut off at the screen edge. */
+      @media (min-width: 1240px) {
+        .peek {
+          inset-inline-end: -40px;
         }
       }
       html.still .peek {
