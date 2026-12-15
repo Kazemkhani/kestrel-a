@@ -558,4 +558,7 @@ ol.s4 li {
   footer p { margin: 1px 0; }
   footer .advises { font-size: 9.5pt; }
   footer ul { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 0; list-style: none; margin: 1px 0; }
+  /* Arabic lines run taller: without this the Arabic card's last credit line spilled onto a second page. */
+  html[lang="ar"] body { line-height: 1.38; }
+  html[lang="ar"] footer ul, html[lang="ar"] footer p { font-size: 7.5pt; line-height: 1.3; }
 }
