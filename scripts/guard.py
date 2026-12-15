@@ -17,6 +17,9 @@ from pathlib import Path
 
 MAX_BYTES = 5 * 1024 * 1024
 BIG_FILE_OK = ("data/frames/", "vendor/")
+# The home page's film (two cuts, each under FILM_MAX_BYTES) is the one other big file allowed.
+FILM_DIR = "web/film/"
+FILM_MAX_BYTES = 12 * 1024 * 1024
 PLACEHOLDER = "971" + "000000000"
 
 DASHES = "-" * 5
@@ -48,7 +51,10 @@ def check_file(root: Path, rel: str) -> list[str]:
     if not path.is_file():
         return fails
     size = path.stat().st_size
-    if size > MAX_BYTES and not rel.startswith(BIG_FILE_OK):
+    if rel.startswith(FILM_DIR) and rel.endswith(".mp4"):
+        if size > FILM_MAX_BYTES:
+            fails.append(f"film over 12 MB ({size} bytes)")
+    elif size > MAX_BYTES and not rel.startswith(BIG_FILE_OK):
         fails.append(f"file over 5 MB ({size} bytes) outside data/frames/ and vendor/")
     data = path.read_bytes()
     if b"\0" in data[:8192]:

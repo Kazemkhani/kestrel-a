@@ -44,6 +44,14 @@
       crossorigin
     />
     <link rel="stylesheet" href="/s/saqi.css" />
+    <link rel="stylesheet" href="/s/film.css" />
+    <link
+      rel="preload"
+      as="image"
+      href="/film/saqi-poster-tall-540.webp"
+      media="(max-width: 699px) and (orientation: portrait)"
+      fetchpriority="high"
+    />
     <style>
       /* The home page: a scroll story, one idea a screen (docs/DESIGN.md). */
       .screen {
@@ -1489,6 +1497,87 @@
     </header>
 
     <main data-test="home">
+      <!-- The film: the first thing a visitor sees (web/s/film.css, web/s/film.js). Muted and looping once the page
+           has loaded; "Play with sound" starts it again from the beginning with sound. Its own block: the story
+           below starts at the hero. -->
+      <section class="film" id="film" data-test="film" aria-labelledby="film-title">
+        <div
+          class="film-frame"
+          data-film
+          data-wide="/film/saqi-film-16x9.mp4"
+          data-tall="/film/saqi-film-9x16.mp4"
+        >
+          <div class="film-screen">
+            <picture class="film-poster">
+              <source
+                media="(max-width: 699px) and (orientation: portrait)"
+                srcset="/film/saqi-poster-tall-540.webp"
+                width="540"
+                height="960"
+              />
+              <img
+                src="/film/saqi-poster-1280.webp"
+                srcset="
+                  /film/saqi-poster-800.webp   800w,
+                  /film/saqi-poster-1280.webp 1280w
+                "
+                sizes="(min-width: 1360px) 1300px, calc(100vw - 32px)"
+                width="1280"
+                height="720"
+                alt="A still from the Saqi film: the farm worker, in clay, smiles with his phone to his ear among the date palms."
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+            <video
+              class="film-video"
+              src="/film/saqi-film-16x9.mp4"
+              preload="none"
+              muted
+              playsinline
+              loop
+              disablepictureinpicture
+              tabindex="-1"
+              aria-label="The Saqi film, 75 seconds, with sound and captions"
+            ></video>
+            <span class="film-progress" data-film-progress aria-hidden="true"></span>
+          </div>
+          <div class="film-foot">
+            <button type="button" class="film-play" data-film-play data-test="film-play" aria-describedby="film-length">
+              <span class="film-disc" aria-hidden="true"
+                ><span class="film-ring"></span><span class="film-ring"></span
+                ><svg class="film-tri" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 6 3.5Z" /></svg
+                ><svg class="film-again" viewBox="0 0 24 24">
+                  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" /></svg
+              ></span>
+              <span class="film-words" id="film-title"
+                ><b class="film-cta"
+                  ><span data-l="en">Play with sound</span
+                  ><span data-l="ar" lang="ar">شاهِد مع الصوت</span></b
+                ><b class="film-cta-again"
+                  ><span data-l="en">Start again</span
+                  ><span data-l="ar" lang="ar">من البداية</span></b
+                ><small id="film-length"
+                  ><span data-l="en">Saqi in 75 seconds</span
+                  ><span data-l="ar" lang="ar">ساقي في 75 ثانية</span></small
+                ></span
+              >
+            </button>
+            <svg class="film-mark" viewBox="110 120 800 880" aria-hidden="true">
+              <g transform="translate(127 275) scale(4.4)">
+                <path
+                  class="film-bowl"
+                  fill-rule="evenodd"
+                  d="M7 74C9 105 39 121 79 116C110 112 130 94 141 76C122 83 99 78 91 62C80 40 94 14 118 5C149 -7 176 14 175 49C174 95 143 143 90 153C39 163 -4 137 0 96Q1 85 7 74ZM113 44C108 60 126 66 147 56C151 40 143 25 132 25C124 25 117 33 113 44Z"
+                />
+                <g transform="translate(100 -12)"><path class="film-dot" d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z" /></g>
+                <g transform="translate(133 -16)"><path class="film-dot" d="M0 0 Q-4 -11 5 -19 Q14 -26 25 -24 Q29 -11 20 -4 Q12 3 0 0Z" /></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
       <!-- (a) The symbol assembles; a tap plays it with its sounds. The promise in one line. -->
       <section class="screen hero" id="top" data-dock-after>
         <button
@@ -2564,5 +2653,6 @@
     <script src="/vendor/rough-notation-0.5.1/rough-notation.iife.js" defer></script>
     <script src="/s/home.js" defer></script>
     <script src="/s/twin.js" defer></script>
+    <script src="/s/film.js" defer></script>
   </body>
 </html>

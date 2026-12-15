@@ -41,7 +41,7 @@ app = FastAPI(title="Saqi", docs_url=None, redoc_url=None, openapi_url=None)
 # a page stays light on a phone on 4G. Pictures, sound and fonts are compressed already and pass through untouched.
 # A farm's answers (/api/ and /card/<farm>) are never compressed: they can carry a private farm's numbers next to
 # what a visitor sends, and they keep their own Vary header exactly.
-ALREADY_COMPRESSED = (".webp", ".png", ".jpg", ".jpeg", ".mp3", ".m4a", ".woff2", ".ico")
+ALREADY_COMPRESSED = (".webp", ".png", ".jpg", ".jpeg", ".mp3", ".m4a", ".mp4", ".woff2", ".ico")
 
 
 class TextGZip:
