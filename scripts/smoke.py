@@ -30,6 +30,11 @@ SIZES = [(1280, 720), (390, 844)]
 BAND = "Demo farm for the Tatweer Hackathon"
 
 
+
+def film_range(request) -> bool:
+    """True for a cancelled range of the home page's film: how a browser streams video, never an error."""
+    return request.url.endswith(".mp4") and "ERR_ABORTED" in (request.failure or "")
+
 def free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -89,10 +94,16 @@ def main() -> int:
                     problems: list[str] = []
                     page.on("console", lambda m, p=problems: p.append(f"console {m.type}: {m.text}")
                             if m.type == "error" else None)
-                    page.on("requestfailed", lambda r, p=problems: p.append(f"request failed: {r.url}"))
+                    # The home page's film streams in ranges: the browser cancels a range it no longer needs
+                    # (net::ERR_ABORTED). That is how video plays, not a failure.
+                    page.on("requestfailed", lambda r, p=problems: None if film_range(r) else
+                            p.append(f"request failed: {r.url}"))
                     page.on("response", lambda r, p=problems: p.append(f"HTTP {r.status}: {r.url}")
                             if r.status >= 400 else None)
-                    resp = page.goto(base + route, wait_until="networkidle")
+                    # A playing film keeps a request open, so the network is never idle: wait for load, then
+                    # give the page's own late scripts time to run.
+                    resp = page.goto(base + route, wait_until="load")
+                    page.wait_for_timeout(2500)
                     ctype = (resp.headers.get("content-type", "") if resp else "")
                     if "text/html" in ctype:
                         band = page.get_by_text(BAND, exact=False)

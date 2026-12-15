@@ -168,7 +168,8 @@ def test_the_logo_sounds_wait_for_a_tap(base, browser):
     page = ctx.new_page()
     asked = []
     page.on("request", lambda r: asked.append(r.url))
-    page.goto(base + "/", wait_until="networkidle")
+    page.goto(base + "/", wait_until="load")  # the film plays and streams, so the network is never idle
+    page.wait_for_timeout(2500)
     assert not [u for u in asked if u.endswith(".mp3")]
     page.click("[data-test=logo-sound]")
     page.wait_for_timeout(1500)

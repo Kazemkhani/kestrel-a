@@ -206,8 +206,12 @@ with sync_playwright() as pw:
         page = ctx.new_page()
         errors = []
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-        page.on("requestfailed", lambda q: errors.append("failed " + q.url))
-        page.goto(url + path, wait_until="networkidle")
+        # The home page's film streams in ranges and the browser cancels the ones it no longer needs.
+        page.on("requestfailed", lambda q: None if q.url.endswith(".mp4") and "ERR_ABORTED" in (q.failure or "")
+                else errors.append("failed " + q.url))
+        # A playing film keeps a request open, so the network is never idle: load, then let late scripts run.
+        page.goto(url + path, wait_until="load")
+        page.wait_for_timeout(3000)
         print(f"browser {path}: {len(errors)} errors")
         problems += [f"browser {path}: {e}" for e in errors]
         ctx.close()
