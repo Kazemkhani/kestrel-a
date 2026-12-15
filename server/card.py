@@ -146,6 +146,20 @@ def chart_svg(plots: list[dict], vig: dict, s: dict) -> tuple[str, int]:
     return "".join(out), first
 
 
+def palms_summary(cells: list[dict], s: dict) -> str:
+    """The squares in one sentence for the owner: how many slip (and since when), how many are lost or steady."""
+    parts = []
+    for st in ("slipping", "lost", "steady", "not_enough_data"):
+        mine = [p for p in cells if p["label"]["state"] == st]
+        if not mine:
+            continue
+        years = sorted({p["label"]["since_year"] for p in mine if p["label"].get("since_year")})
+        since = "" if st != "slipping" or not years else " " + s["since"].format(
+            year=str(years[0]) if len(years) == 1 else s["years_span"].format(a=years[0], b=years[-1]))
+        parts.append(s["sum_" + st].format(n=len(mine)) + since)
+    return s["s1_summary"].format(total=len(cells), parts=s["list_sep"].join(parts))
+
+
 def section_palms(profile: dict, show_location: bool, s: dict) -> str:
     vig, _ = cluster()
     by_id = {p["plot_id"]: p for p in vig["plots"]}
@@ -159,7 +173,8 @@ def section_palms(profile: dict, show_location: bool, s: dict) -> str:
             items.append(f'<li><span class="swatch" style="background:{STATE_COLOURS[st]}"></span>'
                          f'{esc(s["part_row"].format(cell=p["plot_id"]))} <span class="chip {st}">'
                          f'{esc(s["state_" + st])}</span>{since}</li>')
-        body = (f'{svg}<ul class="parts" data-test="card-parts">{"".join(items)}</ul>'
+        body = (f'<p class="big" data-test="card-palms-summary">{esc(palms_summary(cells, s))}</p>'
+                f'{svg}<ul class="parts" data-test="card-parts">{"".join(items)}</ul>'
                 f'<p class="note">{esc(s["s1_caption"])}</p>')
     else:
         counts = {st: sum(1 for p in vig["plots"] if p["label"]["state"] == st) for st in STATES}
@@ -258,6 +273,8 @@ def section_well(profile: dict, day: date, show_measured: bool, s: dict, lang: s
         f'<p class="big">{esc(s["reading"].format(ec=ecw, measured=measured))}</p>'
         f'<p>{esc(s["band_words"].format(band=s[band_key(ecw, c)]))}</p>'
         f'<p>{esc(s["palm_words"].format(ecw100=ecw100, range=yield_range(ecw, c, s)))}</p>'
+        + (f'<p class="both-true" data-test="card-well-both">{esc(s["both_true"])}</p>'
+           if band_key(ecw, c) != "band_none" and yield_range(ecw, c, s) != s["range_beyond"] else "") +
         f'<p class="note">{esc(s["next_reading"].format(date=fmt_date(d + timedelta(days=max_age), lang)))}</p></section>')
 
 
