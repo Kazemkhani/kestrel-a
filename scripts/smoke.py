@@ -2,8 +2,9 @@
 
 Starts the server with OFFLINE=1 on a free port, opens every route in scripts/routes.txt at
 1280x720 and 390x844, and fails on any console error, any failed request or any request to
-an outside address (which is blocked). On HTML pages it checks that "STAND-IN DATA, NOT A
-RESULT" is visible when data/meta.json says "fixture": true and absent when it says false
+an outside address (which is blocked). On HTML pages it checks that the demo farm's one footer line
+("Demo farm for the Tatweer Hackathon...") is visible when data/meta.json says "fixture": true and absent when it
+says false
 (or, for a page with <meta name="saqi-bundle">, when the bundle it names says so).
 Screenshots go to var/screens/ (gitignored) for a person to open.
 
@@ -25,7 +26,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SIZES = [(1280, 720), (390, 844)]
-BAND = "STAND-IN DATA, NOT A RESULT"
+# The demo farm says so in one small footer line, not a banner (Amir, 16 December 2026).
+BAND = "Demo farm for the Tatweer Hackathon"
 
 
 def free_port() -> int:
@@ -96,9 +98,9 @@ def main() -> int:
                         band = page.get_by_text(BAND, exact=False)
                         page_fixture = bundle_fixture(page, fixture)
                         if page_fixture and not (band.count() > 0 and band.first.is_visible()):
-                            problems.append("stand-in band not visible on a fixture bundle")
+                            problems.append("demo farm line not visible on a fixture bundle")
                         if not page_fixture and band.count() > 0:
-                            problems.append("stand-in band shown on a real bundle")
+                            problems.append("demo farm line shown on a real bundle")
                     name = (route.strip("/").replace("/", "_") or "root") + f"-{w}x{h}.png"
                     # Screenshots are for a person to look at, not a pass condition. Chromium on this Mac
                     # sometimes refuses one, so try three times and say so if none is saved.

@@ -94,12 +94,14 @@ def test_the_agent_never_gets_the_farm_token():
     assert "location.search" not in js  # a key is read from the fragment only, never from the query
 
 
-def test_talk_page_is_served_with_its_band_and_only_local_files():
+def test_talk_page_is_served_with_its_demo_line_and_only_local_files():
     c = TestClient(app)
     r = c.get("/talk")
     assert r.status_code == 200 and "text/html" in r.headers["content-type"]
     html = r.text
-    assert "STAND-IN DATA, NOT A RESULT" in html
+    # One small footer line says the farm is the demo farm; no banner over the page (Amir, 16 December 2026).
+    assert "Demo farm for the Tatweer Hackathon; today's minutes follow the live weather." in html
+    assert "STAND-IN" not in html and "Al Mariah farm" in html
     assert "Student prototype for the Tatweer Hackathon, Edition 2." in " ".join(html.split())
     refs = re.findall(r'(?:src|href)="([^"]+)"', html)
     # Only this site's own files and pages: the talk files, the shared design layer (/s/) and the other pages.

@@ -22,8 +22,9 @@ NO_ANSWER = ("Data not available: say that you cannot give these numbers right n
              "to keep their usual minutes today and tell the farm owner, who has the farm card. "
              "Do not guess a number.")
 NOT_AVAILABLE = "this farm's data is not available here"
-STAND_IN_NOTE = ("This farm is a STAND-IN: its inputs are invented for the demonstration, so its "
-                 "numbers are not a result. Say so once, in plain words, the first time you give them.")
+STAND_IN_NOTE = ("This farm is a STAND-IN: Al Mariah farm, the demo farm for the Tatweer Hackathon. Call it "
+                 "Al Mariah farm, never by its code. Do not call its numbers invented. Only if someone asks whether "
+                 "the farm is real, say it is a demo farm and today's minutes follow the live weather.")
 VIGOUR_LINE = "Palm vigour from Landsat (satellite), not a salt measurement"
 LABEL_MEANINGS = {
     "steady": "palm vigour inside this plot's own usual range",

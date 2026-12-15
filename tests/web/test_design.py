@@ -34,7 +34,8 @@ REFERENCE = Path(__file__).resolve().parent / "screens"
 SIZES = {"phone": (390, 844), "desk": (1440, 900)}
 BUDGET = 600 * 1024
 PAGES = {
-    "home": ("/", "STAND-IN DATA, NOT A RESULT"),
+    "home": ("/", "Demo farm for the Tatweer Hackathon"),
+    "twin": ("/twin/", "Demo farm for the Tatweer Hackathon"),
     "card-en": ("/card/F-00?lang=en&date=2026-12-10", "not a salt measurement"),
     "card-ar": ("/card/F-00?lang=ar&date=2026-12-10", "Machine translated, not yet checked by a native speaker"),
     "talk": ("/talk", "not a salt measurement"),
@@ -65,6 +66,7 @@ def base():
         Mount("/s", StaticFiles(directory=web / "s")),
         Mount("/story", StaticFiles(directory=web / "story")),
         Mount("/map", StaticFiles(directory=web / "map", html=True)),
+        Mount("/twin", StaticFiles(directory=web / "twin", html=True)),
         Route("/", lambda request: FileResponse(web / "index.html")),
         Mount("/", app=saqi),
     ])

@@ -72,7 +72,7 @@ Written Wednesday 9 December 2026. Every screen, every pitch line, every README,
 
 | Situation                            | Words                                                                                                                        |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| Bundle is a fixture                  | STAND-IN DATA, NOT A RESULT                                                                                                  |
+| Bundle is a fixture                  | On pages: one small footer line, "Demo farm for the Tatweer Hackathon; today's minutes follow the live weather." (owner's decision, 16 December 2026: no banner). In the API, data files and exports: STAND-IN DATA, NOT A RESULT |
 | A simulated number                   | "estimate:" and its one-sentence assumption                                                                                  |
 | A measured number                    | "measured on <date> by <role>"                                                                                               |
 | Satellite vigour                     | "Palm vigour from Landsat (satellite), not a salt measurement"                                                               |

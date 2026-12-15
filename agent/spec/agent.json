@@ -37,7 +37,7 @@
   ],
   "conversation_config": {
     "agent": {
-      "first_message": "Hello, I am Saqi, a machine voice. Ask me how long to water today, when the next flush is, or how the palms on your farm have done.",
+      "first_message": "Hello, I am Saqi. Ask me how long to water today, or when the flush is.",
       "language": "en",
       "dynamic_variables": {
         "dynamic_variable_placeholders": {
@@ -101,7 +101,7 @@
       "ur": {
         "overrides": {
           "agent": {
-            "first_message": "السلام علیکم، میں ساقی ہوں، ایک مشینی آواز۔ مجھ سے پوچھیں کہ آج کتنی دیر پانی دینا ہے، اگلا فلش کب ہے، یا آپ کے فارم پر کھجور کے درخت کیسے رہے ہیں۔"
+            "first_message": "السلام علیکم، میں ساقی ہوں۔ مجھ سے پوچھیں کہ آج کتنی دیر پانی دینا ہے، یا فلش کب ہے۔"
           },
           "tts": {
             "voice_id": "UT6USLtoAlXHj5k4sOLY"
@@ -111,7 +111,7 @@
       "hi": {
         "overrides": {
           "agent": {
-            "first_message": "नमस्ते, मैं साक़ी हूँ, एक मशीनी आवाज़। मुझसे पूछिए कि आज कितनी देर पानी देना है, अगला फ्लश कब है, या आपके फ़ार्म पर खजूर के पेड़ कैसे रहे हैं।"
+            "first_message": "नमस्ते, मैं साक़ी हूँ। मुझसे पूछिए कि आज कितनी देर पानी देना है, या फ्लश कब है।"
           },
           "tts": {
             "voice_id": "UT6USLtoAlXHj5k4sOLY"
@@ -121,7 +121,7 @@
       "bn": {
         "overrides": {
           "agent": {
-            "first_message": "আসসালামু আলাইকুম, আমি সাকি, একটি যন্ত্রের কণ্ঠ। আমাকে জিজ্ঞেস করুন আজ কতক্ষণ পানি দিতে হবে, পরের ফ্লাশ কবে, বা আপনার খামারের খেজুর গাছগুলো কেমন আছে।"
+            "first_message": "আসসালামু আলাইকুম, আমি সাকি। আমাকে জিজ্ঞেস করুন আজ কতক্ষণ পানি দিতে হবে, বা ফ্লাশ কবে।"
           },
           "tts": {
             "voice_id": "eM84FpDatw6DWP4RF1iB"
@@ -131,7 +131,7 @@
       "ml": {
         "overrides": {
           "agent": {
-            "first_message": "നമസ്കാരം, ഞാൻ സാഖി, ഒരു യന്ത്ര ശബ്ദമാണ്. ഇന്ന് എത്ര നേരം വെള്ളം കൊടുക്കണം, അടുത്ത ഫ്ലഷ് എപ്പോഴാണ്, അല്ലെങ്കിൽ നിങ്ങളുടെ ഫാമിലെ ഈന്തപ്പനകൾ എങ്ങനെയുണ്ട് എന്ന് എന്നോട് ചോദിക്കൂ."
+            "first_message": "നമസ്കാരം, ഞാൻ സാഖി. ഇന്ന് എത്ര നേരം വെള്ളം കൊടുക്കണം, അല്ലെങ്കിൽ ഫ്ലഷ് എപ്പോഴാണ് എന്ന് എന്നോട് ചോദിക്കൂ."
           },
           "tts": {
             "voice_id": "ZDJM0nlhLoAeknyir3H0"
@@ -141,7 +141,7 @@
       "ar": {
         "overrides": {
           "agent": {
-            "first_message": "السلام عليكم، أنا ساقي، صوت آلي. اسألني كم دقيقة تسقي اليوم، ومتى الغسلة الجاية، أو كيف حال النخيل في مزرعتك."
+            "first_message": "السلام عليكم، أنا ساقي. اسألني كم دقيقة تسقي اليوم، أو متى الغسلة."
           },
           "tts": {
             "voice_id": "w0uhBAmNIG5kUDeaFEsA"

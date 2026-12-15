@@ -1,0 +1,227 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  data-title-en="Saqi: one morning on the farm"
+  data-title-ar="ساقي: صباح واحد في المزرعة"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="One morning at a Liwa date farm with Saqi: the worker's phone call in his own language, and what the owner sees."
+    />
+    <meta name="theme-color" content="#f7f3ec" />
+    <link rel="icon" href="/brand/saqi-favicon.svg" type="image/svg+xml" />
+    <title>Saqi: one morning on the farm</title>
+    <script>
+      (function () {
+        var r = document.documentElement,
+          l = null;
+        r.className += " js";
+        try {
+          l =
+            new URLSearchParams(location.search).get("lang") ||
+            localStorage.getItem("saqi-lang");
+        } catch (e) {}
+        if (l === "ar") {
+          r.lang = "ar";
+          r.dir = "rtl";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/s/saqi.css" />
+    <link rel="stylesheet" href="/s/twin.css" />
+    <style>
+      body {
+        margin: 0;
+        background: var(--paper);
+      }
+      .twin-sec {
+        padding-top: 40px;
+      }
+      .twin-next {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 40px 16px 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-head">
+      <a class="home" href="/" aria-label="Saqi home"
+        ><img
+          src="/brand/saqi-lockup-bilingual.svg"
+          alt="Saqi, ساقي"
+          width="168"
+          height="51"
+      /></a>
+      <nav aria-label="Saqi">
+        <a href="/map/" data-keep-lang
+          ><span data-l="en">Farm map</span
+          ><span data-l="ar" lang="ar">خريطة المزارع</span></a
+        >
+        <a href="/card/F-00" data-keep-lang
+          ><span data-l="en">Farm card</span
+          ><span data-l="ar" lang="ar">بطاقة المزرعة</span></a
+        >
+      </nav>
+      <button type="button" class="chip-btn" data-lang-toggle>
+        <span data-l="en" lang="ar">العربية</span
+        ><span data-l="ar" lang="en">English</span>
+      </button>
+      <button type="button" class="chip-btn" data-about>
+        <span data-l="en">About</span
+        ><span data-l="ar" lang="ar">عن النموذج</span>
+      </button>
+    </header>
+
+    <main data-test="twin-page">
+      <section
+        class="twin-sec"
+        id="twin"
+        aria-labelledby="twin-title"
+        data-test="twin"
+      >
+        <div class="twin-intro">
+          <h1 id="twin-title" class="tw-h1">
+            <span data-l="en">One morning at Al Mariah farm.</span
+            ><span data-l="ar" lang="ar">صباح واحد في مزرعة المارية.</span>
+          </h1>
+          <p>
+            <span data-l="en">What the worker hears. What the owner sees.</span
+            ><span data-l="ar" lang="ar"
+              >ما يسمعه العامل، وما يراه المالك.</span
+            >
+          </p>
+        </div>
+        <div data-twin>
+          <p class="tw-fallback">
+            <span data-l="en"
+              >06:30: Saqi phones the worker with today's minutes, line by line,
+              in his own language.</span
+            ><span data-l="ar" lang="ar"
+              >06:30: يتصل ساقي بالعامل بدقائق اليوم، خطاً بخط، بلغته هو.</span
+            >
+          </p>
+        </div>
+      </section>
+      <nav class="twin-next" aria-label="Next">
+        <a class="btn" href="/talk" data-keep-lang
+          ><span data-l="en">Talk to Saqi</span
+          ><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a
+        >
+        <a class="chip-btn" href="/" data-keep-lang
+          ><span data-l="en">The whole story</span
+          ><span data-l="ar" lang="ar">القصة كاملة</span></a
+        >
+      </nav>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p class="demo" data-test="demo-note">
+          <span lang="en" dir="ltr"
+            >Demo farm for the Tatweer Hackathon; today's minutes follow the
+            live weather.</span
+          >
+          <span data-l="ar" lang="ar"
+            >مزرعة عرض لهاكاثون تطوير؛ دقائق اليوم تتبع الطقس الحي.</span
+          >
+        </p>
+        <p>
+          <span lang="en" dir="ltr"
+            >Student prototype for the Tatweer Hackathon, Edition 2. Not a
+            service of any government body, the festival or the sponsor.</span
+          >
+          <span data-l="ar" lang="ar"
+            >نموذج طلابي لهاكاثون تطوير، النسخة الثانية. ليس خدمة لأي جهة حكومية
+            أو للمهرجان أو للراعي.</span
+          >
+        </p>
+        <div class="links">
+          <button type="button" class="chip-btn" data-about>
+            <span data-l="en">About this prototype</span
+            ><span data-l="ar" lang="ar">عن هذا النموذج</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="about" id="about" aria-labelledby="about-title">
+      <div class="about-in">
+        <div class="about-head">
+          <h2 id="about-title">
+            <span data-l="en">About this morning</span
+            ><span data-l="ar" lang="ar">عن هذا الصباح</span>
+          </h2>
+          <button type="button" class="chip-btn" data-close>
+            <span data-l="en">Close</span
+            ><span data-l="ar" lang="ar">إغلاق</span>
+          </button>
+        </div>
+        <ul>
+          <li>
+            <span data-l="en"
+              >The minutes are Saqi's for 10 December 2026. The message you can
+              hear was recorded that day. The Hindi button plays the Urdu
+              recording.</span
+            ><span data-l="ar" lang="ar"
+              >الدقائق هي دقائق ساقي ليوم 10 ديسمبر 2026، والرسالة المسموعة سُجّلت
+              ذلك اليوم. زر الهندية يشغّل التسجيل الأردي.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"
+              >Works today: the calculator, the morning message in six
+              languages, a real phone call, the farm card and the map. Coming:
+              the daily call schedule, the owner's morning line and live
+              questions by phone.</span
+            ><span data-l="ar" lang="ar"
+              >يعمل اليوم: الحاسبة، ورسالة الصباح بست لغات، ومكالمة هاتفية
+              حقيقية، وبطاقة المزرعة والخريطة. قريباً: جدول المكالمات اليومي،
+              وسطر المالك الصباحي، والأسئلة الحية بالهاتف.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"
+              >Palm vigour from Landsat (satellite), not a salt
+              measurement.</span
+            ><span data-l="ar" lang="ar"
+              >حيوية النخيل من لاندسات (قمر صناعي)، وليست قياساً للملوحة.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"
+              >Urdu, Hindi, Bengali, Malayalam and Arabic are machine
+              translated, not yet checked by a native speaker.</span
+            ><span data-l="ar" lang="ar"
+              >الأردية والهندية والبنغالية والمالايالامية والعربية مترجمة آلياً،
+              ولم يراجعها متحدث أصلي بعد.</span
+            >
+          </li>
+          <li>
+            <span data-l="en"><b>Saqi advises. The owner decides.</b></span
+            ><span data-l="ar" lang="ar"><b>ساقي ينصح، والمالك يقرّر.</b></span>
+          </li>
+        </ul>
+        <div class="sources" lang="en" dir="ltr">
+          <p>
+            Landsat images courtesy of the U.S. Geological Survey. Weather data
+            by Open-Meteo.com (CC BY 4.0). Method: FAO Irrigation and Drainage
+            Papers 56 and 29.
+          </p>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="/s/saqi.js" defer></script>
+    <script src="/s/twin.js" defer></script>
+  </body>
+</html>

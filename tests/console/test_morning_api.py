@@ -74,4 +74,4 @@ def test_the_voice_tool_and_the_card_still_read_per_line_minutes(monkeypatch):
     tool = c.get("/api/agent/tools/get_morning_line", params={"farm": "F-00", "lang": "en", "date": "2026-12-10"}).json()
     assert [ln["run_minutes"] for ln in tool["lines"]] == [ln["run_minutes"]["value"] for ln in calc["lines"]]
     card = c.get("/card/F-00", params={"lang": "en", "date": "2026-12-10"})
-    assert card.status_code == 200 and 'data-test="card-water"' in card.text and "Needed: about" in card.text
+    assert card.status_code == 200 and 'data-test="card-water"' in card.text and "Your palms need about" in card.text

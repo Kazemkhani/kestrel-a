@@ -14,7 +14,8 @@ PAGE = ROOT / "web" / "index.html"
 def test_home_page_links_and_lines():
     t = PAGE.read_text(encoding="utf-8")
     flat = " ".join(t.split())
-    assert 'data-test="home"' in t and 'data-test="standin-band"' in t
+    assert 'data-test="home"' in t and 'data-test="demo-note"' in t and "STAND-IN" not in t
+    assert 'data-test="twin"' in t and 'data-twin' in t and "/s/twin.js" in t and "Al Mariah farm" in t
     for href in ('href="/map/"', 'href="/card/F-00"', 'href="/talk"', 'href="https://github.com/Kazemkhani/kestrel-a"'):
         assert href in t, href
     assert "Student prototype for the Tatweer Hackathon, Edition 2." in flat
@@ -71,7 +72,7 @@ def test_the_story_says_each_step_with_its_source():
     assert "UAE Water Security Strategy 2036" in flat and "u.ae/en/about-the-uae" in flat
     # the honesty notes live in one About panel
     about = flat[flat.index('id="about"'):]
-    for line in ("not a salt measurement", "machine translated", "STAND-IN DATA, NOT A RESULT", "Saqi advises. The owner decides."):
+    for line in ("not a salt measurement", "machine translated", "our demo farm", "Saqi advises. The owner decides."):
         assert line.lower() in about.lower(), line
 
 
@@ -97,9 +98,8 @@ def test_the_story_lines_match_the_recorded_morning_line():
 
 def test_every_english_line_has_its_arabic_twin():
     t = PAGE.read_text(encoding="utf-8")
-    # The stand-in band and the footer line always say their English words; in Arabic they add the Arabic.
-    always = re.search(r'data-test="standin-band">.*?</div>', t, re.S).group(0) + re.search(
-        r'<footer class="site-foot">.*?</p>', t, re.S).group(0)
+    # The footer's demo line and prototype line always say their English words; in Arabic they add the Arabic.
+    always = re.search(r'<footer class="site-foot">.*?</p>\s*<p>.*?</p>', t, re.S).group(0)
     assert t.count('data-l="en"') == t.count('data-l="ar"') - always.count('data-l="ar"')
     assert "—" not in t and "–" not in t, "no em or en dashes"
 

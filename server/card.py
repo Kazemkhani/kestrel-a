@@ -304,15 +304,16 @@ def render_card(profile: dict, access: str, lang: str, day: date) -> str:
         own = f'<span class="own">{esc(s[key])}</span>'
         return own + (f'<span lang="en" dir="ltr" class="en">{esc(en)}</span>' if en else "")
 
-    band = f'<div class="band" data-test="standin-band">{both("band")}</div>' if profile.get("fixture") else ""
-    machine = (f'<div class="machine" data-test="machine-label">{both("machine_label")}</div>'
+    # A demo farm says so once, small, in the footer (Amir, 16 December 2026): no banner over the page.
+    demo = f'<p class="demo" data-test="demo-note">{both("demo_note")}</p>' if profile.get("fixture") else ""
+    farm_name = (profile.get("display_name") or {}).get(lang) or s["farm_code"].format(farm=profile["farm_id"])
+    machine = (f'<p class="machine" data-test="machine-label">{both("machine_label")}</p>'
                if s.get("machine_translated") else "")
-    standin = f'<p class="note">{esc(s["standin_note"])}</p>' if profile.get("stand_in") else ""
     credits = [src["credit_line"] for src in meta.get("sources", []) if src.get("credit_line")]
     credits += ["Weather data by Open-Meteo.com (CC BY 4.0)", s["method_credit"]]
-    title = f'{s["title"]} {profile["farm_id"]}'
+    title = f'{s["title"]}: {farm_name}'
     about_items = "".join(f"<li>{esc(x)}</li>" for x in (
-        [s["standin_note"]] if profile.get("stand_in") else []) + [s["s1_sub"], s["s4_3"]]
+        [s["demo_note"]] if profile.get("fixture") else []) + [s["s1_sub"], s["s4_3"]]
         + ([s["machine_label"] + "."] if s.get("machine_translated") else []) + [s["advises"], s["footer"]])
     head = (f'<header class="site-head"><a class="home" href="/?lang={lang}" aria-label="Saqi home">'
             f'<img src="/brand/saqi-lockup-bilingual.svg" alt="Saqi, ساقي" width="168" height="51"></a>'
@@ -333,17 +334,16 @@ def render_card(profile: dict, access: str, lang: str, day: date) -> str:
 <title>{esc(title)}</title><link rel="icon" href="data:,">
 <script>document.documentElement.className += " js";</script>
 <link rel="stylesheet" href="/s/saqi.css"><link rel="stylesheet" href="/card/assets/card.css"></head>
-<body>{head}{band}{machine}
+<body>{head}
 <main data-test="farm-card">
 <div class="card-head"><header class="top"><div class="brand">{symbol}<h1>{esc(s['title'])}</h1></div>
 <nav class="langs no-print" aria-label="Print"><button type="button" class="chip-btn" onclick="window.print()">{esc(s['print'])}</button></nav></header>
-<p class="farm-line">{esc(s['farm_line'].format(farm=profile['farm_id'], place=place, date=fmt_date(day, lang)))}</p></div>
-<div class="print-only">{standin}</div>
+<p class="farm-line" data-test="farm-name">{esc(s['farm_line'].format(farm=farm_name, place=place, date=fmt_date(day, lang)))}</p></div>
 {section_palms(profile, show_location, s)}
 {section_water(view, reason, show_measured, s, lang)}
 {section_well(profile, day, show_measured, s, lang)}
 <section data-test="card-satellite">{heading(s['s4_title'])}<ol class="s4">{''.join(f'<li>{sign}<span>{esc(s[k])}</span></li>' for sign, k in zip(S4_SIGNS, ('s4_1', 's4_2', 's4_3')))}</ol></section>
-<footer><p class="advises">{esc(s['advises'])}</p><p class="both">{both('footer')}</p>
+<footer><p class="advises">{esc(s['advises'])}</p>{demo}{machine}<p class="both">{both('footer')}</p>
 <div class="print-only"><p>{esc(s['credits_title'])}:</p><ul>{''.join(f'<li>{esc(x)}</li>' for x in credits)}</ul></div>
 <p class="no-print"><button type="button" class="chip-btn" data-about>{esc(s['about_title'])}</button></p></footer>
 </main>{about}<script src="/s/saqi.js" defer></script></body></html>

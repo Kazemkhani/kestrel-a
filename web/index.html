@@ -1449,6 +1449,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="/s/twin.css" />
   </head>
   <body>
     <header class="site-head">
@@ -1577,12 +1578,13 @@
         </h1>
         <p class="lede rv" style="--d: 120ms">
           <span data-l="en"
-            >Saqi tells the date farms of Liwa each morning, by voice. Saqi
-            advises. The owner decides.</span
+            >Every morning Saqi phones the farm worker with today's minutes for
+            each line, in his own language. The owner no longer has to brief
+            anyone.</span
           >
           <span data-l="ar" lang="ar"
-            >يخبر ساقي مزارع النخيل في ليوا كل صباح، بالصوت. ساقي ينصح، والمالك
-            يقرّر.</span
+            >كل صباح يتصل ساقي بعامل المزرعة ويخبره بدقائق اليوم لكل خط، بلغته
+            هو. لم يعد المالك بحاجة إلى توجيه أحد.</span
           >
         </p>
         <div class="go rv" style="--d: 220ms">
@@ -1594,7 +1596,7 @@
             ><span data-l="ar" lang="ar">تحدّث مع ساقي</span></a
           >
         </div>
-        <a class="scroll-cue" href="#quote">
+        <a class="scroll-cue" href="#twin">
           <svg viewBox="0 0 14 30" aria-hidden="true">
             <path
               class="drop"
@@ -1602,9 +1604,30 @@
               d="M7 0C9 4 12 7 12 10a5 5 0 0 1-10 0C2 7 5 4 7 0Z"
             />
           </svg>
-          <span data-l="en">See what is being lost</span
-          ><span data-l="ar" lang="ar">انظر ما الذي نخسره</span>
+          <span data-l="en">See one morning</span
+          ><span data-l="ar" lang="ar">شاهد صباحاً واحداً</span>
         </a>
+      </section>
+
+      <!-- The digital twin (web/s/twin.js, web/s/twin.css): one morning at Al Mariah farm on the worker's basic phone
+           and the owner's smartphone, step by step. Also its own page at /twin/. -->
+      <section class="twin-sec" id="twin" aria-labelledby="twin-title" data-test="twin">
+        <div class="twin-intro">
+          <h2 id="twin-title">
+            <span data-l="en">One morning at Al Mariah farm.</span
+            ><span data-l="ar" lang="ar">صباح واحد في مزرعة المارية.</span>
+          </h2>
+          <p>
+            <span data-l="en">What the worker hears. What the owner sees.</span
+            ><span data-l="ar" lang="ar">ما يسمعه العامل، وما يراه المالك.</span>
+          </p>
+        </div>
+        <div data-twin>
+          <p class="tw-fallback">
+            <span data-l="en">06:30: Saqi phones the worker with today's minutes, line by line, in his own language.</span
+            ><span data-l="ar" lang="ar">06:30: يتصل ساقي بالعامل بدقائق اليوم، خطاً بخط، بلغته هو.</span>
+          </p>
+        </div>
       </section>
 
       <!-- The story opens with Al Dhafra's own leader, in his own words, verbatim (story/STORY-BRIEF.md), beside the
@@ -1869,8 +1892,6 @@
           </div>
           <div class="stage">
             <div class="phone" id="phone">
-              <!-- prettier-ignore -->
-    <div class="band" data-test="standin-band"><span data-l="ar" lang="ar">بيانات تجريبية، ليست نتيجة · </span>STAND-IN DATA, NOT A RESULT</div>
               <div class="from">
                 <span class="disc" aria-hidden="true"
                   ><svg viewBox="110 120 800 880">
@@ -1880,9 +1901,9 @@
                   <b>Saqi</b
                   ><span
                     ><span data-l="en"
-                      >Farm F-00, a stand-in farm <span class="nw">· Recorded 10 December</span></span
+                      >Al Mariah farm <span class="nw">· Thursday, 06:30</span></span
                     ><span data-l="ar" lang="ar"
-                      >المزرعة F-00، مزرعة تجريبية <span class="nw">· مسجّلة 10 ديسمبر</span></span
+                      >مزرعة المارية <span class="nw">· الخميس، 06:30</span></span
                     ></span
                   >
                 </div>
@@ -2302,9 +2323,9 @@
           <li>
             <a href="/card/F-00" data-keep-lang data-test="home-card-route"
               ><span
-                ><span data-l="en">For the owner: open the demo farm card</span
+                ><span data-l="en">For the owner: open his farm card</span
                 ><span data-l="ar" lang="ar"
-                  >للمالك: افتح بطاقة المزرعة التجريبية</span
+                  >للمالك: افتح بطاقة مزرعته</span
                 ></span
               ><span class="arrow" aria-hidden="true">&rarr;</span></a
             >
@@ -2333,6 +2354,7 @@
 
     <footer class="site-foot">
       <div class="wrap">
+        <p class="demo" data-test="demo-note"><span lang="en" dir="ltr">Demo farm for the Tatweer Hackathon; today's minutes follow the live weather.</span> <span data-l="ar" lang="ar">مزرعة عرض لهاكاثون تطوير؛ دقائق اليوم تتبع الطقس الحي.</span></p>
         <p><span lang="en" dir="ltr">Student prototype for the Tatweer Hackathon, Edition 2. Not a service of any government body, the festival or the sponsor.</span> <span data-l="ar" lang="ar">نموذج طلابي لهاكاثون تطوير، النسخة الثانية. ليس خدمة لأي جهة حكومية أو للمهرجان أو للراعي.</span></p>
         <div class="links">
           <button type="button" class="chip-btn" data-about>
@@ -2381,16 +2403,12 @@
           </li>
           <li>
             <span data-l="en"
-              ><b>Stand-in farm.</b> Farm F-00 and its minutes are invented to
-              show the message. STAND-IN DATA, NOT A RESULT. The message on
-              this page was recorded on 10 December 2026. The minutes follow
-              each day's weather, so Talk to Saqi gives today's, which can
-              differ.</span
+              ><b>Al Mariah farm is our demo farm.</b> The message on this page
+              was recorded on 10 December 2026. Talk to Saqi gives today's
+              minutes, from today's weather.</span
             ><span data-l="ar" lang="ar"
-              ><b>مزرعة تجريبية.</b> المزرعة F-00 ودقائقها مُتخيَّلة لعرض الرسالة.
-              بيانات تجريبية، ليست نتيجة. سُجّلت الرسالة في هذه الصفحة يوم 10
-              ديسمبر 2026. تتبع الدقائق طقس كل يوم، لذا يعطيك «تحدّث مع ساقي»
-              دقائق اليوم، وقد تختلف.</span
+              ><b>مزرعة المارية مزرعة العرض.</b> سُجّلت الرسالة في هذه الصفحة يوم
+              10 ديسمبر 2026. يعطيك «تحدّث مع ساقي» دقائق اليوم، من طقس اليوم.</span
             >
           </li>
           <li>
@@ -2408,13 +2426,13 @@
           </li>
           <li>
             <span data-l="en"
-              ><b>Machine voice, machine translation.</b> The message is read by
-              an ElevenLabs machine voice. Urdu, Hindi, Bengali, Malayalam and
-              Arabic are machine translated, not yet checked by a native speaker. So is
-              the Arabic on this page. The Hindi button plays the Urdu recording,
-              written in Hindi script: spoken, the two are close.</span
+              ><b>Voice and translation.</b> An ElevenLabs voice reads the
+              message. Urdu, Hindi, Bengali, Malayalam and Arabic are machine
+              translated, not yet checked by a native speaker. So is the Arabic
+              on this page. The Hindi button plays the Urdu recording, written in
+              Hindi script: spoken, the two are close.</span
             ><span data-l="ar" lang="ar"
-              ><b>صوت آلي وترجمة آلية.</b> تقرأ الرسالة صوتٌ آلي من ElevenLabs.
+              ><b>الصوت والترجمة.</b> تقرأ الرسالة صوتٌ آلي من ElevenLabs.
               الأردية والهندية والبنغالية والمالايالامية والعربية مترجمة آلياً، ولم
               يراجعها متحدث أصلي بعد، وكذلك العربية في هذه الصفحة. زر الهندية
               يشغّل التسجيل الأردي مكتوباً بالخط الهندي، فاللغتان متقاربتان
@@ -2545,5 +2563,6 @@
     <script src="/vendor/gsap-3.15.1/SplitText.min.js" defer></script>
     <script src="/vendor/rough-notation-0.5.1/rough-notation.iife.js" defer></script>
     <script src="/s/home.js" defer></script>
+    <script src="/s/twin.js" defer></script>
   </body>
 </html>

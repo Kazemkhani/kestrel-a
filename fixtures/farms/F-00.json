@@ -3,12 +3,13 @@
   "farm_id": "F-00",
   "stand_in": true,
   "fixture": true,
+  "display_name": {"en": "Al Mariah farm", "ar": "مزرعة المارية", "note": "The demo farm's public name on the pages: fictional, no real owner or family. The code F-00 stays in every URL and API."},
   "label": "STAND-IN farm: every number is invented and the place is a plausible Liwa point. It is not a real farm, and no family owns it. Published in full (tier 3), since nothing in it is real.",
   "location": {
     "lon": 53.7285,
     "lat": 23.0932,
-    "place_en": "a stand-in farm in the Mezaira'a cluster, Liwa",
-    "place_ar": "مزرعة تجريبية في مجموعة مزيرعة، ليوا",
+    "place_en": "Mezaira'a, Liwa",
+    "place_ar": "مزيرعة، ليوا",
     "location_public": true
   },
   "consent_tier": 3,

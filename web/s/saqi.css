@@ -538,6 +538,11 @@ html[lang="ar"] .site-foot p [lang="en"] {
   color: var(--soft);
   max-width: 60ch;
 }
+/* The demo farm says so once, in one small line (Amir, 16 December 2026). */
+.site-foot p.demo {
+  font-size: 13px;
+  flex-basis: 100%;
+}
 .site-foot .links {
   display: flex;
   gap: 8px;

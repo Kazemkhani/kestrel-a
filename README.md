@@ -6,7 +6,7 @@ Student prototype for the Tatweer Hackathon, Edition 2. Not a service of any gov
 
 ## Four rules every screen keeps
 
-1. Invented data shows the band STAND-IN DATA, NOT A RESULT.
+1. The demo farm (Al Mariah farm, code F-00, invented) says so in one small footer line: "Demo farm for the Tatweer Hackathon; today's minutes follow the live weather." The API and data files keep the label STAND-IN DATA, NOT A RESULT.
 2. Every number says whether it was measured or is an estimate, with its unit and source. The two are never combined into one number.
 3. Palm vigour comes from Landsat (satellite). It is not a salt measurement.
 4. Saqi advises. The owner decides.

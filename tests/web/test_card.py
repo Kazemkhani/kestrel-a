@@ -19,14 +19,15 @@ def test_english_card(monkeypatch):
     monkeypatch.setenv("OFFLINE", "1")
     t = page("en")
     assert '<html lang="en" dir="ltr">' in t
-    assert "STAND-IN DATA, NOT A RESULT" in t
+    assert "Demo farm for the Tatweer Hackathon" in t and "STAND-IN" not in t
+    assert "Al Mariah farm, Mezaira&#x27;a, Liwa." in t and "Farm card: Al Mariah farm" in t
     for test_id in ("farm-card", "card-palms", "card-water", "card-well", "card-satellite", "card-parts"):
         assert f'data-test="{test_id}"' in t
     assert "Palm vigour from Landsat (satellite), not a salt measurement." in t
     for word in ("Slipping", "Lost"):
         assert word in t
-    assert "Needed: about" in t and "Given now: about" in t and "estimate:" in t
-    assert "Reading: 3.4 dS/m" in t and "Severe" in t and "between 90% and 100% of yield potential" in t
+    assert "Your palms need about" in t and "Now they get about" in t and "estimate:" in t
+    assert "Well water: 3.4 dS/m" in t and "Severe" in t and "between 90% and 100% of yield potential" in t
     assert "Saqi advises. The owner decides." in t and "Student prototype for the Tatweer Hackathon" in t
     assert "Landsat" in t and "Open-Meteo" in t
     assert "<svg class=\"chart\"" in t and 'id="p1-bowl"' in t
@@ -37,13 +38,13 @@ def test_arabic_card_is_right_to_left_and_labelled(monkeypatch):
     monkeypatch.setenv("OFFLINE", "1")
     t = page("ar")
     assert '<html lang="ar" dir="rtl">' in t
-    assert "بطاقة المزرعة" in t and "STAND-IN DATA, NOT A RESULT" in t
+    assert "بطاقة المزرعة" in t and "مزرعة المارية" in t and "STAND-IN" not in t
     assert "Machine translated, not yet checked by a native speaker" in t and "ترجمة آلية" in t
     assert 'class="chart"' in t and "direction: ltr" not in t  # the chart keeps years left to right via CSS
-    # the banner: Arabic first, the English line on its own line below, never wrapped into the Arabic
-    band = re.search(r'<div class="band" data-test="standin-band">(.*?)</div>', t).group(1)
-    assert band == ('<span class="own">بيانات تجريبية، ليست نتيجة</span>'
-                    '<span lang="en" dir="ltr" class="en">STAND-IN DATA, NOT A RESULT</span>')
+    # the demo line: Arabic first, the English line on its own line below, never wrapped into the Arabic
+    demo = re.search(r'<p class="demo" data-test="demo-note">(.*?)</p>', t).group(1)
+    assert demo == ('<span class="own">مزرعة عرض لهاكاثون تطوير؛ دقائق اليوم تتبع الطقس الحي.</span>'
+                    '<span lang="en" dir="ltr" class="en">Demo farm for the Tatweer Hackathon; today&#x27;s minutes follow the live weather.</span>')
 
 
 def test_no_money_and_no_cause_of_decline(monkeypatch):

@@ -57,6 +57,8 @@ html[lang="ar"] body {
 .band .en,
 .machine .own,
 .machine .en,
+.demo .own,
+.demo .en,
 .both .own,
 .both .en {
   display: block;
@@ -356,10 +358,18 @@ html[lang="ar"] h2 {
 html[dir="rtl"] .band .own {
   font-size: 15px;
 }
-.machine {
-  text-align: center;
+.machine,
+.demo {
   font-size: 13px;
   color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 6px 0;
+}
+.demo .en,
+.machine .en {
+  font-size: 12px;
 }
 .langs .chip-btn {
   color: var(--teal);

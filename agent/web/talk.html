@@ -62,8 +62,6 @@
         ><span data-l="ar" lang="ar">عن النموذج</span>
       </button>
     </header>
-    <!-- prettier-ignore -->
-    <div class="band" data-test="standin-band" id="band"><span data-l="ar" lang="ar">بيانات تجريبية، ليست نتيجة · </span>STAND-IN DATA, NOT A RESULT</div>
 
     <main data-test="talk">
       <!-- The call, on Deep Palm: one headline, one button, the language. No labels above the headline. -->
@@ -74,8 +72,8 @@
           ><span data-l="ar" lang="ar">اسأل ساقي كم تسقي اليوم.</span>
         </h1>
         <p class="ai-line rv" style="--d: 120ms">
-          <span data-l="en">Saqi's AI voice agent answers, in your language.</span
-          ><span data-l="ar" lang="ar">وكيل ساقي الصوتي بالذكاء الاصطناعي يجيبك، بلغتك.</span>
+          <span data-l="en">Press the button and speak. Saqi answers in your language.</span
+          ><span data-l="ar" lang="ar">اضغط الزر وتكلّم. ساقي يجيبك بلغتك.</span>
         </p>
 
         <button type="button" class="talk" id="talk" data-state="idle">
@@ -104,6 +102,14 @@
         <p class="status" id="status" role="status">
           Saqi will ask to use your microphone.
         </p>
+        <ul class="try" data-test="talk-try" aria-label="Try saying">
+          <li><span data-l="en">“How long do I water today?”</span
+            ><span data-l="ar" lang="ar">«كم أسقي اليوم؟»</span></li>
+          <li><span data-l="en">“When is the flush?”</span
+            ><span data-l="ar" lang="ar">«متى الغسلة؟»</span></li>
+          <li><span data-l="en">“How are my palms doing?”</span
+            ><span data-l="ar" lang="ar">«كيف حال نخيلي؟»</span></li>
+        </ul>
 
         <section class="language" aria-label="Language">
           <p class="label" id="lang-label">
@@ -123,8 +129,8 @@
               aria-checked="true"
               data-lang=""
             >
-              <span data-l="en">Any (Saqi listens)</span
-              ><span data-l="ar" lang="ar">أي لغة (ساقي يسمع)</span>
+              <span data-l="en">Any language</span
+              ><span data-l="ar" lang="ar">أي لغة</span>
             </button>
             <button
               type="button"
@@ -192,12 +198,9 @@
         </section>
 
         <section class="farm" aria-label="Farm">
-          <span class="farm-name" id="farm-name">Farm F-00</span>
-          <span class="tag" id="farm-tag">Stand-in farm</span>
-          <span class="farm-note" id="farm-note"
-            >Invented farm for the demonstration. Its numbers are not a
-            result.</span
-          >
+          <span class="farm-name" id="farm-name">Al Mariah farm</span>
+          <span class="tag" id="farm-tag">Mezaira'a, Liwa</span>
+          <span class="farm-note" id="farm-note">2 lines, 58 palms</span>
         </section>
       </div>
       </section>
@@ -237,6 +240,7 @@
 
     <footer class="site-foot">
       <div class="wrap">
+        <p class="demo" data-test="demo-note"><span lang="en" dir="ltr">Demo farm for the Tatweer Hackathon; today's minutes follow the live weather.</span> <span data-l="ar" lang="ar">مزرعة عرض لهاكاثون تطوير؛ دقائق اليوم تتبع الطقس الحي.</span></p>
         <p><span lang="en" dir="ltr">Student prototype for the Tatweer Hackathon, Edition 2. Not a service of any government body, the festival or the sponsor.</span> <span data-l="ar" lang="ar">نموذج طلابي لهاكاثون تطوير، النسخة الثانية. ليس خدمة لأي جهة حكومية أو للمهرجان أو للراعي.</span></p>
         <div class="links">
           <button type="button" class="chip-btn" data-about>
@@ -262,28 +266,17 @@
         <ul>
           <li>
             <span data-l="en"
-              ><b>Where the AI is.</b> Saqi's voice agent (ElevenLabs) listens
-              and speaks. Every number it says comes from Saqi's own calculator
-              and map, never from the voice model.</span
+              ><b>Where the AI is.</b> An ElevenLabs voice agent listens and
+              speaks. Every number comes from Saqi's own calculator, never from
+              the voice model.</span
             ><span data-l="ar" lang="ar"
-              ><b>أين الذكاء الاصطناعي.</b> وكيل ساقي الصوتي (ElevenLabs) يسمع
-              ويتكلّم. كل رقم يقوله يأتي من حاسبة ساقي وخريطته، وليس من نموذج
-              الصوت أبداً.</span
+              ><b>أين الذكاء الاصطناعي.</b> وكيل صوتي من ElevenLabs يسمع
+              ويتكلّم. كل رقم يأتي من حاسبة ساقي، وليس من نموذج الصوت.</span
             >
           </li>
           <li>
-            <span data-l="en"
-              ><b>A machine voice.</b> Saqi is not a person.</span
-            ><span data-l="ar" lang="ar"><b>صوت آلي.</b> ساقي ليس شخصاً.</span>
-          </li>
-          <li>
-            <span data-l="en"
-              ><b>Stand-in farm.</b> Farm F-00 is invented for the
-              demonstration. Its numbers are not a result.</span
-            ><span data-l="ar" lang="ar"
-              ><b>مزرعة تجريبية.</b> المزرعة F-00 مُتخيَّلة للعرض، وأرقامها ليست
-              نتيجة.</span
-            >
+            <span data-l="en">Saqi is a machine voice, not a person.</span
+            ><span data-l="ar" lang="ar">ساقي صوت آلي، وليس شخصاً.</span>
           </li>
           <li>
             <span data-l="en"
@@ -295,14 +288,11 @@
           </li>
           <li>
             <span data-l="en"
-              ><b>Machine translated.</b> Saqi also follows the language you
-              speak. Urdu, Hindi, Bengali, Malayalam and Arabic greetings are machine
-              translated, not yet checked by a native speaker. So is the Arabic
-              on this page.</span
+              >Urdu, Hindi, Bengali, Malayalam and Arabic are machine
+              translated, not yet checked by a native speaker.</span
             ><span data-l="ar" lang="ar"
-              ><b>ترجمة آلية.</b> يتبع ساقي اللغة التي تتحدث بها. التحيات
-              بالأردية والهندية والبنغالية والمالايالامية والعربية مترجمة آلياً، ولم
-              يراجعها متحدث أصلي بعد، وكذلك العربية في هذه الصفحة.</span
+              >الأردية والهندية والبنغالية والمالايالامية والعربية مترجمة آلياً،
+              ولم يراجعها متحدث أصلي بعد.</span
             >
           </li>
           <li>
@@ -310,13 +300,8 @@
             ><span data-l="ar" lang="ar"><b>ساقي ينصح، والمالك يقرّر.</b></span>
           </li>
           <li>
-            <span data-l="en"
-              >Calls last up to three minutes. The picture is a still from our
-              clay film. Voice by ElevenLabs.</span
-            ><span data-l="ar" lang="ar"
-              >تستمر المكالمة حتى ثلاث دقائق. الصورة لقطة من فيلمنا بالصلصال.
-              الصوت من ElevenLabs.</span
-            >
+            <span data-l="en">Calls last up to three minutes.</span
+            ><span data-l="ar" lang="ar">تستمر المكالمة حتى ثلاث دقائق.</span>
           </li>
         </ul>
       </div>

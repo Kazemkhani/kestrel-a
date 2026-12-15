@@ -20,9 +20,9 @@
     en: {
       get_morning_line: "Saqi read today's morning line",
       get_farm_history: "Saqi read the farm's palm history",
-      farm: "farm", farmName: "Farm ", standIn: "Stand-in farm", private: "Private link",
-      standInNote: "Invented farm for the demonstration. Its numbers are not a result.",
-      privateNote: "This farm's numbers open only with its private link. Without it, Saqi says they are not available here.",
+      farm: "farm", farmName: "Farm ", standIn: "Mezaira'a, Liwa", private: "Private link",
+      standInName: "Al Mariah farm", standInNote: "2 lines, 58 palms",
+      privateNote: "Your farm's numbers open only with its private link.",
       data: "Saqi's data", you: "You", saqi: "Saqi",
       end: "End the call", connecting: "Connecting", talk: "Talk to Saqi",
       mic: "Saqi will ask to use your microphone.", asking: "Asking for your microphone.",
@@ -30,16 +30,16 @@
       wrong: "Something went wrong: ", ended: "The call has ended.",
       needMic: "Saqi needs the microphone to hear you. Allow it and try again.",
       noLib: "The voice library did not load. Reload the page.", couldNot: "Saqi could not start: ",
-      unknown: "unknown error", nextCall: "The new language applies from the next call. Saqi also follows the language you speak.",
-      empty: "Press Talk to Saqi and ask your question. What you and Saqi say appears here.",
+      unknown: "unknown error", nextCall: "The new language starts with your next call.",
+      empty: "Your conversation with Saqi appears here.",
       notReady: "The voice is not set up on this server yet.", noServer: "Saqi's server did not answer. Reload the page.",
     },
     ar: {
       get_morning_line: "قرأ ساقي رسالة صباح اليوم",
       get_farm_history: "قرأ ساقي تاريخ نخيل المزرعة",
-      farm: "المزرعة", farmName: "المزرعة ", standIn: "مزرعة تجريبية", private: "رابط خاص",
-      standInNote: "مزرعة مُتخيَّلة للعرض، وأرقامها ليست نتيجة.",
-      privateNote: "أرقام هذه المزرعة لا تُفتح إلا برابطها الخاص. من دونه يقول ساقي إنها غير متاحة هنا.",
+      farm: "المزرعة", farmName: "المزرعة ", standIn: "مزيرعة، ليوا", private: "رابط خاص",
+      standInName: "مزرعة المارية", standInNote: "خطّان، 58 نخلة",
+      privateNote: "أرقام مزرعتك تُفتح برابطها الخاص فقط.",
       data: "بيانات ساقي", you: "أنت", saqi: "ساقي",
       end: "أنهِ المكالمة", connecting: "جارٍ الاتصال", talk: "تحدّث مع ساقي",
       mic: "سيطلب ساقي استخدام الميكروفون.", asking: "نطلب إذن الميكروفون.",
@@ -47,8 +47,8 @@
       wrong: "حدث خطأ: ", ended: "انتهت المكالمة.",
       needMic: "يحتاج ساقي إلى الميكروفون ليسمعك. اسمح به وحاول مجدداً.",
       noLib: "لم تُحمَّل مكتبة الصوت. أعد تحميل الصفحة.", couldNot: "تعذّر بدء ساقي: ",
-      unknown: "خطأ غير معروف", nextCall: "تُطبَّق اللغة الجديدة من المكالمة التالية. ويتبع ساقي اللغة التي تتحدث بها.",
-      empty: "اضغط «تحدّث مع ساقي» واطرح سؤالك. يظهر هنا ما تقوله أنت وساقي.",
+      unknown: "خطأ غير معروف", nextCall: "تبدأ اللغة الجديدة مع مكالمتك التالية.",
+      empty: "تظهر محادثتك مع ساقي هنا.",
       notReady: "الصوت غير مُعدّ على هذا الخادم بعد.", noServer: "لم يُجب خادم ساقي. أعد تحميل الصفحة.",
     },
   };
@@ -93,13 +93,12 @@
     var standIn = standIns.indexOf(asked) !== -1;
     farm = asked;
     farmKey = standIn ? null : link.key || null;
-    el("band").hidden = !standIn;
     paintFarm();
   }
   function paintFarm() {
     if (!farm) return;
     var standIn = !farmKey && (config.stand_in_farms || [config.farm]).indexOf(farm) !== -1;
-    el("farm-name").textContent = w("farmName") + farm;
+    el("farm-name").textContent = standIn ? w("standInName") : w("farmName") + farm;
     var tag = el("farm-tag");
     tag.textContent = standIn ? w("standIn") : w("private");
     tag.className = standIn ? "tag" : "tag private";

@@ -135,6 +135,28 @@ main {
 [lang="ar"] .talk-label {
   font-family: var(--display);
 }
+/* What to say, in three quoted lines: a visitor knows in five seconds what to ask. */
+.try {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 560px;
+}
+.try li {
+  font: 700 16px/1.3 var(--display);
+  color: var(--paper);
+  background: rgba(247, 243, 236, 0.1);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+html[lang="ar"] .try li {
+  font-family: var(--arabic);
+  font-weight: 600;
+}
 .status {
   margin-top: 10px;
   min-height: 1.6em;
