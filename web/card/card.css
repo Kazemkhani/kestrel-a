@@ -561,4 +561,7 @@ ol.s4 li {
   /* Arabic lines run taller: without this the Arabic card's last credit line spilled onto a second page. */
   html[lang="ar"] body { line-height: 1.38; }
   html[lang="ar"] footer ul, html[lang="ar"] footer p { font-size: 7.5pt; line-height: 1.3; }
+  /* On paper the week's plan sentence already names the flush day, so the week's dates line gives way
+     and the Arabic card stays on one page. */
+  section[data-test="card-water"] .nums p.note { display: none; }
 }

@@ -16,3 +16,5 @@ Minor, not changing before the 15th:
 - On the home page on an iPhone 14 screen, the floating Talk to Saqi button covers the second row of language buttons in the player until the visitor scrolls a little. Testers still reach everything.
 
 `bash scripts/gates.sh` on main: ALL GATES PASS (13 December).
+
+2026-12-15 15:40 TO AMIR AND MUSTAFO: farm card section 2 now opens with the week in one sentence (each day's minutes on the longest line against its usual minutes, then the flush day and its extra minutes), and the advised line says how it compares with what the farm gives now. The calculator is unchanged: the card on F-00 still advises about 72 litres per palm more than now this week, and now says the flush is why. I edited server/card.py (Lane 1) and web/card/ for it; on paper the week's dates line is hidden so the Arabic card stays on one A4 page. Card reference screenshots updated. Please revert or reshape anything you disagree with.

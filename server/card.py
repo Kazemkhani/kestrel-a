@@ -172,6 +172,22 @@ def section_palms(profile: dict, show_location: bool, s: dict) -> str:
 # ---------------------------------------------------------------- section 2: water this week
 
 
+def water_plan(m: dict, show_measured: bool, s: dict, flush_day: str) -> str:
+    """The week in one sentence: the longest line's daily minutes (against its usual minutes, when the
+    viewer may see measured farm data) and the flush day with that line's extra minutes."""
+    lid = m["outputs"]["run_minutes"]["line_id"]
+    line = next(x for x in m["lines"] if x["line_id"] == lid)
+    run = line["run_minutes"]["value"]
+    cur = (line.get("current_run_minutes") or {}).get("value")
+    cmp = ""
+    if show_measured and isinstance(cur, (int, float)):
+        d = int(round(cur - run))
+        cmp = (s["cmp_shorter"].format(d=d) if d > 0 else
+               s["cmp_longer"].format(d=-d) if d < 0 else s["cmp_same"])
+    return s["plan"].format(run=run, n=line.get("n", lid), cmp=cmp, flush_day=flush_day,
+                            flush=line["flush_minutes"]["value"])
+
+
 def section_water(view: dict | None, reason: str | None, show_measured: bool, s: dict, lang: str) -> str:
     head = f'<section data-test="card-water">{heading(s["s2_title"])}'
     if view is None or view.get("status") != "advice":
@@ -182,6 +198,7 @@ def section_water(view: dict | None, reason: str | None, show_measured: bool, s:
     fd = date.fromisoformat(m["flush"]["day"])
     wk = view["week"]
     parts = [f'<p class="note">{esc(s["s2_week"].format(start=fmt_date(date.fromisoformat(wk[0]), lang), end=fmt_date(date.fromisoformat(wk[-1]), lang), flush_day=names[fd.weekday()]))}</p>']
+    parts.append(f'<p class="big" data-test="card-water-plan">{esc(water_plan(m, show_measured, s, names[fd.weekday()]))}</p>')
     nc, nf = view["needed_crop_l_per_palm"], view["needed_flush_l_per_palm"]
     parts.append(f'<p><span class="big">{esc(s["needed"].format(crop=fmt_int(nc["value"]), flush=fmt_int(nf["value"])))}</span>'
                  f' <span class="est">{esc(s["estimate"])} {esc(s["est_needed"])}</span></p>')
@@ -192,7 +209,11 @@ def section_water(view: dict | None, reason: str | None, show_measured: bool, s:
     elif show_measured:
         parts.append(f'<p>{esc(s["given_missing"].format(why=g["why_missing"]))}</p>')
     a = view["advised_l_per_palm"]
-    parts.append(f'<p>{esc(s["advised"].format(advised=fmt_int(a["value"])))}'
+    vs = ""
+    if show_measured and g["value"] is not None and a["value"] != g["value"]:
+        key = "vs_less" if a["value"] < g["value"] else "vs_more"
+        vs = " " + s[key].format(d=fmt_int(abs(a["value"] - g["value"])))
+    parts.append(f'<p>{esc(s["advised"].format(advised=fmt_int(a["value"])) + vs)}'
                  f' <span class="est">{esc(s["estimate"])} {esc(s["est_advised"])}</span></p>')
     return head + '<div class="nums">' + "".join(parts) + "</div></section>"
 
