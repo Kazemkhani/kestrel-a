@@ -1,6 +1,6 @@
 # Saqi by phone (ElevenLabs and Twilio)
 
-A farm worker calls Saqi's number, or Saqi calls him, and hears how long to water each line today. Any phone works: no app, no data plan. Saqi speaks Urdu, Bengali, Malayalam, Gulf Arabic or English.
+A farm worker calls Saqi's number, or Saqi calls him, and hears how long to water each line today. Any phone works: no app, no data plan. Saqi speaks Urdu, Bengali, Malayalam, Gulf Arabic or English. Hindi is in the spec (`spec/agent.json`, `spec/prompt.md`) and reaches the live agent when `sync.py` next runs.
 
 - **Numbers it says** come from Saqi's deployed calculator (`/api/agent/tools/get_morning_line` and `get_farm_history`) through two webhook tools. The voice model never makes a number up.
 - **Stand-in farm only.** A caller cannot prove which farm he is on, so the line serves F-00, which is invented. Every call says so once.
