@@ -18,8 +18,9 @@ from pathlib import Path
 from engine.farms import STANDIN_DIR
 
 ROOT = Path(__file__).resolve().parents[1]
-NO_ANSWER = ("Data not available: say that you cannot give these numbers right now and that the "
-             "farm card has them, or the person who sends the morning line. Do not guess a number.")
+NO_ANSWER = ("Data not available: say that you cannot give these numbers right now, then tell the person "
+             "to keep their usual minutes today and tell the farm owner, who has the farm card. "
+             "Do not guess a number.")
 NOT_AVAILABLE = "this farm's data is not available here"
 STAND_IN_NOTE = ("This farm is a STAND-IN: its inputs are invented for the demonstration, so its "
                  "numbers are not a result. Say so once, in plain words, the first time you give them.")

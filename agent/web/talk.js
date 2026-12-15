@@ -13,7 +13,7 @@
     ok: false,
     error: "the page could not reach Saqi's server",
     what_to_do:
-      "Data not available: say that you cannot give these numbers right now and that the farm card has them. Do not guess a number.",
+      "Data not available: say that you cannot give these numbers right now, then tell the person to keep their usual minutes today and tell the farm owner, who has the farm card. Do not guess a number.",
   };
   // Every word this script writes, in English and Arabic (the Arabic is machine translated, see About).
   var WORDS = {
