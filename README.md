@@ -1,5 +1,7 @@
 # Saqi (ساقي, the one who gives water)
 
+Judges: start with [`JUDGES.md`](JUDGES.md).
+
 Saqi tells the date farm worker near Mezaira'a, Liwa, each morning and in his own language how long to run the water, and gives the owner one page on how his palms have done since the 1980s.
 
 Student prototype for the Tatweer Hackathon, Edition 2. Not a service of any government body, the festival or the sponsor.
@@ -26,4 +28,4 @@ Student prototype for the Tatweer Hackathon, Edition 2. Not a service of any gov
 
 ## Licence
 
-To be chosen by the team leader: see `LICENSE-PENDING.md`. Every submission is open sourced.
+MIT: see `LICENSE`. Every submission is open sourced.
